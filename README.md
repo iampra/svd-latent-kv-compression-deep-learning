@@ -2,7 +2,7 @@
 
 ## Owners
 - Member 1 (Pranav) — Qwen2.5 family + compression subsystem
-- Member 2 (You)    — Llama 3.2 family + allocation + integration
+- Member 2          — Llama 3.2 family + allocation + integration
 - Member 3          — OPT family + evaluation + analysis
 
 ## Folder ownership

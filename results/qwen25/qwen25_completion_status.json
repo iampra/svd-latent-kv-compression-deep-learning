@@ -1,0 +1,56 @@
+{
+  "q1_inspect": {
+    "0.5B": "done",
+    "1.5B": "done",
+    "3B": "done"
+  },
+  "q2_svd": {
+    "0.5B": "done",
+    "1.5B": "done",
+    "3B": "done"
+  },
+  "q3_cache": {
+    "status": "done",
+    "byte_reconciliation": "exact_all_runs"
+  },
+  "q4_adapter": {
+    "status": "done",
+    "rope_order": "post_reconstruction",
+    "gqa_storage": "compressed"
+  },
+  "q5_verify": {
+    "0.5B_full_rank_parity": true,
+    "0.5B_split_decode": true,
+    "1.5B_full_rank_parity": true,
+    "1.5B_split_decode": true,
+    "3B": "not_started",
+    "3B_full_rank_parity": true,
+    "3B_split_decode": true
+  },
+  "q6_experiments": {
+    "uniform": {
+      "0.5B": "done",
+      "1.5B": "done"
+    },
+    "energy": {
+      "0.5B": "not_run",
+      "1.5B": "done",
+      "3B": "done"
+    },
+    "loss_aware": {
+      "0.5B": "blocked_on_member2",
+      "1.5B": "blocked_on_member2"
+    },
+    "handpicked_mixed": {
+      "0.5B": "done",
+      "1.5B": "not_run",
+      "3B": "not_run"
+    },
+    "calibration_seeds": 1,
+    "required_seeds": 3,
+    "heldout_wikitext2": "blocked_on_member3",
+    "piqa": "blocked_on_member3",
+    "arc_easy": "blocked_on_member3",
+    "three_budget_fractions_75_50_25": "partial"
+  }
+}

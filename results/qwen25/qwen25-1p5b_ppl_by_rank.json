@@ -1,0 +1,67 @@
+{
+  "n_tokens": 512,
+  "ppl_original": 1.555601716041565,
+  "rows": [
+    {
+      "rank": "original",
+      "ppl": 1.555601716041565,
+      "ratio": 1.0
+    },
+    {
+      "rank": 256,
+      "ppl": 1.5546103715896606,
+      "ratio": 0.99936272604891,
+      "cache_bytes": 29360128,
+      "retained_fraction": 1.0
+    },
+    {
+      "rank": 224,
+      "ppl": 32.95060729980469,
+      "ratio": 21.181904699650165,
+      "cache_bytes": 25690112,
+      "retained_fraction": 0.875
+    },
+    {
+      "rank": 192,
+      "ppl": 565.43994140625,
+      "ratio": 363.4863188792868,
+      "cache_bytes": 22020096,
+      "retained_fraction": 0.75
+    },
+    {
+      "rank": 160,
+      "ppl": 25797.291015625,
+      "ratio": 16583.48068763361,
+      "cache_bytes": 18350080,
+      "retained_fraction": 0.625
+    },
+    {
+      "rank": 128,
+      "ppl": 146730.484375,
+      "ratio": 94323.94093031422,
+      "cache_bytes": 14680064,
+      "retained_fraction": 0.5
+    },
+    {
+      "rank": 96,
+      "ppl": 430872.6875,
+      "ratio": 276981.3655107123,
+      "cache_bytes": 11010048,
+      "retained_fraction": 0.375
+    },
+    {
+      "rank": 64,
+      "ppl": 200784.921875,
+      "ratio": 129072.19103995584,
+      "cache_bytes": 7340032,
+      "retained_fraction": 0.25
+    },
+    {
+      "rank": 32,
+      "ppl": 36732.26171875,
+      "ratio": 23612.896115993055,
+      "cache_bytes": 3670016,
+      "retained_fraction": 0.125
+    }
+  ]
+}

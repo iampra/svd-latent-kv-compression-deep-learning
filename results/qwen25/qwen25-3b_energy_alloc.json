@@ -1,0 +1,82 @@
+{
+  "n_tokens": 512,
+  "ppl_original": 1.4878597259521484,
+  "results": [
+    {
+      "budget": 10752,
+      "frac": 0.5833333333333334,
+      "uniform_rank": 149,
+      "uniform_ppl": 1153.9429931640625,
+      "uniform_ratio": 775.5724367265889,
+      "energy_ppl": 8.188179969787598,
+      "energy_ratio": 5.503327919268473,
+      "energy_bytes": 22020096,
+      "energy_k_range": [
+        60,
+        178
+      ],
+      "energy_v_range": [
+        129,
+        212
+      ],
+      "improvement": 140.92789819249612
+    },
+    {
+      "budget": 12544,
+      "frac": 0.6805555555555556,
+      "uniform_rank": 174,
+      "uniform_ppl": 7.053726673126221,
+      "uniform_ratio": 4.740854631717532,
+      "energy_ppl": 2.9712703227996826,
+      "energy_ratio": 1.9970097119862782,
+      "energy_bytes": 25690112,
+      "energy_k_range": [
+        66,
+        196
+      ],
+      "energy_v_range": [
+        133,
+        249
+      ],
+      "improvement": 2.3739767529734013
+    },
+    {
+      "budget": 14336,
+      "frac": 0.7777777777777778,
+      "uniform_rank": 199,
+      "uniform_ppl": 5.255217552185059,
+      "uniform_ratio": 3.5320651943999684,
+      "energy_ppl": 1.6023508310317993,
+      "energy_ratio": 1.076950201072472,
+      "energy_bytes": 29360128,
+      "energy_k_range": [
+        82,
+        210
+      ],
+      "energy_v_range": [
+        146,
+        256
+      ],
+      "improvement": 3.279692218714097
+    },
+    {
+      "budget": 16128,
+      "frac": 0.875,
+      "uniform_rank": 224,
+      "uniform_ppl": 1.99970543384552,
+      "uniform_ratio": 1.3440147609115627,
+      "energy_ppl": 1.4984769821166992,
+      "energy_ratio": 1.007135925503835,
+      "energy_bytes": 33030144,
+      "energy_k_range": [
+        111,
+        232
+      ],
+      "energy_v_range": [
+        205,
+        256
+      ],
+      "improvement": 1.3344919259425674
+    }
+  ]
+}

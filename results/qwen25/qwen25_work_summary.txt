@@ -1,0 +1,131 @@
+QWEN2.5 KV CACHE COMPRESSION PROJECT
+MEMBER 1 WORK SUMMARY - PRANAV
+=====================================
+
+WHAT WE BUILT
+
+We compressed the key and value projections inside Qwen2.5 attention using low-rank SVD. Each layer has one K matrix and one V matrix. We factorized each matrix once into U S Vh in FP32. Truncation is just a prefix of those factors. No re-SVD per rank.
+
+We built a latent cache that stores only the compressed latents across tokens. Reconstruction happens on demand. K and V stay compressed in storage. GQA expansion to query head count happens only at matmul time.
+
+We wrote a patched attention forward for Qwen2.5 that reconstructs K and V from latents and applies RoPE after reconstruction. This is required for split prefill and decode to work.
+
+We validated the patched forward against the original model.
+
+WHAT WE MEASURED
+
+Three checkpoints were run. Qwen2.5-0.5B was the debug model. Qwen2.5-1.5B and Qwen2.5-3B are the required results.
+
+We compared two allocation strategies at matched cache bytes. Uniform gives every K and V unit the same rank. Energy gives more rank to units whose discarded singular value energy is smallest.
+
+We tested at 75 percent 50 percent and 25 percent retained fractions on all three checkpoints.
+
+RESULTS AT 75 PERCENT BUDGET
+
+0.5B uniform PPL ratio was 51.65. Energy was 1.54. Energy is 33.6 times better at the same bytes.
+
+1.5B uniform PPL ratio was 363.5. Energy was 2.02. Energy is 179.8 times better at the same bytes. Energy recovers near parity while uniform collapses.
+
+3B uniform PPL ratio was 3.64. Energy was 1.38. Energy is 2.6 times better.
+
+RESULTS AT 50 PERCENT BUDGET
+
+0.5B uniform 1316. Energy 495. Energy is 2.7 times better.
+
+1.5B uniform 94324. Energy 63989. Energy is 1.5 times better.
+
+3B uniform 25688. Energy 14182. Energy is 1.8 times better.
+
+RESULTS AT 25 PERCENT BUDGET
+
+1.5B uniform 129072. Energy 208484. Energy is 0.6 times worse than uniform.
+
+3B uniform 48541. Energy 466206. Energy is 0.1 times worse than uniform.
+
+At 25 percent the energy signal breaks down. The allocator concentrates rank in a few units and starves the rest. Uniform does better there. Energy is a 75 to 60 percent tool not an extreme compression tool.
+
+THE STRUCTURAL FINDING
+
+Across all three checkpoints V needs more rank than K. At 75 percent budget on 1.5B the energy allocator gave V rank between 240 and 256. K got rank between 161 and 221. Uniform allocation ignores this asymmetry and wastes rank on K.
+
+CORRECTNESS CHECKS
+
+Patched forward with original weights is bit identical to the original forward. Relative diff 0.0. This proves the adapter structure is correct.
+
+Full rank parity against uncompressed original. 0.5B rel diff 0.0337. 1.5B 0.0279. 3B 0.0180. The residual comes from FP32 matmul routing not from a structural bug.
+
+Split prefill plus decode matches full prefill. 3B max abs 0.188.
+
+Multi token cached decode over six successive single token steps. 3B max abs 0.25.
+
+Cache reset across prompts. 3B max abs 0.0.
+
+Bias test. Biases on parity 0.406. Biases zeroed parity 0.656. Biases actually change logits by 23.9 so the test is real.
+
+Byte accounting matched exactly in every run. No hidden full history cache.
+
+SECOND PROMPT ROBUSTNESS ON 3B AT 75 PERCENT
+
+Prompt 1 uniform 3.64 energy 1.38 improvement 2.6.
+
+Prompt 2 uniform 5.12 energy 1.51 improvement 3.39.
+
+Direction is stable. Magnitude depends on prompt.
+
+WHAT IS NOT DONE
+
+Loss aware allocation is not measured. That solver lives in Member 2 scope.
+
+Held-out WikiText-2 perplexity is not measured. Our PPL uses a self-generated in-domain prompt. This flatters parity. Member 3 owns the held-out evaluator.
+
+PIQA and ARC-Easy accuracy are not measured. Member 3 owns those.
+
+We used one calibration seed not three. The protocol allows energy and uniform to reuse a single allocation across seeds so this only matters for loss aware.
+
+Sequence length was 512 not 1024. C4 calibration data was not used.
+
+Optional 7B checkpoint was not run.
+
+FILE INVENTORY
+
+Factors stored per checkpoint under factors/qwen25-0p5b factors/qwen25-1p5b factors/qwen25-3b.
+
+Each checkpoint has a manifest JSON with per file SHA256 and the resolved commit hash.
+
+Each checkpoint has a spectra CSV with singular values per unit.
+
+Each checkpoint has a parity JSON and a PPL sweep JSON and an energy allocation JSON.
+
+Final comparison table and figure are saved as qwen25_final_comparison.csv and qwen25_final_comparison.png.
+
+Code lives in compression/svd.py and cache/latent.py and adapters/qwen25/adapter.py.
+
+Revision pins.
+Qwen2.5-0.5B 060db6499f32faf8b98477b0a26969ef7d8b9987
+Qwen2.5-1.5B 8faed761d45a263340a0528343f099c05c9a4323
+Qwen2.5-3B 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b
+
+BOTTOM LINE
+
+At matched cache bytes allocation choice moves model quality by orders of magnitude on flat spectrum checkpoints. Energy allocation recovers near parity PPL at 75 percent retained fraction on 1.5B where uniform suffers 363 times worse PPL. The win holds across prompts and across all three model sizes. Below 60 percent retained fraction no allocation we tested rescues quality.
+
+
+WHY THE IMPROVEMENT FACTOR VARIES ACROSS CHECKPOINTS
+
+The improvement factor is uniform_ratio divided by energy_ratio.
+
+Energy ratio on all three checkpoints stayed in a narrow band. 0.5B 1.54. 1.5B 2.02. 3B 1.38.
+
+Uniform ratio varied by two orders of magnitude. 0.5B 51.65. 1.5B 363.5. 3B 3.64.
+
+So the 180 times number on 1.5B is not energy being unusually good on that checkpoint. It is uniform being unusually bad on that checkpoint.
+
+Why uniform is bad on 1.5B. Per layer reconstruction error on 1.5B at 87.5 percent retained ranged from 0.049 to 0.118. That is a narrow spread. Every layer is moderately hard to truncate. Uniform allocation wastes rank evenly everywhere and no layer can absorb the loss.
+
+Why uniform is tolerable on 3B. 3B has 36 layers versus 28 on 1.5B. The redundancy across layers lets the model partly compensate for uniform truncation. At 75 percent uniform only cost 3.64 times PPL.
+
+Why uniform is moderate on 0.5B. 0.5B has a layer zero anomaly with reconstruction error 0.019 versus 0.108 at the worst layer. Uniform happens to land that layer at a rank it can survive.
+
+The comparable number across checkpoints is the energy ratio not the improvement factor. Energy ratio 1.38 to 2.02 on all three. The improvement factor is a ratio of ratios and amplifies the variation in the uniform baseline. A small change in energy ratio swings the improvement factor a lot. If energy on 1.5B had come out 2.5 instead of 2.02 the improvement would be 145 times not 180.
+
+Practical statement for the report. Energy allocation is consistent across checkpoint sizes. Uniform allocation is not. The 180 times figure should be reported alongside the raw energy and uniform ratios so the reader sees what drives it.

@@ -1,0 +1,42 @@
+{
+  "16": {
+    "per_unit_bytes_fp16": 32800,
+    "per_layer_kv_bytes_fp16": 65600,
+    "all_layers_kv_bytes_fp16": 1574400
+  },
+  "32": {
+    "per_unit_bytes_fp16": 65600,
+    "per_layer_kv_bytes_fp16": 131200,
+    "all_layers_kv_bytes_fp16": 3148800
+  },
+  "48": {
+    "per_unit_bytes_fp16": 98400,
+    "per_layer_kv_bytes_fp16": 196800,
+    "all_layers_kv_bytes_fp16": 4723200
+  },
+  "64": {
+    "per_unit_bytes_fp16": 131200,
+    "per_layer_kv_bytes_fp16": 262400,
+    "all_layers_kv_bytes_fp16": 6297600
+  },
+  "80": {
+    "per_unit_bytes_fp16": 164000,
+    "per_layer_kv_bytes_fp16": 328000,
+    "all_layers_kv_bytes_fp16": 7872000
+  },
+  "96": {
+    "per_unit_bytes_fp16": 196800,
+    "per_layer_kv_bytes_fp16": 393600,
+    "all_layers_kv_bytes_fp16": 9446400
+  },
+  "112": {
+    "per_unit_bytes_fp16": 229600,
+    "per_layer_kv_bytes_fp16": 459200,
+    "all_layers_kv_bytes_fp16": 11020800
+  },
+  "128": {
+    "per_unit_bytes_fp16": 262400,
+    "per_layer_kv_bytes_fp16": 524800,
+    "all_layers_kv_bytes_fp16": 12595200
+  }
+}

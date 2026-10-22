@@ -1,0 +1,40 @@
+{
+  "n_tokens": 512,
+  "rows": [
+    {
+      "rank": "original",
+      "ppl": 1.574772596359253,
+      "ratio_to_original": 1.0
+    },
+    {
+      "rank": 128,
+      "ppl": 1.574668526649475,
+      "ratio_to_original": 0.9999339144521447,
+      "cache_bytes": 12582912
+    },
+    {
+      "rank": 96,
+      "ppl": 81.34142303466797,
+      "ratio_to_original": 51.65280575920788,
+      "cache_bytes": 9437184
+    },
+    {
+      "rank": 64,
+      "ppl": 2072.59765625,
+      "ratio_to_original": 1316.1250462712385,
+      "cache_bytes": 6291456
+    },
+    {
+      "rank": 32,
+      "ppl": 6058.873046875,
+      "ratio_to_original": 3847.4590305182,
+      "cache_bytes": 3145728
+    },
+    {
+      "rank": 16,
+      "ppl": 11008.3759765625,
+      "ratio_to_original": 6990.4543691025465,
+      "cache_bytes": 1572864
+    }
+  ]
+}

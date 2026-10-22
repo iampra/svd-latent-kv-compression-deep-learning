@@ -1,0 +1,13 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B",
+  "resolved_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "max_position_embeddings": 131072,
+  "num_hidden_layers": 28,
+  "hidden_size": 1536,
+  "num_attention_heads": 12,
+  "num_key_value_heads": 2,
+  "head_dim": 128,
+  "rope_theta": null,
+  "sliding_window": null,
+  "note_position_embeddings": "1.5B config reports 131072 while 0.5B and 3B report 32768; recorded as-is, not normalized"
+}

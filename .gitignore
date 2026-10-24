@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 KV_Cache_Three_Member_Task_Plan.docx
+.venv/
+data/cache/
+factors/
+results/opt/*-smoke/

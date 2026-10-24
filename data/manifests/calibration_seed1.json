@@ -1,0 +1,937 @@
+{
+  "data_protocol": "data-v1",
+  "tokenizers_checked": [
+    "facebook/opt-1.3b",
+    "facebook/opt-2.7b"
+  ],
+  "tokenizers_skipped": {},
+  "settings": {
+    "seq_len": 1024,
+    "n_calibration": 128,
+    "calibration_seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_dev": 32,
+    "c4_pool_docs": 50000,
+    "min_doc_chars": 7000,
+    "overlap_ngram": 13,
+    "wikitext_join": "\n\n"
+  },
+  "source": {
+    "repo": "allenai/c4",
+    "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "train_file": "en/c4-train.00000-of-01024.json.gz",
+    "validation_file": "en/c4-validation.00000-of-00008.json.gz",
+    "file": "en/c4-train.00000-of-01024.json.gz"
+  },
+  "seed": 1,
+  "selection": "random.Random(1).sample over the eligible pool (ordered by line), sorted",
+  "pool_size": 2386,
+  "pool_stats": {
+    "scanned": 50000,
+    "too_short_chars": 47614,
+    "too_short_tokens": 0,
+    "wikitext_overlap": 0
+  },
+  "sequence_construction": "tokenize the full document with the model tokenizer (default special tokens) and keep the first seq_len tokens",
+  "documents": [
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L187",
+      "line": 187,
+      "url": "http://www.mpcsdsupson.com/home/gimme-smore",
+      "sha256": "5305c7441b5b5d6bb15c14ebf9bd0cf8b5298a4a3f8a4fedf64d3315d6e079ce",
+      "n_chars": 15655
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L244",
+      "line": 244,
+      "url": "http://rupa.com.au/rupa-news/story/staying-ahead-of-the-concussion-curve",
+      "sha256": "51514ea0d31621cb89f446813a6c7a8eaff1017f13af116b87ff3db49cece914",
+      "n_chars": 7284
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L422",
+      "line": 422,
+      "url": "https://www.bookcrossing.com/journal/1543273",
+      "sha256": "af01f09f9f4cfba28bc5634799a6a4d324384d0f31960871c4757cb8ad433063",
+      "n_chars": 11090
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L637",
+      "line": 637,
+      "url": "https://www.iciworld.com/category/member-training/page/2/",
+      "sha256": "75a187f0999a736564be419602b28b38e262a9845f99f52166d29bc334b595c1",
+      "n_chars": 36267
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L973",
+      "line": 973,
+      "url": "https://www.golf.com/tour-and-news/pga-tours-ben-crane-why-pros-need-lighten-and-why-his-best-golf-may-be-ahead-him",
+      "sha256": "31c92e22e867a044348de9a3a37f1af2f2f1102e28630685a2e088025ac49cd3",
+      "n_chars": 14098
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L1746",
+      "line": 1746,
+      "url": "https://jeevanap.wordpress.com/incredible-fusion/",
+      "sha256": "4fd0a24b7938ef57a09ed2a955d53946f89b21a02dbd73786554de02f9bb2cfc",
+      "n_chars": 48109
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L1813",
+      "line": 1813,
+      "url": "http://www.magnetbandmuseum.info/8-instrument-tape-recorder.html",
+      "sha256": "5b82f6f804d4f4115d62128d5b54a2c6a021f56954eff1f291b9c3cc1a4973d6",
+      "n_chars": 23107
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2138",
+      "line": 2138,
+      "url": "https://filipiknow.net/defunct-filipino-foods/",
+      "sha256": "0ad31ce45f0ab231184715c2432ad8915a5bbe5e38c8269f75203939a65cefca",
+      "n_chars": 10695
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2318",
+      "line": 2318,
+      "url": "http://modelingthesp.blogspot.com/2015/",
+      "sha256": "d34a0189624254c05836fb0c4e0cd455e79481799bddcfb6038e7076d9dd2489",
+      "n_chars": 30129
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2353",
+      "line": 2353,
+      "url": "http://collectededitions.blogspot.com/2016/07/review-red-hood-and-outlaws-vol-4-league-assassins.html?utm_source=review_index_sidebar&utm_medium=link&utm_campaign=review_index",
+      "sha256": "1576021d6cfda40cefeb4d7b017051e1eee8f114ef48d95523d7aa5d1d8e2c9c",
+      "n_chars": 7573
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2382",
+      "line": 2382,
+      "url": "https://asterisk.apod.com/viewtopic.php?f=31&t=37895&start=125",
+      "sha256": "366538f703873ba6c0cb95ad410fd9366b46bc093b33110ef769f25f6a87ab9c",
+      "n_chars": 12325
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2430",
+      "line": 2430,
+      "url": "http://blogs.ubc.ca/realscience/tag/statistics-2/page/2/",
+      "sha256": "144da11f623a635dcf1294ca3f22e881d37990f00eb156c858e05284c4587b66",
+      "n_chars": 7148
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2592",
+      "line": 2592,
+      "url": "https://www.oattravel.com/destinations/country/lithuania",
+      "sha256": "4e14d3bdf2f4f53f8c03bdf020f22db3ecca24c0d0421704beb5ef9dc8d2245d",
+      "n_chars": 12187
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2909",
+      "line": 2909,
+      "url": "https://thinkingmatters.org.nz/2008/10/humanist-amsterdam-declaration-refuted-point-by-point/",
+      "sha256": "2079fc56d2dc968fd3613ea2dfc6f1a861f44d861e28b7f81657c06ce141e8cb",
+      "n_chars": 13140
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L3770",
+      "line": 3770,
+      "url": "https://www.ampmpodcast.com/kevin-king-delivers-amazing-value-fantastic-interview-advanced-private-label-ep33/",
+      "sha256": "d332b85d760d3d2f3eae5bf1cddb5dc66708d078d7a263cc19e568c1d3995e69",
+      "n_chars": 24180
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L4672",
+      "line": 4672,
+      "url": "https://www.medicines.org.uk/emc/product/2460/smpc",
+      "sha256": "c7d93f174bff8ead43f4ffaaaa91c947cfcbbf832770387b0c8a6083dacae8af",
+      "n_chars": 15520
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L5236",
+      "line": 5236,
+      "url": "https://apps.homeoquest.com/blog/creating-symptoms-into-rubrics/",
+      "sha256": "41e43374f77a6f09a7ec584e2ae904a3cd83d3937346c2e8776fc175eaed0b37",
+      "n_chars": 9035
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L7328",
+      "line": 7328,
+      "url": "https://www.agriville.com/threads/6017-the-sabbath?s=cab1778bae8c04bfaaf9104ab10ea9b4",
+      "sha256": "f32e8e3ca978b181c78599d2bd74358b4fed026c11dd9cf17238aa9dd96baa45",
+      "n_chars": 9858
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L7942",
+      "line": 7942,
+      "url": "http://www.tobiphoto.com/cv",
+      "sha256": "6fd62c7e848c2a7c2c34f0c20774db3d95d519f4608083d6b7c2b2caba35d9a5",
+      "n_chars": 9080
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L8119",
+      "line": 8119,
+      "url": "https://forwoodchristieortho.com/our-orthodontic-practice/",
+      "sha256": "71ba4edf008b49993fbcfe6c6ba3bc5e88fb72d086c9db0629b73c14d734535b",
+      "n_chars": 10527
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L8668",
+      "line": 8668,
+      "url": "https://micronations.wiki/wiki/New_South_Scotland",
+      "sha256": "605c8398981ab394a5ab7efc47de250eff75fdedb25952f8aee65ba5f2978135",
+      "n_chars": 8738
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L8824",
+      "line": 8824,
+      "url": "https://2024.internationalwindsurfing.com/news/letter-from-world-sailing-president-kim-andersen-03-05",
+      "sha256": "da0be6a2810415cea313c96b88e19340d667bb6b9b07b01e9a7a28db9a87e57d",
+      "n_chars": 11346
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L9359",
+      "line": 9359,
+      "url": "https://www.mavenick.co/terms-conditions/",
+      "sha256": "b97ee8511f41200b9071719f5f0057bcb9a14ebbb9f636470761a9bf12db0d19",
+      "n_chars": 11503
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L10072",
+      "line": 10072,
+      "url": "http://drperrone.com/blog/tag/tooth-color/",
+      "sha256": "36ec3b2b9ab7c761dfae397ab66aa402caa55a57bc47785e57995028e215ec66",
+      "n_chars": 15864
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L10412",
+      "line": 10412,
+      "url": "https://quillandquest.com/category/life/",
+      "sha256": "44a7a3be546d5278b5af853cda07be6fa189c620e46f7e140f91af84f26f6e98",
+      "n_chars": 23412
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L11035",
+      "line": 11035,
+      "url": "https://en.wikisource.org/wiki/A_Complete_Guide_to_Heraldry/Chapter_34",
+      "sha256": "14c524d3aea4965229cb90919fcf879041719fcee5a30c33fb10e689973ece86",
+      "n_chars": 29082
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L11442",
+      "line": 11442,
+      "url": "https://seattlesportsinsider.com/?q=blogs/sabermetrics/duda-and-neshek",
+      "sha256": "3dea57c2f29d4728303c61ce1fbe60405ed042469fea5d08ab1d6a097cb44a83",
+      "n_chars": 8569
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L13437",
+      "line": 13437,
+      "url": "https://www.hostelworld.com/blog/bangkok-markets/",
+      "sha256": "7a1c359106c29acec64aeb3b1e6a0308cf840021cb6336f85b6417a7e9634603",
+      "n_chars": 8680
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L13859",
+      "line": 13859,
+      "url": "https://innovationcentre.ca/learning-centre/other-resources/",
+      "sha256": "8b71dab59146b56c0ed3ff1b1c9c327db88bddd69d239757d0507accf06a0e75",
+      "n_chars": 8943
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L13936",
+      "line": 13936,
+      "url": "https://jacksonstate.wordpress.com/author/jacksonstate/page/47/",
+      "sha256": "177ced9d7e3291224a1f5237eda99c10b2349147bcebf3353a09d5cc1e17a4aa",
+      "n_chars": 7236
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L14199",
+      "line": 14199,
+      "url": "https://historum.com/threads/is-christianity-a-greek-religion-clothed-in-roman-rituals.177248/page-2",
+      "sha256": "2ae7a4199741605ae7d45e90e48e9b02db6089fc4ae60823274fd604c3e5f39a",
+      "n_chars": 9531
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L14634",
+      "line": 14634,
+      "url": "http://www.thenamelesszine.org/Illustrated-2015/Mikes_Place.php",
+      "sha256": "bb7307b0911f0cf43ca1b3bfe506218ead441e13ee306ae0c592c975f52a1157",
+      "n_chars": 10177
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L14875",
+      "line": 14875,
+      "url": "http://ezcass.net/pro-dissertation-authors-dissertation-abstract/",
+      "sha256": "7f054ac524efecb45221e114c77c5990482054b4f339ffc6e9e0eb49319733ad",
+      "n_chars": 7277
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L15292",
+      "line": 15292,
+      "url": "https://camillewilliams.net/2016/11/02/notes-from-the-beachbody-bandwagon-part-1-the-food/",
+      "sha256": "70d2a0fead19f61e888d572b32375cf0767e6ad10ee3a2621789ca198886fc75",
+      "n_chars": 11731
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L15634",
+      "line": 15634,
+      "url": "https://asapheatingandcooling.biz/blog/",
+      "sha256": "d706856a1edf5b97548108c096bc990557f8346d41a189c18312544062363872",
+      "n_chars": 20842
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L16533",
+      "line": 16533,
+      "url": "https://www.affinitydna.co.uk/dna-testing-privacy-policy/",
+      "sha256": "be8bbdb337ce5395d947cf15a02602c348813849d1812a3656d6dc6d8de1950f",
+      "n_chars": 8614
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L16540",
+      "line": 16540,
+      "url": "https://www.netwrix.com/Insider_Threat_Prevention_Best_Practices.html",
+      "sha256": "732bd30460bc70671928bc70d334dc5a39544a45c8d6a62252d3bcad2811f117",
+      "n_chars": 7317
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L16915",
+      "line": 16915,
+      "url": "http://www.aymennjawad.org/14039/turkey-reevaluating-its-approach-towards-radical",
+      "sha256": "16ef1952b19b1af03c591472115a32bee724fbdbb32a6a53fe51808b5ec8dfeb",
+      "n_chars": 10092
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L17249",
+      "line": 17249,
+      "url": "https://www.easyuni.my/en/singapore/",
+      "sha256": "c47b73cf88f93b2cdac411e5c3564765eb0dbb4da7bffac5c249871fd99ab425",
+      "n_chars": 8827
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L17714",
+      "line": 17714,
+      "url": "http://astralriders.tk/bermuda-poker-goleiro.html",
+      "sha256": "fd9a19fd57f13f75519f546f3637e8232e9509b6cb9692b6b5f740ad31182f1b",
+      "n_chars": 12284
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L17853",
+      "line": 17853,
+      "url": "http://easyschoolmail.org/top-ten-questions-to-consider-when-choosing-acupuncture/",
+      "sha256": "1a766048c535fd1d19709aa43576e28a3938c4a82c6eb0ca31decf9c5a611233",
+      "n_chars": 7079
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18120",
+      "line": 18120,
+      "url": "http://delish.heafen.info/tag/roll/",
+      "sha256": "783415c70e2c2d5c9b84e3fb79acf34eb2b213219d9ffd76bfcc35e9e6562597",
+      "n_chars": 8308
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18412",
+      "line": 18412,
+      "url": "https://dumpsteramerica.com/alabama/rent-a-large-dumpster-bessemer-al/",
+      "sha256": "68c4e426e59c48cf1a1de673c5ed90497b406183a33edded801bb8d68f442b3d",
+      "n_chars": 11092
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18593",
+      "line": 18593,
+      "url": "http://calvarychapelofhope.org/index.php/pages/verse-by-verse/genesis?id=30",
+      "sha256": "bb779946e3c478ced08662e403cbd60d814e5d86f3008d3a0b6e6464bf6e8dab",
+      "n_chars": 14766
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18654",
+      "line": 18654,
+      "url": "http://www.whitefieldprimary.com/news/detail/multi-academy-trust-consultation-1/",
+      "sha256": "302d9c49922ba915f1ae6d3695c9f662776a0bffcbb6c30f5be51072373b8414",
+      "n_chars": 11126
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18792",
+      "line": 18792,
+      "url": "http://www.dailygarnish.com/2017/11/baby-talk.html",
+      "sha256": "5cf83e006a653acee5cd9b78d3216616bf32d2be5ff5bcb4898b113599009c27",
+      "n_chars": 10641
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18955",
+      "line": 18955,
+      "url": "https://gsfclimited.com/aboutus.asp?mnuid=1&amp;fid=1",
+      "sha256": "091054a80dac5f82f0a1acebbb04dc2d5e68e21a11556f9957b73a24557ae9d0",
+      "n_chars": 8407
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L18982",
+      "line": 18982,
+      "url": "https://cis.org/Holiday-ICE",
+      "sha256": "4fb25f323b976432c81d0f929831fa801fcb2dc5a236f02217e5c0ddd130ae5d",
+      "n_chars": 18510
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L19845",
+      "line": 19845,
+      "url": "http://www.draftexpress.com/article/2007-McDonald-s-All-America-Game-Player-Breakdowns-1960/",
+      "sha256": "ef59f1544fae96ce41e73ed630fef6c73f3cdb6ed055d547ba3d9ff5247ee9d5",
+      "n_chars": 11728
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L20927",
+      "line": 20927,
+      "url": "http://www.coppolacomment.com/2012/10/music-lessons-and-household-confidence.html",
+      "sha256": "44c85d4f332394cf28c26ec4842eb201ea3922aea28d7a726023c4135e88e4bc",
+      "n_chars": 12283
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L21642",
+      "line": 21642,
+      "url": "http://www.tiranatimes.com/?cat=28&paged=3",
+      "sha256": "a89e1a549975355c71d3f18fa259f078cbd648b264bb268fd06d8a78453e68c2",
+      "n_chars": 14577
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L21983",
+      "line": 21983,
+      "url": "https://oldleandude.com/tag/lean-tools/",
+      "sha256": "ff3ed5d95e3e49f27edca318dc0ece143257f9c6d9075d94393d0e2e6ec8634e",
+      "n_chars": 13462
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L23111",
+      "line": 23111,
+      "url": "http://www.qaquestions.org/jira-interview-questions/",
+      "sha256": "0459e65f1955385cd5df2f35abac7736c7391854b80859635c7efe4967e2b098",
+      "n_chars": 12068
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L23467",
+      "line": 23467,
+      "url": "http://blog.alertsec.com/category/uncategorized/",
+      "sha256": "53f3e6b5e2bf6f86083e7b124baa6e1d0f0bb63f62fee93efca3d07aba6821ec",
+      "n_chars": 18272
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L24199",
+      "line": 24199,
+      "url": "http://transform.to/~mwbard/tbp/orenvictoria.html",
+      "sha256": "2b3674a48383e1b2ef4cd6c89ebe672d3f25e484636758137cb9fa1378761779",
+      "n_chars": 32519
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L24857",
+      "line": 24857,
+      "url": "https://catalysts.net/terms-of-use",
+      "sha256": "b87a808a72bffe535c278fc37dbc9a487ddf437e1d6ce28715c2316940f1c9bd",
+      "n_chars": 12200
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L25304",
+      "line": 25304,
+      "url": "http://www.triplenetinvestors.net/trust-deed-investing-hard-money-loans/",
+      "sha256": "2bcea01b75235ff8086dd63f9f84db62050b8dca4a551371ce859845c7301eb6",
+      "n_chars": 7410
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L26154",
+      "line": 26154,
+      "url": "https://www.theamericanconservative.com/dreher/russell-moores-job-on-the-line/",
+      "sha256": "cd88831f9f6eb2a091c0584ac6ac20cbbf2713151898203d34a4a9157a6123d3",
+      "n_chars": 40683
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L27413",
+      "line": 27413,
+      "url": "http://cityimagepress.com/cbd-oil/stanley-brothers-charlottes-web-cbd-oil-for-sale.php",
+      "sha256": "1bc95d6ea0b6372b4da9e141bce55c1e1a0e4209a713935953b8f5f1ffbdf9f9",
+      "n_chars": 23017
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L27544",
+      "line": 27544,
+      "url": "http://aws.draftexpress.com/article/Top-NBA-Draft-Prospects-in-the-Big-12--Part-Two-6-10--2996/",
+      "sha256": "a6444ebe1f8ce413e497791d41072aad807d3ddf99e75a9d4d249bd924565977",
+      "n_chars": 14860
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L28621",
+      "line": 28621,
+      "url": "https://mygolfspy.com/4-testers-wanted-ping-g700-irons/?replytocom=325885",
+      "sha256": "46d75bcb9e5e9cf2be326deaaa59f5b4395069af996aed62eced50dacbeeea8a",
+      "n_chars": 9541
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L28805",
+      "line": 28805,
+      "url": "http://www.bill.funkhousers.net/2011/12/17/self-examination/",
+      "sha256": "c41165433b6785703ccee48eb81fd97a891fece297d9b334e8517e165db5b730",
+      "n_chars": 9246
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L28824",
+      "line": 28824,
+      "url": "https://datadictionary.nhs.uk/change_packages/cr1504/cr1504.asp",
+      "sha256": "fd3ce93e9cddf86c6529a671d34cd51488bb6ca4b88ed7f59e14d978ec0f7f69",
+      "n_chars": 11760
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L29590",
+      "line": 29590,
+      "url": "https://www.cheseneyes.com/lasik-alternatives.htm",
+      "sha256": "a2dbf761d093fcaf4413bdb57e91d3a901e951aa2af6f12b8dfb580fedf80dd1",
+      "n_chars": 13961
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L29911",
+      "line": 29911,
+      "url": "https://docs.moogsoft.com/display/070100/Cookbook+and+Recipe+Reference",
+      "sha256": "5ac926da3f90978e61b56d2750eaa7075a42e15a64254e2e87a57f1aade6de23",
+      "n_chars": 10193
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L30581",
+      "line": 30581,
+      "url": "https://eandv.biomedcentral.com/articles/10.1186/s40662-015-0017-3",
+      "sha256": "1e0119f2668d79c7443ab0e44ebf7e01e0e1c2aeee6912702f675b2b2e0c1dc5",
+      "n_chars": 21514
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L30847",
+      "line": 30847,
+      "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:52008DC0763",
+      "sha256": "90a241a593e3cde3c9942cd3e91fabd85952f499f7882fa5e21610bc41be8a7e",
+      "n_chars": 26889
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L31122",
+      "line": 31122,
+      "url": "https://co2balance.wordpress.com/category/cameroon/",
+      "sha256": "b12121df7375ffe2e60a830efc6da6a35b0d46b1b46c8cdd1576646e81016d88",
+      "n_chars": 8757
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L31442",
+      "line": 31442,
+      "url": "http://blog.kennypearce.net/archives/theology/christology/the_mystery_of_the_incarnation.html",
+      "sha256": "0690c4cdcc7b0e3eebd989da53ff450f9d7b09a53d1c7e244180062cdf6a1963",
+      "n_chars": 8864
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L31947",
+      "line": 31947,
+      "url": "https://mpora.com/running/why-are-kenya-and-ethiopia-so-good-at-running",
+      "sha256": "868f9f43024041265f139ec6353a74d6ae8a791086364df9b044d9042f4d4908",
+      "n_chars": 8859
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L32203",
+      "line": 32203,
+      "url": "https://www.teame.co/frequently-asked-questions/",
+      "sha256": "ec8cb0976074fa2baa89de09b91b7d9a289c3277c7b77df971cf05632960b11b",
+      "n_chars": 8824
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L32275",
+      "line": 32275,
+      "url": "https://www.protolabs.co.uk/resources/white-papers/designing-for-mouldability-volume-2/",
+      "sha256": "bc631c248dd0ed6fcd701698889d133a8c57c7192e9465165a140f63c8bd02e1",
+      "n_chars": 8089
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L32667",
+      "line": 32667,
+      "url": "http://hannigans-farm.co.uk/plumbers/half-price-pp-on-every-additional-item.html",
+      "sha256": "ff8ed301cfe1bceb2c310f8ea15e157406a6cb52c409bccb32ea8fffaf43a25c",
+      "n_chars": 7872
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L33164",
+      "line": 33164,
+      "url": "http://www.bonossindeposito.info/tag/monetary/page/2",
+      "sha256": "547973ab8543310828bd57eaf369d8f8a1396116a7f82d1ba9ea8dd3fa3258a8",
+      "n_chars": 12611
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L33187",
+      "line": 33187,
+      "url": "http://getyouribextumbler.com/turbo-machinery-dynamics-rangwala-a-s.html",
+      "sha256": "559df6e5f05bb1b8b3b4d69ac49d9bc686402227471232b1e795a080fa2a2148",
+      "n_chars": 11504
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L33201",
+      "line": 33201,
+      "url": "https://www.coursera.org/lecture/hi-five-clinical/care-delivery-challenges-and-solutions-vUXXd?authMode=login",
+      "sha256": "c699d40d9aa2df8236df51c4071c10d7e39a8d7e55c1eaad3da3a618345674c6",
+      "n_chars": 12185
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L34170",
+      "line": 34170,
+      "url": "https://www.kissimmee.org/government/fire-department/department-history",
+      "sha256": "0e5108aef7ee9dc47622bb1bb71926af9f62d8c1a312a307fa3c6984581ebb8f",
+      "n_chars": 8385
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L34181",
+      "line": 34181,
+      "url": "http://ecoinvestor.com.au/Stories/Update/No_59_28_November_2011.htm",
+      "sha256": "f819a3a9290f8650d8ccfbd09f3c588e847929624878858a522f0f6b96da49e5",
+      "n_chars": 24850
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L35094",
+      "line": 35094,
+      "url": "https://www.euromoney.com/article/b12khpl52g8lvw/jin-liqun-chinas-internationalist",
+      "sha256": "92c07d8184e341b8edaf40256dc001af778102ff4e69be7d95aed841593d6d13",
+      "n_chars": 9938
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L35173",
+      "line": 35173,
+      "url": "https://www.theamericanconservative.com/dreher/bp-boils-louisianas-seafood/",
+      "sha256": "c8f342db430fc3d93d98caeaffec1526de6d683ff05ab1c18b9ffa924570d085",
+      "n_chars": 10527
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L35510",
+      "line": 35510,
+      "url": "https://www.ihrc.org.uk/uncategorized/21584-nigeria-digest-79/",
+      "sha256": "db5afae7d8cea698504cbd4651ae0778c7861b1d30aa75d3506369d5ff592963",
+      "n_chars": 7096
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L36267",
+      "line": 36267,
+      "url": "https://www.andthefuture.com/overview/2019/2/2/from-seed-to-shop",
+      "sha256": "964780e52fff745e11606a9f4f71830ac9eea35e70c502fc512da99dd6f56cfa",
+      "n_chars": 9493
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L36643",
+      "line": 36643,
+      "url": "https://godsgracegodsglory.com/category/music/page/2/",
+      "sha256": "0b864637f6f297096c5eaadbeac6257ba85fb5410cfbb2115279445a04dd9f43",
+      "n_chars": 18313
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L37158",
+      "line": 37158,
+      "url": "https://window.brenau.edu/articles/fruit-family-tree/",
+      "sha256": "f76bd16cacbd0d8078157e33dfc1f107866b3bcb400e3a18c148dcee1e841b2a",
+      "n_chars": 12445
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L37418",
+      "line": 37418,
+      "url": "http://hd4arab.tk/andreas-flock-casino.html",
+      "sha256": "f1025aaf752a0a784a90a829f47710974bfbd00aa9e86517e84fc246a644f1b6",
+      "n_chars": 10861
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L37499",
+      "line": 37499,
+      "url": "https://forums.bowsite.com/tf/bgforums/thread.cfm?threadid=480955&messages=30&forum=10",
+      "sha256": "7a31d68da1f92d3ff1df2188c8b30214df14df53bf776e649dd73c3174aa301d",
+      "n_chars": 7057
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L38022",
+      "line": 38022,
+      "url": "https://welldoing.org/article/dissociation-understanding-impact-relational-trauma",
+      "sha256": "624491d6c34f923705563eab2656669686f3ac6bdd0b1a068f4233b32c9ce13d",
+      "n_chars": 7813
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L38508",
+      "line": 38508,
+      "url": "https://www.inkitt.com/stories/fanfiction/33305/chapters/11",
+      "sha256": "8d9458d966037e9141801534c97bfaf6b2fdcc7af2ae700c029aa6738361be1f",
+      "n_chars": 23955
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L39441",
+      "line": 39441,
+      "url": "https://www.tbr-olderissues.com/2014/07/on-reading-in-bed-montaigne-me/",
+      "sha256": "4700ca2ca2f07f810e786c61f2c756732c125ecfe54e5c069b41aed3d1d0b7ac",
+      "n_chars": 7626
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L39515",
+      "line": 39515,
+      "url": "https://www.skuid.com/privacy/",
+      "sha256": "e27ee1326669cd8b0d9dd8b5829f6dc91dd34583c55800714c1120a4e6dd8eb0",
+      "n_chars": 11137
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L39539",
+      "line": 39539,
+      "url": "https://musingsonwomenshealth.com/2016/08/03/leave-me-alone/",
+      "sha256": "a571af8eb0f40392a25da05edea546b0c4a97b4e4f08f0f0cec8709e0244aed2",
+      "n_chars": 7041
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L40415",
+      "line": 40415,
+      "url": "http://osherpanews.blogspot.com/2014/03/",
+      "sha256": "87252ab2ec8fec9b715b8b654dd9ed40646018b4ea2f87860bd59c211e932359",
+      "n_chars": 18663
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L40659",
+      "line": 40659,
+      "url": "http://www.agingfit.com/disclaimers-terms-copyright/",
+      "sha256": "a1e334304410f421d54ccdf848ac115725591b6a3f316c244161aba6a2352945",
+      "n_chars": 28312
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L41513",
+      "line": 41513,
+      "url": "http://reimaginechoreometrics.com/wp-includes/SimplePie/Parse/pdf.php?q=ebook-Radical-Sociology-of-Durkheim-and-Mauss.html",
+      "sha256": "b2a5751b5d42c34c9aca382c843ea50e66d406840bee9e123dac6910277e5610",
+      "n_chars": 8823
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L41554",
+      "line": 41554,
+      "url": "https://www.timeform.com/cheltenham-festival/results",
+      "sha256": "5182f4e0bad6d711b86c46599069c6c662bd0ad7038a37eb0278d5b366f50219",
+      "n_chars": 17062
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L41887",
+      "line": 41887,
+      "url": "http://freestockphotos.com/COMING1/ShroudofTurin.htm",
+      "sha256": "3a52ce27302cc779e45eeea6467e41ce07d4ae42b9fecc5643e7dd73658703c1",
+      "n_chars": 11719
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L42078",
+      "line": 42078,
+      "url": "https://www.techylib.com/el/view/liftdrove/david_l._hu_assistant_professor_of_mechanical_engineering_and_bio",
+      "sha256": "ab139929a05fb4a53d505e77c51e088bdd725323ee0d7af69a5cbdc23f47ef0e",
+      "n_chars": 9441
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L42165",
+      "line": 42165,
+      "url": "http://www.vwtype3and4club.org.uk/forum/viewtopic.php?f=31&t=6019&p=53259",
+      "sha256": "2eb2cff8ab09bef47df6b9fc9a61d0c6e2b82dbd7500958cc78dd21d1becea26",
+      "n_chars": 7891
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L42577",
+      "line": 42577,
+      "url": "https://www.appfutura.com/developers/mobile-application-development-company-agileinfowayscom",
+      "sha256": "df56d15b87d61a4da293478810e3f36142efa201fe15a0b642aeb67d1605385e",
+      "n_chars": 19601
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L42580",
+      "line": 42580,
+      "url": "http://www.chattanoogabar.org/138.11/how-to-find-a-lawyer",
+      "sha256": "9a59b8e37cffeda214273fe4b4369cdf99d9ba3a86b6052f67535e1595110db2",
+      "n_chars": 11147
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L42886",
+      "line": 42886,
+      "url": "https://hectormrobles.com/2018/12/22/humanitys-problem-with-faith/",
+      "sha256": "3081f7be46865a1b9f7d16d96f84c09d7170673f3f96cc30170fc48de4aa88ba",
+      "n_chars": 8235
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43034",
+      "line": 43034,
+      "url": "https://littleearthlingphotography.com/bellingham-family-photographer/lilja-6214/",
+      "sha256": "0906597e91889cf9ecec5789f8cc74d753083657263ef47e1c19c25ff887b51f",
+      "n_chars": 7593
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43122",
+      "line": 43122,
+      "url": "http://smyth-consulting.org/resume/smyth_resume.htm",
+      "sha256": "170e57224d4d0c412780e6b4040cab6b8c3f9637c01fb7b65a90ef8b350033e6",
+      "n_chars": 9980
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43314",
+      "line": 43314,
+      "url": "https://www.creativechakra.com/tag/creative-chakra-spa/",
+      "sha256": "5231e2005e7a6e634442a400c5e0e4ca77b2d340b274fae94289edf137f944fa",
+      "n_chars": 8383
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43345",
+      "line": 43345,
+      "url": "http://vfxvoice.com/isle-of-dogs-how-every-frame-was-touched-by-vfx/",
+      "sha256": "aafb330a8f563695007b6b779a9c4547a5b3ba21a0a6cfeaaad46b8d72aaf7dd",
+      "n_chars": 7386
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43573",
+      "line": 43573,
+      "url": "https://hubpages.com/money/Popular-Flea-Market-Products",
+      "sha256": "1445053fd431b0d3473eb4550829e9e515dbb7186cbc9ed1e962f7e16e40de63",
+      "n_chars": 9047
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43612",
+      "line": 43612,
+      "url": "http://vivisjournal.com/",
+      "sha256": "23a5cd013a2ad0f24d096cc9cc4749a411ede11239331f66e2c3d767dc3d84c9",
+      "n_chars": 16338
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43826",
+      "line": 43826,
+      "url": "https://www.sugarfreemom.com/recipes/no-bake-sugar-free-coffee-cheesecake/?replytocom=144473",
+      "sha256": "90619992fa3146fe2b0d77e92b60841421df0dfb1584f6c531fa1188b13d54e2",
+      "n_chars": 9901
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L43939",
+      "line": 43939,
+      "url": "https://www.regencymedicalcentre.com/endoscopy/",
+      "sha256": "1ed691094c69f5b38ea4ff67f7dc54db9f0f155ae9658ab65b350c97e88e257a",
+      "n_chars": 12146
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L44239",
+      "line": 44239,
+      "url": "https://authorizedboots.com/2017/04/15-survival-adventures-every-prepper-should-read/",
+      "sha256": "70ceed57197a2b00913636034863f7e1e87143b6732e3675c9af48fbf66ddbe1",
+      "n_chars": 14241
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L44385",
+      "line": 44385,
+      "url": "https://niagara.cioc.ca/tresults.asp?TC=PH-1250.1400",
+      "sha256": "f03228bdc24e9ca341bee512fd4e5ab90ccf94c423ad334018ba80784fed9174",
+      "n_chars": 15702
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L44944",
+      "line": 44944,
+      "url": "http://news.pioneergroup.com/manisteenews/2014/06/05/100-years-ago-140/",
+      "sha256": "f512016930c4511fd9c6ed0134d3c883bd4c1dbf100b87bb61da73bcb29f9047",
+      "n_chars": 8177
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L45853",
+      "line": 45853,
+      "url": "https://www.icr.org/article/balancing-body-temperature",
+      "sha256": "0a6f0f501d9de127ec201af04445444fd3a6b941be2e3f61f66a62b6b493863c",
+      "n_chars": 7985
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L45927",
+      "line": 45927,
+      "url": "https://www.dogexperts.info/german-australian-shepherd/",
+      "sha256": "b5b4d99be6932ca37b9abd5312caf9a047c7da2de19e020a8cb4e69a6ef0d696",
+      "n_chars": 10383
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L46046",
+      "line": 46046,
+      "url": "https://answers.loopnet.com/Question/Can-anyone-explain-what-functions-a-realtor-tenant-rep-performs-and-who-would-need-one_4473/",
+      "sha256": "64689aad11fc08862b506b1a21a2f97fd3168a4f88894e35d42edab6e614b14b",
+      "n_chars": 9887
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L46179",
+      "line": 46179,
+      "url": "https://cambridge.nuvustudio.com/studios/air-boston",
+      "sha256": "cbc257956b1151f1fae151386c74efb601fa295d9b7afd5e3cb6c1e221128414",
+      "n_chars": 25312
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L46788",
+      "line": 46788,
+      "url": "http://www.caryana.org/program/part2bb.html",
+      "sha256": "2cc2c19b47f5f49c0f2859561c7ec07fef6129cbaeb34bd98a217edaf96f87c3",
+      "n_chars": 28086
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L46810",
+      "line": 46810,
+      "url": "https://www.knightdalestation.com/category/knightdale-station-2/",
+      "sha256": "8f5dac34114225c7aa85c27cff67440301361ac42eadf567716c0ea6fd450f98",
+      "n_chars": 9092
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L46815",
+      "line": 46815,
+      "url": "https://courses.lumenlearning.com/atd-hostos-ushistory/chapter/popular-culture-and-mass-media/",
+      "sha256": "a4cda3f8366d34a90acb478661c1dd0bff7189da0ad54092079949b5b89572b2",
+      "n_chars": 7084
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L47002",
+      "line": 47002,
+      "url": "https://www.nzrc.org.nz/training/CORE/core-advanced/",
+      "sha256": "296fe643af697f947996d713041b59a1e368e7591b3c213e76611c57a137823a",
+      "n_chars": 8279
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L47225",
+      "line": 47225,
+      "url": "http://www.psypokes.com/forums/viewtopic.php?f=24&t=18722&view=previous",
+      "sha256": "b2dbec47e6caef63e429cd522720fd34b3be220bf55119bf86d833f37760d547",
+      "n_chars": 9022
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L47319",
+      "line": 47319,
+      "url": "http://navyrecognition.com/index.php/news/defence-news/year-2012-news/october.html",
+      "sha256": "4a5fef799068833a9d705b866cbbe1285cc3866e2c32505f75168256e2f537a3",
+      "n_chars": 8058
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L47519",
+      "line": 47519,
+      "url": "https://saintcorynado.wordpress.com/",
+      "sha256": "79f632e8ca6c3579fb9c1fdd34277704eb5b3a9f451a867319837cab3a894eec",
+      "n_chars": 7264
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L48079",
+      "line": 48079,
+      "url": "http://excelpanda.com/what-does-radioactive-dating-measure-of-a-man.html",
+      "sha256": "d079bf37ac27b0472c3636c299a9fd93b186d215a079750e564570d1b71f806b",
+      "n_chars": 7705
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L48731",
+      "line": 48731,
+      "url": "https://kungfukingdom.com/who-am-i-movie-review/",
+      "sha256": "7e63c02bbd36a0c95a79d8ddfa3c15cc77bc6047050dd0516db3cb499fba6336",
+      "n_chars": 7791
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L48832",
+      "line": 48832,
+      "url": "http://midiaindoor.com/diseconomies.html",
+      "sha256": "cb5de60fe0410dd55dc4d1c64273a7de881e1e4ce6563ce4d4d037d36efb62bb",
+      "n_chars": 7960
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L49522",
+      "line": 49522,
+      "url": "http://simple-fire.com/Camper%20Instructions.htm",
+      "sha256": "067ea5db560e2637f2d13b7de2ab8898379857e8b389fa65a6641fa176d23bc8",
+      "n_chars": 9311
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L49586",
+      "line": 49586,
+      "url": "https://betterlivingwithfido.com/kong-cozies-dog-squeaky-toys-review/",
+      "sha256": "a1a27cd51193c5e14d7af313d84f590528c7761ea99d6c2fc0337975962e1106",
+      "n_chars": 7739
+    }
+  ]
+}

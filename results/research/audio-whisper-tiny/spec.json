@@ -1,0 +1,44 @@
+{
+  "model_id": "openai/whisper-tiny",
+  "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+  "dataset": "hf-internal-testing/librispeech_asr_dummy",
+  "data_revision": "5be91486e11a2d616f4ec5db8d3fd248585ac07a",
+  "calibration_indices": {
+    "0": [
+      0,
+      1
+    ],
+    "1": [
+      2,
+      3
+    ],
+    "2": [
+      4,
+      5
+    ]
+  },
+  "evaluation_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "budgets": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "rank_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "generation_max_tokens": 64,
+  "scope": "decoder self-attention KV only; cross-attention KV and audio encoder uncompressed",
+  "evidence_limit": "real speech fixture, small same-corpus/speaker sample; not official LibriSpeech benchmark"
+}

@@ -1,0 +1,7 @@
+{
+  "repository": "meta-llama/Llama-3.2-1B",
+  "access": "unavailable",
+  "exception_class": "GatedRepoError",
+  "http_status": 403,
+  "weights_downloaded_by_check": false
+}

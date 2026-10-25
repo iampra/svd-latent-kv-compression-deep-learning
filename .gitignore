@@ -17,6 +17,7 @@ KV_Cache_Three_Member_Task_Plan.docx
 data/cache/
 results/opt/*-smoke/
 logs/
+!results/research/logs/
 .ipynb_checkpoints/
 # per-window / per-example eval dumps (~1 MB per condition); summaries and metrics/ are kept
 results/opt/*/per_example/

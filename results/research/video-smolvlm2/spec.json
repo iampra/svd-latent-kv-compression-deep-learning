@@ -1,0 +1,35 @@
+{
+  "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+  "revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+  "dataset": "hf-internal-testing/fixtures_videos",
+  "data_revision": "e975b1ee56569c79c512e86560b8dab6812d6739",
+  "calibration_clips": [
+    "archery.mp4"
+  ],
+  "evaluation_clips": [
+    "Big_Buck_Bunny_720_10s_10MB.mp4",
+    "sample_demo_1.mp4",
+    "tiny_video.mp4"
+  ],
+  "frames": 2,
+  "frame_selection": "uniform endpoints decoded explicitly with PyAV; real timestamps",
+  "caption_limit": 16,
+  "rank_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "budget": 0.5,
+  "calibration_modes": [
+    "text_only_same_question_and_teacher_caption",
+    "matched_video"
+  ],
+  "target": "preserve uncompressed model captions/distributions, not true video-QA accuracy",
+  "limitations": [
+    "one calibration clip",
+    "three fixed held-out test fixtures",
+    "no human ground truth",
+    "possible shared source footage",
+    "short generated references"
+  ]
+}

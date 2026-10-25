@@ -1,0 +1,13 @@
+{
+  "status": "failed_initial_numerical_gate",
+  "before_compression_outcomes": true,
+  "comparison": "latent cached split vs whole",
+  "mismatched_elements": 2,
+  "total_logit_elements": 4861952,
+  "greatest_failing_abs_difference": 0.00011050701141357422,
+  "atol": 0.0001,
+  "rtol": 0.0001,
+  "original_log_sha256": "2c3c59adb6d719f927392908faa0058a9350782925e38725677e3cd938ac6c24",
+  "amendment": "research/AMENDMENTS.md#A2",
+  "resumed_as": "deepseek-distill-cpu-gate2"
+}

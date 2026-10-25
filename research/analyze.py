@@ -162,8 +162,13 @@ def analyze(figures=True):
         for path in sorted(directory.rglob("*.json")):
             inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "human_verified": False})
     historical, dtype = audit_historical()
-    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json",
+    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json",
                   ROOT/"deepseek-distill-cpu/failure.json"]
+    supporting += [ROOT/"logs/deepseek-distill.log", ROOT/"logs/final-tests.log", ROOT/"logs/video-probe.log", ROOT/"logs/video-probe-pyav.log"]
+    for study, logfile in (("math-parent-cpu", "math-parent.log"), ("deepseek-distill-cpu-gate2", "deepseek-distill-gate2.log"),
+                           ("audio-whisper-tiny", "audio.log"), ("video-smolvlm2", "video.log")):
+        if (ROOT/study/"completion.json").exists():
+            supporting.append(ROOT/"logs"/logfile)
     supporting += sorted(Path("results/opt/opt-1p3b").glob("*.json"))
     supporting += sorted(Path("results/opt/opt-1p3b/metrics").glob("*.json"))
     supporting += sorted(Path("results/qwen25").glob("*manifest.json"))
@@ -177,6 +182,18 @@ def analyze(figures=True):
     csv_file(out/"speech_memory.csv", memory)
     csv_file(out/"energy_loss_correlations.csv", mechanisms)
     csv_file(out/"imported_opt_metrics.csv", historical)
+    indexed_opt = {row["condition"]: row for row in historical}
+    imported_contrasts = []
+    for budget in (75, 50, 25):
+        energy = indexed_opt[f"energy_b{budget}"]
+        losses = [indexed_opt[f"loss_b{budget}_seed{s}"] for s in range(3)]
+        imported_contrasts.append({"budget_pct": budget, "energy_ppl": energy["ppl"],
+            "loss_ppl_seed_range": [min(r["ppl"] for r in losses), max(r["ppl"] for r in losses)],
+            "loss_minus_energy_nll": [r["mean_nll"]-energy["mean_nll"] for r in losses],
+            "piqa_acc_difference": [r["piqa_acc"]-energy["piqa_acc"] for r in losses],
+            "arc_easy_acc_difference": [r["arc_easy_acc"]-energy["arc_easy_acc"] for r in losses],
+            "scope": "imported aggregate results; no paired inferential interval without per-example evidence"})
+    write_json(out/"imported_opt_contrasts.json", imported_contrasts)
     csv_file(out/"historical_qwen_dtype_audit.csv", dtype)
     write_json(out/"study_status.json", ledger)
     write_json(out/"evidence_inventory.json", {"human_verification_complete": False, "files": inventory})
@@ -275,6 +292,32 @@ def plot(out, metrics, historical):
     fig.suptitle("Bounded multimodal diagnostics\nVideo: 3 fixture clips (dots), mean (bar); speech: 8 recordings, no population inference", fontsize=12)
     fig.savefig(out/"multimodal_outcomes.png", dpi=180)
     fig.savefig(out/"multimodal_outcomes.svg")
+    plt.close(fig)
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.8), constrained_layout=True)
+    for ax, (study, rows) in zip(axes, groups[:3]):
+        ax.set_title(study.replace("-", " "), fontsize=10)
+        if not rows:
+            ax.text(.5, .5, "Run incomplete", ha="center", transform=ax.transAxes)
+            continue
+        indexed = {r["condition"]: r for r in rows}
+        energy = indexed["energy_b50"]["mean_nll"]
+        comparisons_path = ROOT/study/"comparisons.json"
+        comparisons = read(comparisons_path) if comparisons_path.exists() else {}
+        for seed in range(3):
+            name = f"loss_b50_seed{seed}"
+            delta = indexed[name]["mean_nll"]-energy
+            if comparisons:
+                lo, hi = comparisons[name]["descriptive_bootstrap_95"]
+                ax.plot([seed, seed], [lo, hi], color="#D55E00", lw=2)
+            ax.scatter(seed, delta, color="#D55E00", s=35)
+        ax.axhline(0, color="black", lw=.8, ls="--")
+        ax.set_xticks([0, 1, 2], ["Seed 0", "Seed 1", "Seed 2"])
+        ax.set_ylabel("Loss minus energy NLL (nats)")
+        ax.text(.5, .98, "Conditional window intervals" if comparisons else "Imported; intervals unavailable",
+                transform=ax.transAxes, va="top", ha="center", fontsize=8)
+    fig.suptitle("50% retained KV: prespecified text contrast\nLower favors loss allocation; panels have different scales and protocols", fontsize=12)
+    fig.savefig(out/"text_primary_contrast.png", dpi=180)
+    fig.savefig(out/"text_primary_contrast.svg")
     plt.close(fig)
 
 

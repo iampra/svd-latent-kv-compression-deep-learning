@@ -1,0 +1,8 @@
+{
+  "command": ".venv/Scripts/python.exe -m pytest tests -q",
+  "passed": 66,
+  "failed": 0,
+  "duration_seconds": 31.16,
+  "log_sha256": "03589314bf5d41dd593948fc337d81988c93605f6986a25951f7ba062de459ac",
+  "scope": "unit/integration controls, not pretrained benchmark reproduction"
+}

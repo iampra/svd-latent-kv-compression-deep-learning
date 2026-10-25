@@ -47,7 +47,7 @@ class Allocation:
                 "objective": self.objective}
 
 
-def allocate(options, budget_bytes):
+def allocate(options, budget_bytes, exact=False):
     """Return a deterministic global optimum of the additive surrogate.
 
     Ties prefer fewer bytes, then lexicographically smaller rank tuples.
@@ -67,6 +67,8 @@ def allocate(options, budget_bytes):
     if minimum > budget_bytes:
         raise ValueError(f"Infeasible budget {budget_bytes}; minimum is {minimum} bytes")
     divisor = reduce(gcd, (o.cost_bytes for rows in choices for o in rows))
+    if exact and budget_bytes % divisor:
+        raise ValueError("Exact budget is unreachable on this rank grid")
     capacity = budget_bytes // divisor
     suffix_min = [0] * (len(choices) + 1)
     for i in range(len(choices) - 1, -1, -1):
@@ -82,6 +84,11 @@ def allocate(options, budget_bytes):
                 candidate = (damage + o.damage, path + (o.rank,))
                 if new_cost not in next_states or candidate < next_states[new_cost]:
                     next_states[new_cost] = candidate
+        # Such dominance only applies to a cap, not an equality constraint:
+        # spending additional bytes may be mandatory under exact matching.
+        if exact:
+            states = next_states
+            continue
         # A cheaper state with <= damage dominates a more expensive one.
         states = {}
         best_damage = float("inf")
@@ -89,7 +96,12 @@ def allocate(options, budget_bytes):
             if next_states[cost][0] < best_damage:
                 states[cost] = next_states[cost]
                 best_damage = next_states[cost][0]
-    cost, (damage, path) = min(states.items(), key=lambda x: (x[1][0], x[0], x[1][1]))
+    if exact:
+        if capacity not in states:
+            raise ValueError("Exact budget is unreachable on this rank grid")
+        cost, (damage, path) = capacity, states[capacity]
+    else:
+        cost, (damage, path) = min(states.items(), key=lambda x: (x[1][0], x[0], x[1][1]))
     return Allocation(dict(zip(units, path)), cost * divisor, budget_bytes, damage)
 
 

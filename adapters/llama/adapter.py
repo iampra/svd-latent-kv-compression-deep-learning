@@ -25,8 +25,8 @@ def install(model, factors, ranks, cache=None):
         raise ValueError("Adapter already installed; uninstall it before changing ranks")
     if model.training:
         raise ValueError("Call model.eval() before installing the inference adapter")
-    if model.config.model_type != "llama":
-        raise ValueError("Expected a Llama model")
+    if model.config.model_type not in {"llama", "qwen2"}:
+        raise ValueError("Expected a Llama or Qwen2 model with unnormalized Q/K projections")
     if model.config._attn_implementation != "eager":
         raise ValueError("Load with attn_implementation='eager' to preserve causal masking")
     layers = model.model.layers
@@ -54,14 +54,16 @@ def install(model, factors, ranks, cache=None):
                 raise ValueError(f"Factor geometry mismatch at layer {i} {kind}")
             if not all(torch.isfinite(t).all() for t in (U, S, Vh)):
                 raise ValueError(f"Nonfinite factors at layer {i} {kind}")
-            left = (U[:, :r] * S[:r]).detach().to(proj.weight.device, torch.float32)
-            right = Vh[:r].detach().to(proj.weight.device, torch.float32)
+            # Keep the full basis once so a sensitivity sweep can update prefix
+            # ranks without repeatedly transferring/factorizing every layer.
+            left = (U * S).detach().to(proj.weight.device, torch.float32)
+            right = Vh.detach().to(proj.weight.device, torch.float32)
             unit_factors[kind] = (left, right)
         prepared.append(unit_factors)
 
     originals = [layer.self_attn.forward for layer in layers]
     for i, layer in enumerate(layers):
-        layer.self_attn.forward = types.MethodType(_forward(i, prepared[i], rotary), layer.self_attn)
+        layer.self_attn.forward = types.MethodType(_forward(i, prepared[i], rotary, ranks), layer.self_attn)
 
     def prepare_cache(module, args, kwargs):
         use_cache = kwargs.get("use_cache", model.config.use_cache)
@@ -80,7 +82,7 @@ def install(model, factors, ranks, cache=None):
     return model
 
 
-def _forward(layer_idx, factors, rotary):
+def _forward(layer_idx, factors, rotary, ranks):
     def forward(attn, hidden_states, position_embeddings=None, attention_mask=None,
                 past_key_values=None, cache_position=None, position_ids=None, **kwargs):
         if attn.training:
@@ -99,9 +101,11 @@ def _forward(layer_idx, factors, rotary):
         if position_embeddings is None:
             position_embeddings = rotary(q, position_ids)
         h = hidden_states.float()
+        rk = _unit(ranks, layer_idx, "k")
+        rv = _unit(ranks, layer_idx, "v")
         with torch.autocast(device_type=h.device.type, enabled=False):
-            k_lat = (h @ factors["k"][1].T).unsqueeze(1)
-            v_lat = (h @ factors["v"][1].T).unsqueeze(1)
+            k_lat = (h @ factors["k"][1][:rk].T).unsqueeze(1)
+            v_lat = (h @ factors["v"][1][:rv].T).unsqueeze(1)
             all_positions = position_ids
             if past is not None:
                 if not isinstance(past, LlamaLatentCache):
@@ -109,8 +113,8 @@ def _forward(layer_idx, factors, rotary):
                 k_lat, v_lat = past.update(k_lat.to(past.latent_dtype), v_lat.to(past.latent_dtype),
                                            layer_idx, {"position_ids": position_ids})
                 all_positions = past.layers[layer_idx].positions
-            k = (k_lat.squeeze(1).float() @ factors["k"][0].T)
-            v = (v_lat.squeeze(1).float() @ factors["v"][0].T)
+            k = (k_lat.squeeze(1).float() @ factors["k"][0][:, :rk].T)
+            v = (v_lat.squeeze(1).float() @ factors["v"][0][:, :rv].T)
             if attn.k_proj.bias is not None:
                 k = k + attn.k_proj.bias.float()
             if attn.v_proj.bias is not None:

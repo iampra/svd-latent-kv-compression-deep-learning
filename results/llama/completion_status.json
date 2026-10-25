@@ -1,0 +1,34 @@
+{
+  "owner": "Member 2",
+  "implementation": {
+    "llama_attention_adapter": "complete",
+    "hf_latent_cache": "complete",
+    "uniform_energy_loss_aware_allocation": "complete",
+    "configuration_and_protocol": "complete",
+    "experiment_runner_and_factor_export": "complete"
+  },
+  "validation": {
+    "command": "python -m pytest tests/allocation tests/llama -q",
+    "passed": 15,
+    "failed": 0,
+    "device": "cpu",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "smoke_report": "smoke/smoke_report.json",
+    "scope": "random tiny Llama correctness and integration; not pretrained quality"
+  },
+  "pretrained_experiments": {
+    "Llama-3.2-1B": "not_run",
+    "Llama-3.2-3B": "not_run",
+    "requirements": [
+      "Authorized access to the gated pretrained checkpoints, or local checkpoint files",
+      "Pinned-tokenizer calibration and separate held-out token blocks"
+    ],
+    "hardware": "CPU is supported; CUDA is optional and substantially accelerates full experiments"
+  },
+  "external_benchmarks": {
+    "WikiText-2": "not_run; Member 3 evaluator/data integration",
+    "PIQA": "not_run; Member 3 task harness",
+    "ARC-Easy": "not_run; Member 3 task harness"
+  }
+}

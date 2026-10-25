@@ -1,0 +1,14 @@
+.venv/
+.venv-llama/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Pretrained SVD tensors are large; manifests and measured outputs remain tracked.
+factors/
+results/llama/**/factors/
+# Downloaded/tokenized corpora are regenerated from recorded dataset revisions.
+data/raw/
+data/processed/

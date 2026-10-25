@@ -1,0 +1,2 @@
+-r requirements-llama.txt
+pyarrow==26.0.0

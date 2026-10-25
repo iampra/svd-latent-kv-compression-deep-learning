@@ -1,0 +1,221 @@
+# When does a better rank budget preserve a model?
+
+AI-assisted research working draft. This is a repository study and self-audit,
+not independent peer review or a human-verified, submission-ready manuscript.
+Numerical tables are regenerated from artifacts; an accountable human still
+needs to verify sources, interpretation and publication claims. See
+[procedural skills and their citation](SKILLS.md).
+
+## We began with a conditional hypothesis
+
+An SVD can tell us how much weight energy a reduced rank discards. It cannot
+tell us, by itself, how much that direction matters for the inputs a model
+actually receives. Our hypothesis was that measuring the loss caused by
+compressing each layer's K or V projection would give a more useful allocation
+than weight energy or a uniform rank, at the same actual KV payload bytes.
+
+There was a reason to expect this to work: calibration observes both weights
+and activations. There were also reasons it could fail. One short document can
+give a noisy importance estimate. The loss of compressing several projections
+together need not equal the sum of compressing each projection separately.
+An allocation that preserves ordinary text likelihood may damage a long chain
+of reasoning. A speech decoder's self-cache may be a small part of its total
+memory. These were testable boundaries, not details to remove after the fact.
+
+[Related work](RELATED_WORK.md) puts this in context: low-rank KV storage,
+activation-aware compression and adaptive ranks already exist. Our current
+evidence compares three allocation objectives and their failure modes. It does
+not establish novelty or superiority over Palu, activation-aware methods,
+online subspaces or low-bit cache quantization.
+
+[PLAN.md](PLAN.md) fixes the new CPU experiment design before its compression
+outcomes. [AMENDMENTS.md](AMENDMENTS.md) retains subsequent changes, including a
+failed numerical gate. Imported teammate results were already known and are
+analyzed as historical evidence, not prospective confirmations.
+
+## The first result was a change in what needed doing
+
+Fetching main alone would have missed the teammate's `yash` branch. It contained
+a substantive OPT implementation, shared fixed data manifests, a cache-aware
+evaluator, and completed OPT-1.3B GPU results. We merged this work into the
+separate research branch and reconciled the allocation contract. The local
+solver now supports exact equality of cache bytes, with exhaustive small-case
+checks. The old less-than-or-equal mode remains available for its earlier callers.
+
+This matters scientifically: a nominally better allocation can be misleading
+if it quietly uses a different memory budget or evaluator. The new text adapter
+implements the same reset/step/cache-bytes interface. Its factors are prepared
+once, and trials switch prefix ranks without reconstructing the whole model.
+This makes the comparison feasible and keeps trial bookkeeping consistent.
+
+We chose the actual Qwen2.5-Math parent and DeepSeek R1 distill, rather than
+another arbitrary chat model. [The DeepSeek model card](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B)
+identifies the distilled family and its base. The pair gives a relevant training
+contrast while fitting local RAM. However, the checkpoints have tokenizer,
+configuration and prompting differences. Their comparison cannot isolate
+distillation causally. R1-Distill-Qwen uses Qwen attention: testing it is not a
+test of native DeepSeek MLA. Audio and video were added as small, separate
+questions rather than as evidence that all attention architectures are interchangeable.
+
+## Before judging quality, we checked the computation
+
+Native versus full-rank controls ask whether our altered computation recovers
+the original model within a declared numerical tolerance. Cached-versus-whole
+and reset checks ask whether the result depends incorrectly on the stepping
+pattern. Actual byte measurements ask whether the allocation meets its budget.
+These controls support only the tested inputs and tolerances, not universal
+correctness or bitwise identity.
+
+The initial DeepSeek run stopped: 2 of 4,861,952 cached-versus-whole logit values
+failed a strict pointwise test. The greatest failing absolute difference was
+0.000110507. Its full-rank whole-prefill comparison had passed. We retained
+that failure and added the native model's own chunking drift to the diagnostic,
+with explicit absolute, relative and predictive-NLL bounds. The amended run
+uses a different directory. This change was post hoc to the numerical control,
+before any DeepSeek compressed-quality outcome; it is not an untouched
+preregistration. See the original log and gate-2 verification artifacts.
+
+The video processor also initially failed on an installed decoder keyword.
+Explicit PyAV frame decoding resolved the input compatibility issue. For each
+clip, the prepared-embedding decoder path was checked against the full VLM;
+the recorded bridge error was zero. Full-rank NLL controls passed for speech
+and video, with absolute differences about 1.17e-7 and 4.37e-7 respectively.
+These are quality-preservation controls, not end-to-end speed benchmarks.
+
+## Historical evidence supported the idea, with important qualifications
+
+The imported OPT-1.3B study is the strongest benchmark-scale evidence currently
+in this repository: 128 C4 calibration documents per seed, 1024-token contexts,
+three seeds, 280 WikiText-2 windows, 1838 PIQA validation and 2376 ARC-Easy test
+examples. At 50% cache payload, energy PPL is 17.6674; loss-aware PPL is about
+17.37--17.39. Uniform is 18.114 and native about 16.803. The loss-aware allocation
+therefore reduces the damage of compression; it does not restore native quality.
+Task accuracies must be read alongside likelihood, and their small changes are
+not independent proof of a broad improvement. See
+[the imported metrics](../results/opt/opt-1p3b/summary.csv).
+
+We recomputed these summaries and reviewed their provenance; we did not rerun
+the pretrained OPT GPU study. Its missing per-example dumps prevent a defensible
+paired uncertainty estimate from the retained summary alone. The recorded
+runtime versions also differ from the teammate's requirements minima. Original
+versions remain recorded rather than being silently presented as our CPU stack.
+OPT-2.7B has verification and partial calibration, not completed quality results.
+
+The historical Qwen pilots are more limited: they compare uniform and energy
+on a repeated short, in-domain text and lack held-out loss-aware measurements.
+An audit also found that their latent cache is FP32 while model execution is
+BF16. For Qwen-3B at 512 tokens, the reported 75% latent payload is 28,311,552
+bytes, whereas the geometry-derived native BF16 payload is 18,874,368 bytes.
+Thus the 75%, 50% and 25% rank settings correspond to 150%, 100% and 50% of
+that native BF16 payload. This comparison concerns payload, not measured peak
+process memory. Within-method equal-byte comparisons remain informative, but
+the nominal rank reduction cannot be called the same native-cache memory saving.
+[The dtype audit CSV](../results/research/analysis/historical_qwen_dtype_audit.csv)
+shows the calculation for all three checkpoints.
+
+## The speech result separated likelihood, recognition and memory
+
+Whisper-tiny runs locally on real recordings from a small LibriSpeech test
+fixture. Six recordings provide two calibration examples for each of three
+seeds, and eight other recordings are evaluated. They come from a narrow fixture
+with a shared speaker; these are not official LibriSpeech benchmark results.
+We compress only the four-layer decoder's self-attention KV and retain native
+cross-attention KV and encoder features. Greedy decoding has a 64-token cap and
+a declared simple word normalization, rather than the official benchmark scorer.
+
+Native transcript NLL is 1.56177 with WER 0.12422. At 50% self-KV, both uniform
+and energy select the same ranks: NLL 1.76049, WER 0.13043. Loss-aware NLL is
+1.69610, 1.61443 and 1.61976 across seeds, a directional improvement over energy
+in all three. WER is 0.13043, 0.13043 and 0.10559: better likelihood does not
+translate into consistent recognition gains. It is not justified to average
+away the two unchanged WER outcomes and announce universal task preservation.
+
+At 75%, the loss-aware result reverses for two seeds: their NLLs are 1.65547
+and 1.57616 against energy's 1.57421; seed 2 is slightly better at 1.57294.
+The first seed's degradation is meaningful to the hypothesis. One plausible
+explanation is noisy calibration interacting with an additive approximation;
+the present design does not isolate that explanation. More calibration speech
+and multiple speakers are the direct next intervention.
+
+At 25%, all units are forced to the minimum rank. Every method therefore has
+the same allocation and NLL 5.47780/WER 0.86335. This shows severe compression
+damage at the boundary, not a null test of the allocation hypothesis. A finer
+grid below and above the boundary is needed to compare strategies there.
+
+The memory story is equally important. Each example retains 18,432,000 bytes of
+cross-attention KV plus 2,304,000 bytes of encoded features. The native
+self-cache for the first evaluated utterance is only 294,912 bytes. Halving
+that self-cache saves 147,456 bytes, about 0.79% of self-plus-cross KV in this
+example. The encoder features and weights are additional. A true 50% targeted
+self-cache saving is not a 50% total ASR memory saving. All per-utterance counts
+are in [speech_memory.csv](../results/research/analysis/speech_memory.csv).
+
+## Video calibration improved preservation, not established understanding
+
+SmolVLM2 receives two fixed endpoint frames from each actual video, at the same
+preprocessing settings for every method. One archery clip calibrates the ranks;
+three other public fixture clips evaluate them. The native model generates a
+16-token caption for each clip. These captions and the native distribution are
+pseudo-references: KL measures fidelity to that teacher, and NLL measures how
+likely its captions remain. A mistaken native caption can still be preserved.
+
+At exactly 8,847,360 decoder-KV bytes per evaluated clip (half the native
+17,694,720), uniform NLL/KL are 7.43225/5.94813 and energy 7.55120/6.12432.
+Loss allocation with text-only calibration gives 2.83802/1.74039; video-matched
+calibration gives 2.44631/1.32000. The matched condition improves both outcomes
+on each of the three clips. This is a directional success for the tested
+calibration comparison, while its KL remains substantially above native zero.
+No method has demonstrated lossless compression or correct video answering.
+
+The natural interpretation is that calibration exposed the decoder to visual
+features that matter during evaluation. A competing explanation remains: the
+video calibration prompt is also longer than the text-only prompt, and both use
+the same video-derived caption. The experiment does not independently separate
+visual content, prompt length and target conditioning. A length-matched text
+control, more calibration clips and naturally labeled video-QA examples are
+needed before calling this a causal modality effect. Public fixtures may share
+underlying content and are not representative independent benchmark samples.
+
+The vision encoder and its projected features are not compressed. Frame count
+and resolution therefore remain fixed rather than being used as hidden memory
+savings. Their byte counts are reported separately in the video manifest.
+
+## What remains bounded even after a pilot completes
+
+The new text pilots use one C4 document per calibration seed and twelve
+128-token WikiText-2 windows. This is deliberately much smaller than the shared
+full protocol. Windows are aligned across methods within a checkpoint, but
+checkpoint-specific tokenization can change the underlying sampled text spans
+between checkpoints. Raw PPL is not ranked across tokenizers. Conditional
+paired bootstrap intervals describe this fixed small sample; dependent windows
+and only three calibration seeds do not support population significance claims.
+
+The speech/video SVD factors were computed in memory. Their immutable weight
+revisions and spectra are recorded, but the original factor tensors were not
+persisted and hashed. Text factors are persisted and hash-checked. This is an
+explicit multimodal provenance gap, not a reason to claim a complete audit trail.
+Model/data revisions, selected examples, preprocessing, environment and code
+state are retained in manifests. Download caches and credentials are excluded
+from version control. The hash inventory attests to file identity, not human
+scientific verification.
+
+CPU jobs overlap, so their wall times are not fair comparative latency results.
+Our adapter reconstructs K/V for attention and preserves factor storage; payload
+savings need not imply a lower peak memory or faster inference. Those are
+separate measurements for a controlled GPU deployment study.
+
+## A stronger next study follows the failures
+
+The next use of GPU access should expand calibration and held-out evaluation,
+measure generated reasoning with realistic lengths, test more speakers and
+natural video-QA labels, and measure peak memory under controlled execution.
+Only then should a larger model be used to test a specific remaining question.
+[The resource/model plan](README.md#if-gpu-access-becomes-available) distinguishes
+the small text pair from native MLA and larger audio models and gives the
+architectural changes needed. No cloud GPU was purchased or assumed.
+
+The useful conclusion will be conditional: where loss-aware allocation wins,
+where it fails, and which proposed mechanism the next intervention can test.
+An exact solution of the allocator's surrogate is evidence about a constrained
+optimization problem. It is not proof that its prediction of a model's behavior,
+or the overall research program, is optimal.

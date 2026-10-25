@@ -19,6 +19,7 @@ from evaluation.lm import HFCachedLM
 from research.common import environment, file_hash, write_json
 from runner.environment import load_hf_token
 from runner.llama import load_factors
+from compression.svd import factor_hash
 
 DATASET = "openai/gsm8k"
 DATA_REVISION = "740312add88f781978c0658806c59bc2815b9866"
@@ -103,6 +104,8 @@ def run(config_file, output):
         "data_revision": DATA_REVISION, "test_indices": [0, 1, 2, 3], "likelihood_target_cap": 128,
         "generation_conditions": ["uncompressed", "loss_b50_seed0"], "generation_cap": 128,
         "extended_cap": 512, "extended_indices": [0],
+        "source_config_sha256": file_hash(config_file),
+        "surrogate_diagnostic": "all nine original loss allocations on their original calibration sample",
         "scope": "small deterministic probe; neither full GSM8K pass@1 nor a causal distillation comparison"}
     if (out / "spec.json").exists() and json.loads((out / "spec.json").read_text()) != spec:
         raise ValueError("Reasoning probe specification mismatch")
@@ -148,12 +151,38 @@ def run(config_file, output):
         write_json(path, result)
         return result
     results = {"uncompressed": evaluate("uncompressed", HFCachedLM(model))}
-    factors, _ = load_factors(cfg["factor_directory"], len(model.model.layers))
+    factors, paths = load_factors(cfg["factor_directory"], len(model.model.layers))
+    factor_manifest = json.loads((Path(cfg["factor_directory"]) / "manifest.json").read_text())
+    digest, hashes = factor_hash(paths)
+    if digest != factor_manifest["factor_hash"] or hashes != factor_manifest["file_hashes"]:
+        raise ValueError("Reasoning probe factor hashes differ from primary run")
     lm = LatentLM(model, factors)
     try:
         for name in ("uniform_b50", "energy_b50", "loss_b50_seed0", "loss_b50_seed1", "loss_b50_seed2"):
             lm.set_ranks(original_results[name]["allocation"]["ranks_by_unit"])
             results[name] = evaluate(name, lm)
+        from research.run_text import selected_data
+        from evaluation.nll import mean_nll
+        calibration, _, _ = selected_data(tok, cfg)
+        diagnostic_path = out / "surrogate_diagnostic.json"
+        diagnostic = json.loads(diagnostic_path.read_text()) if diagnostic_path.exists() else {}
+        for seed, sequences in calibration.items():
+            original_sensitivity = json.loads((Path(cfg["output"]) / f"sensitivity_seed{seed}.json").read_text())
+            for budget in cfg["budgets"]:
+                name = f"loss_b{round(budget*100)}_seed{seed}"
+                if name in diagnostic:
+                    continue
+                allocation = original_results[name]["allocation"]
+                lm.set_ranks(allocation["ranks_by_unit"])
+                joint = mean_nll(lm, sequences, cfg["chunk_size"])["mean_nll"]
+                observed = joint-original_sensitivity["baseline_nll"]
+                predicted = allocation["predicted_additive_delta_nll"]
+                diagnostic[name] = {"predicted_additive_calibration_delta_nll": predicted,
+                    "observed_joint_calibration_delta_nll": observed,
+                    "interaction_residual": observed-predicted,
+                    "heldout_delta_nll": original_results[name]["mean_nll"]-original_results["uncompressed"]["mean_nll"],
+                    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"}
+                write_json(diagnostic_path, diagnostic)
     finally:
         lm.close()
     write_json(out / "results.json", results)

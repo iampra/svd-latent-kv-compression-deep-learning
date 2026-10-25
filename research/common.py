@@ -5,8 +5,6 @@ import platform
 import subprocess
 
 import numpy as np
-import torch
-import transformers
 
 
 def write_json(path, value):
@@ -22,6 +20,8 @@ def file_hash(path):
 
 
 def environment():
+    import torch
+    import transformers
     return {"python": platform.python_version(), "torch": torch.__version__,
             "transformers": transformers.__version__, "platform": platform.platform(),
             "torch_threads": torch.get_num_threads(), "cuda": torch.cuda.is_available(),

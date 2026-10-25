@@ -1,5 +1,10 @@
 # KV-Cache Compression — 3-Member Project
 
+The integrated CPU research extension (DeepSeek distill/Math parent, speech,
+video, hypotheses and reproducible commands) is documented in
+[`research/README.md`](research/README.md). Generated completion records distinguish
+finished pilots from the full benchmarks still requiring additional compute.
+
 ## Owners
 - Member 1 (Pranav) — Qwen2.5 family + compression subsystem
 - Member 2          — Llama 3.2 family + allocation + integration

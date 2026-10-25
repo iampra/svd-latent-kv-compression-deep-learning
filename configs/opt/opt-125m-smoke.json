@@ -1,0 +1,23 @@
+{
+  "tag": "opt-125m-smoke",
+  "dtype": "float32",
+  "budgets": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "seeds": [
+    0
+  ],
+  "seq_len": 256,
+  "n_calibration": 4,
+  "calib_chunk": 256,
+  "eval_chunk": 64,
+  "max_windows": 8,
+  "max_task_examples": 40,
+  "smoke": true,
+  "model_id": "facebook/opt-125m",
+  "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+  "results_dir": "results/opt/opt-125m-smoke",
+  "factors_dir": "factors/opt-125m-smoke"
+}

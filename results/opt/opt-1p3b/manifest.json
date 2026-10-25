@@ -1,0 +1,60 @@
+{
+  "family": "opt",
+  "tag": "opt-1p3b",
+  "model_id": "facebook/opt-1.3b",
+  "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+  "tokenizer_revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+  "param_count": 1315758080,
+  "config": {
+    "num_hidden_layers": 24,
+    "hidden_size": 2048,
+    "num_attention_heads": 32,
+    "ffn_dim": 8192,
+    "max_position_embeddings": 2048,
+    "enable_bias": true,
+    "do_layer_norm_before": true
+  },
+  "attention": "multi-head (n_kv_heads == n_heads), learned positional embeddings (offset 2), no RoPE",
+  "runtime_dtype": "float16",
+  "svd_dtype": "float32",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 3080 Ti",
+  "software": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.20.2",
+    "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.39"
+  },
+  "code_commit": "d13d80834cf3adca8b9f60418e71e66ec91c06c1",
+  "code_dirty": false,
+  "data_protocol": "data-v1",
+  "data_manifest_sha256": {
+    "arc_easy_test.json": "53ab0811f4abb1e7c7670698a859d07cd8975a454587dc13ca372181bf90f4ca",
+    "calibration_seed0.json": "8f59116e88f772b6d6903f6b431fa70c3cd68d8dcca6d2675dda41e60a4a2a95",
+    "calibration_seed1.json": "8144c365a66c1c7120b8894f8b07a2c91d597686a6ca124887942c88b0e379e3",
+    "calibration_seed2.json": "bc72e7a7cf2aae3279a54bd28bf8ed21126f061bb9de2f9adff96a900a19a2fa",
+    "dev_c4_validation.json": "5f96622980b6f8a53cd2ca83c1a0f8f6b602923ff5c30e2f6aab83e23257fc6c",
+    "piqa_validation.json": "7c54ea5fc16ae6027e4c39f354c012db87416486e269af896bb704fe9f951925",
+    "wikitext2_test.json": "27c4770115b68cc19531b0003a3eff2225367b270c951569c3602cf40d489c13"
+  },
+  "settings": {
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seq_len": 1024,
+    "n_calibration": 128,
+    "calib_chunk": 1024,
+    "eval_chunk": 256,
+    "max_windows": null,
+    "max_task_examples": null,
+    "smoke": false
+  },
+  "batch_size": 1
+}

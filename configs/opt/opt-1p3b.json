@@ -1,0 +1,25 @@
+{
+  "tag": "opt-1p3b",
+  "dtype": "float16",
+  "budgets": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seq_len": 1024,
+  "n_calibration": 128,
+  "calib_chunk": 1024,
+  "eval_chunk": 256,
+  "max_windows": null,
+  "max_task_examples": null,
+  "smoke": false,
+  "model_id": "facebook/opt-1.3b",
+  "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+  "results_dir": "results/opt/opt-1p3b",
+  "factors_dir": "factors/opt-1p3b"
+}

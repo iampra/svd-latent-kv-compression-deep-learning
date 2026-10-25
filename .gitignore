@@ -12,3 +12,11 @@ results/llama/**/factors/
 # Downloaded/tokenized corpora are regenerated from recorded dataset revisions.
 data/raw/
 data/processed/
+*.pyc
+KV_Cache_Three_Member_Task_Plan.docx
+data/cache/
+results/opt/*-smoke/
+logs/
+.ipynb_checkpoints/
+# per-window / per-example eval dumps (~1 MB per condition); summaries and metrics/ are kept
+results/opt/*/per_example/

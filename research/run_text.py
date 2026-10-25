@@ -106,7 +106,14 @@ def run(config_path):
     parity_path = out / "verification.json"
     if not parity_path.exists():
         log("Verifying pretrained full-rank and cached decoding")
-        write_json(parity_path, verify(model, factors, evaluation[:1, :32], atol=1e-4, rtol=1e-4))
+        if config.get("numerical_gate_version", 1) == 2:
+            from research.verification import verify_latent_path
+            verification = verify_latent_path(model, factors, evaluation[:1, :32])
+            write_json(parity_path, verification)
+            if not verification["passed"]:
+                raise AssertionError("Amended numerical gate failed; no compression outcomes accepted")
+        else:
+            write_json(parity_path, verify(model, factors, evaluation[:1, :32], atol=1e-4, rtol=1e-4))
     elif not json.loads(parity_path.read_text())["passed"]:
         raise ValueError("Previous parity verification failed")
     metrics_dir = out / "metrics"

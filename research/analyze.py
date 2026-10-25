@@ -12,7 +12,7 @@ from research.common import file_hash, write_json
 
 ROOT = Path("results/research")
 STUDIES = ("math-parent-cpu", "deepseek-distill-cpu-gate2", "audio-whisper-tiny", "video-smolvlm2",
-           "reasoning-parent", "reasoning-distill")
+           "reasoning-parent", "reasoning-distill", "math-parent-budget75-ablation")
 
 
 def read(path):
@@ -162,8 +162,9 @@ def analyze(figures=True):
         for path in sorted(directory.rglob("*.json")):
             inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "human_verified": False})
     historical, dtype = audit_historical()
-    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json",
+    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json", ROOT/"input_manifest_audit.json",
                   ROOT/"deepseek-distill-cpu/failure.json"]
+    supporting += sorted((ROOT/"input-manifests").glob("*.json"))
     supporting += [ROOT/"logs/deepseek-distill.log", ROOT/"logs/final-tests.log", ROOT/"logs/video-probe.log", ROOT/"logs/video-probe-pyav.log"]
     for study, logfile in (("math-parent-cpu", "math-parent.log"), ("deepseek-distill-cpu-gate2", "deepseek-distill-gate2.log"),
                            ("audio-whisper-tiny", "audio.log"), ("video-smolvlm2", "video.log")):
@@ -234,7 +235,7 @@ def plot(out, metrics, historical):
                 values = [indexed[n]["mean_nll"]-native for n in names if n in indexed]
                 if not values:
                     continue
-                x.append(budget); y.append(np.mean(values)); low.append(np.mean(values)-min(values)); high.append(max(values)-np.mean(values))
+                x.append(budget); y.append(np.mean(values)); low.append(max(0., np.mean(values)-min(values))); high.append(max(0., max(values)-np.mean(values)))
             ax.errorbar(x, y, yerr=[low, high], label=method, color=color, marker=marker, capsize=3)
         ax.axhline(0, color="black", lw=.7)
         ax.set_xlabel("Retained targeted KV payload (%)")

@@ -1,1 +1,4 @@
 *.sh text eol=lf
+configs/research/*.json text eol=lf
+# Evidence hashes must survive checkout on both Windows and Linux unchanged.
+results/research/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

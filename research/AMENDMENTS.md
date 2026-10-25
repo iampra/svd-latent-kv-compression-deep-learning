@@ -79,3 +79,20 @@ record spectra and immutable weight revisions but compute their bases in
 memory; factor tensor hashes are unavailable for these original runs. Report
 this provenance gap rather than implying that all runs met the stronger text
 factor-hash contract. Reproduction recomputes SVD on the declared environment.
+
+## A6: Post hoc Math-parent 75% allocation diagnosis
+
+After observing the completed Math pilot, loss-aware allocation lost to energy
+at 75% in all three seeds, despite winning at the primary 50% budget. Its 75%
+allocations put 10--11 units at 25% rank and predict a negative summed loss delta.
+Before measuring any ablation outcomes, fix two diagnostics at 75% only, across
+all three original calibration seeds: (1) clip each negative unit delta to zero;
+(2) retain raw deltas but restrict every unit to at least 50% rank. Solve the
+same exact total budget using existing sensitivities and evaluate on the same
+held-out windows and original calibration sample. Do not change primary runs.
+
+These are post hoc, exploratory interventions on the allocation rule, motivated
+by a known reversal. Report all six outcomes, including worsening. They can
+probe whether the reversal is sensitive to negative estimates or aggressive
+isolated cuts; they cannot identify a unique mechanism or confirm a new general
+hypothesis. They do not select a replacement result for the main comparison.

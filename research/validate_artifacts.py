@@ -22,7 +22,7 @@ def validate(require_complete=False):
                 raise AssertionError(f"Unfinished study: {study}")
             continue
         results = read(directory/"results.json")
-        expected_conditions = 6 if study in {"video-smolvlm2", "reasoning-parent", "reasoning-distill"} else 17
+        expected_conditions = 7 if study.endswith("ablation") else 6 if study in {"video-smolvlm2", "reasoning-parent", "reasoning-distill"} else 17
         assert len(results) == expected_conditions, (study, len(results))
         if not study.startswith("reasoning"):
             assert read(directory/"verification.json")["passed"], study

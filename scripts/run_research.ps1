@@ -33,6 +33,7 @@ try {
         Invoke-Study 'video' 'results/research/video-smolvlm2' @('-m', 'research.run_video')
         Invoke-Study 'reasoning-parent' 'results/research/reasoning-parent' @('-m', 'research.run_reasoning', '--config', 'configs/research/math_parent_cpu.json', '--output', 'results/research/reasoning-parent')
         Invoke-Study 'reasoning-distill' 'results/research/reasoning-distill' @('-m', 'research.run_reasoning', '--config', 'configs/research/deepseek_distill_cpu.json', '--output', 'results/research/reasoning-distill')
+        Invoke-Study 'math-budget75-ablation' 'results/research/math-parent-budget75-ablation' @('-m', 'research.run_ablation')
     }
     & $pythonPath -m research.analyze
     if ($LASTEXITCODE -ne 0) { throw 'Analysis failed.' }

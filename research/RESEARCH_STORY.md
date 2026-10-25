@@ -118,6 +118,30 @@ the nominal rank reduction cannot be called the same native-cache memory saving.
 [The dtype audit CSV](../results/research/analysis/historical_qwen_dtype_audit.csv)
 shows the calculation for all three checkpoints.
 
+## The Math parent showed why a single favorable budget is not enough
+
+The complete bounded Math-parent sweep includes 17 conditions. Native NLL is
+3.77392. At the prespecified 50% primary budget, energy gives 9.26181 and
+uniform 9.09666; loss-aware allocation gives 4.50977, 4.77491 and 5.08846.
+All three seeds improve substantially over the energy comparator on these
+twelve windows, at the same 3,670,016-byte payload. Yet every loss allocation
+still damages quality relative to native. This is successful damage reduction,
+not lossless compression.
+
+At 75%, the ordering reverses. Energy NLL is 3.85977; loss-aware NLL is 3.99975,
+3.92331 and 4.18399. Energy wins all three comparisons. Uniform is much worse
+at 6.35060, so nonuniform allocation matters, but measured single-unit loss
+does not reliably choose the best jointly compressed model. At the forced
+25% minimum every method has NLL 10.34060 and the same ranks by construction.
+
+The evidence supports the stated primary-budget hypothesis on this checkpoint
+and sample and contradicts its universal version across budgets. Small-sample
+calibration noise and nonlinear joint effects are plausible reasons for the
+reversal. The joint-calibration diagnostic tests the additive prediction
+directly; it does not turn those plausible explanations into identified causes.
+All seed/budget outcomes and conditional paired-window intervals are retained
+in the generated tables and original comparison JSON.
+
 ## The speech result separated likelihood, recognition and memory
 
 Whisper-tiny runs locally on real recordings from a small LibriSpeech test
@@ -206,6 +230,14 @@ Model/data revisions, selected examples, preprocessing, environment and code
 state are retained in manifests. Download caches and credentials are excluded
 from version control. The hash inventory attests to file identity, not human
 scientific verification.
+
+The audit caught a Windows portability issue: CRLF and LF encodings give
+different file hashes for the same parsed data manifest. Exact CPU input
+manifest bytes are retained under `results/research/input-manifests`; their
+LF-normalized hashes match the imported OPT manifest hashes. The raw-document
+hashes and selected JSON records agree. Research evidence is stored without
+Git newline conversion, so its recorded byte hashes survive cross-platform
+checkout. This is a provenance-format difference, not a changed data sample.
 
 CPU jobs overlap, so their wall times are not fair comparative latency results.
 Our adapter reconstructs K/V for attention and preserves factor storage; payload

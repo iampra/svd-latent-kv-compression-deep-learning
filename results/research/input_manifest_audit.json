@@ -1,0 +1,37 @@
+{
+  "note": "Windows working-tree CRLF changes file digests, not parsed JSON or raw-document hashes. Exact CPU input bytes are retained as snapshots; LF-normalized digests match historical OPT. Evidence files are stored without git newline conversion.",
+  "manifests": [
+    {
+      "input_path": "data/manifests/calibration_seed0.json",
+      "retained_snapshot": "results/research/input-manifests/calibration_seed0.json",
+      "windows_input_sha256": "9f5f5579e5d4c7381e5fe3a87b47d66647c3a642aff622308ca31cdcac387761",
+      "canonical_lf_sha256": "8f59116e88f772b6d6903f6b431fa70c3cd68d8dcca6d2675dda41e60a4a2a95",
+      "imported_opt_expected_sha256": "8f59116e88f772b6d6903f6b431fa70c3cd68d8dcca6d2675dda41e60a4a2a95",
+      "historical_difference_only_line_endings": true
+    },
+    {
+      "input_path": "data/manifests/calibration_seed1.json",
+      "retained_snapshot": "results/research/input-manifests/calibration_seed1.json",
+      "windows_input_sha256": "c140274b1bf5ad3f2ca99469a93d645d02383ae0526c24ef4794249937a924ce",
+      "canonical_lf_sha256": "8144c365a66c1c7120b8894f8b07a2c91d597686a6ca124887942c88b0e379e3",
+      "imported_opt_expected_sha256": "8144c365a66c1c7120b8894f8b07a2c91d597686a6ca124887942c88b0e379e3",
+      "historical_difference_only_line_endings": true
+    },
+    {
+      "input_path": "data/manifests/calibration_seed2.json",
+      "retained_snapshot": "results/research/input-manifests/calibration_seed2.json",
+      "windows_input_sha256": "39acae7f875eedae63b7c8d95dc7e72d8e6c02da044c7c9c365f6287b84c61bb",
+      "canonical_lf_sha256": "bc72e7a7cf2aae3279a54bd28bf8ed21126f061bb9de2f9adff96a900a19a2fa",
+      "imported_opt_expected_sha256": "bc72e7a7cf2aae3279a54bd28bf8ed21126f061bb9de2f9adff96a900a19a2fa",
+      "historical_difference_only_line_endings": true
+    },
+    {
+      "input_path": "data/manifests/wikitext2_test.json",
+      "retained_snapshot": "results/research/input-manifests/wikitext2_test.json",
+      "windows_input_sha256": "b095c0a2f771ddf14466fa1906ab091b2241262dd288b6c0c3aff05b248e743b",
+      "canonical_lf_sha256": "27c4770115b68cc19531b0003a3eff2225367b270c951569c3602cf40d489c13",
+      "imported_opt_expected_sha256": "27c4770115b68cc19531b0003a3eff2225367b270c951569c3602cf40d489c13",
+      "historical_difference_only_line_endings": true
+    }
+  ]
+}

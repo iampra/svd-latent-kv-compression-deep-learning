@@ -107,7 +107,7 @@ def mechanism_rows(directory):
 def analyze(figures=True):
     out = ROOT/"analysis"
     out.mkdir(parents=True, exist_ok=True)
-    metrics, contrasts, memory, ledger, mechanisms, inventory = [], [], [], [], [], []
+    metrics, contrasts, memory, ledger, mechanisms, inventory, allocations = [], [], [], [], [], [], []
     for study in STUDIES:
         directory = ROOT/study
         done = directory/"completion.json"
@@ -119,6 +119,11 @@ def analyze(figures=True):
         results = read(results_path)
         baseline = results["uncompressed"]
         for name, result in results.items():
+            rank_map = result.get("allocation", {}).get("ranks_by_unit") or result.get("ranks")
+            if rank_map:
+                for unit, r in rank_map.items():
+                    allocations.append({"study": study, "condition": name, "unit": unit,
+                                        "kind": unit.rsplit("_", 1)[1], "rank": r})
             if "mean_nll" in result:
                 metrics.append({"study": study, "condition": name, "mean_nll": result["mean_nll"],
                     "delta_native_nll": result["mean_nll"]-baseline["mean_nll"],
@@ -139,6 +144,12 @@ def analyze(figures=True):
                     "loss_over_energy_ppl": math.exp(result[key]-energy[key]),
                     "directional_improvement": result[key] < energy[key],
                     "metric": key, "primary_text_budget": budget == "b50" and study in STUDIES[:2]})
+                comparisons_file = directory/"comparisons.json"
+                if comparisons_file.exists():
+                    comparison = read(comparisons_file)[name]
+                    contrasts[-1].update(descriptive_bootstrap_low=comparison["descriptive_bootstrap_95"][0],
+                        descriptive_bootstrap_high=comparison["descriptive_bootstrap_95"][1],
+                        interval_scope="conditional paired windows; not population inference")
             if "per_example" in result:
                 for row in result["per_example"]:
                     memory.append({"study": study, "condition": name, "id": row["id"],
@@ -151,7 +162,17 @@ def analyze(figures=True):
         for path in sorted(directory.rglob("*.json")):
             inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "human_verified": False})
     historical, dtype = audit_historical()
+    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json",
+                  ROOT/"deepseek-distill-cpu/failure.json"]
+    supporting += sorted(Path("results/opt/opt-1p3b").glob("*.json"))
+    supporting += sorted(Path("results/opt/opt-1p3b/metrics").glob("*.json"))
+    supporting += sorted(Path("results/qwen25").glob("*manifest.json"))
+    supporting += [Path("results/qwen25/qwen25_final_comparison.csv")]
+    for path in supporting:
+        if path.exists():
+            inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "human_verified": False})
     csv_file(out/"metrics.csv", metrics)
+    csv_file(out/"allocations.csv", allocations)
     csv_file(out/"loss_vs_energy.csv", contrasts)
     csv_file(out/"speech_memory.csv", memory)
     csv_file(out/"energy_loss_correlations.csv", mechanisms)
@@ -206,6 +227,54 @@ def plot(out, metrics, historical):
     fig.suptitle("Allocation quality at equal payload within each study\nLoss: mean and range of three calibration seeds; not confidence intervals", fontsize=12)
     fig.savefig(out/"allocation_quality.png", dpi=180)
     fig.savefig(out/"allocation_quality.svg")
+    plt.close(fig)
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8), constrained_layout=True)
+    video_path = ROOT/"video-smolvlm2/results.json"
+    names = ["uncompressed", "uniform", "energy", "loss_text_only", "loss_video"]
+    labels = ["Native", "Uniform", "Energy", "Loss: text", "Loss: video"]
+    colors = ["#222222", "#777777", "#0072B2", "#CC79A7", "#D55E00"]
+    if video_path.exists():
+        video = read(video_path)
+        for ax, field, title in ((axes[0, 0], "mean_teacher_kl", "Video: teacher distribution KL"),
+                                 (axes[0, 1], "mean_nll", "Video: teacher-caption NLL")):
+            for i, name in enumerate(names):
+                rows = video[name]["per_clip"]
+                metric = "teacher_kl" if field == "mean_teacher_kl" else "nll"
+                ax.scatter([i-.08, i, i+.08], [r[metric] for r in rows], color=colors[i], alpha=.5, s=24)
+                ax.scatter(i, video[name][field], color=colors[i], marker="_", s=350, linewidths=2)
+            ax.set_xticks(range(5), labels, rotation=20)
+            ax.set_title(title)
+            ax.set_ylabel("Nats; lower preserves teacher better")
+    audio_path = ROOT/"audio-whisper-tiny/results.json"
+    if audio_path.exists():
+        audio = read(audio_path)
+        ax = axes[1, 0]
+        for name, label, color in (("uncompressed", "Native", "#222222"), ("energy_b50", "Uniform = energy", "#0072B2"),
+                                   ("loss_b50_seed0", "Loss seed 0", "#D55E00"), ("loss_b50_seed1", "Loss seed 1", "#CC79A7"),
+                                   ("loss_b50_seed2", "Loss seed 2", "#009E73")):
+            r = audio[name]
+            ax.scatter(r["mean_nll"], r["wer"]*100, label=label, color=color, s=40)
+        ax.set_title("Speech at 50% self-KV: likelihood vs recognition")
+        ax.set_xlabel("Transcript NLL (nats)"); ax.set_ylabel("Word error rate (%)")
+        ax.legend(fontsize=8, loc="lower right")
+        ax = axes[1, 1]
+        rows = [audio[n]["per_example"][0] for n in ("uncompressed", "loss_b50_seed0")]
+        bottom = np.zeros(2)
+        for field, label, color in (("cross_attention_bytes", "Cross KV", "#0072B2"),
+                                    ("encoder_feature_bytes", "Encoder features", "#999999"),
+                                    ("self_attention_bytes", "Self KV", "#D55E00")):
+            values = np.array([r[field] for r in rows])/2**20
+            ax.bar([0, 1], values, bottom=bottom, color=color, label=label, width=.5)
+            bottom += values
+        ax.set_xticks([0, 1], ["Native", "50% self-KV"])
+        ax.set_title("One speech example: untargeted memory dominates")
+        ax.set_ylim(0, float(max(bottom))*1.15)
+        ax.set_ylabel("Payload + encoded features (MiB)")
+        ax.legend(fontsize=8, loc="lower left")
+        ax.text(.5, .97, "Weights/workspaces excluded", transform=ax.transAxes, ha="center", va="top", fontsize=9)
+    fig.suptitle("Bounded multimodal diagnostics\nVideo: 3 fixture clips (dots), mean (bar); speech: 8 recordings, no population inference", fontsize=12)
+    fig.savefig(out/"multimodal_outcomes.png", dpi=180)
+    fig.savefig(out/"multimodal_outcomes.svg")
     plt.close(fig)
 
 

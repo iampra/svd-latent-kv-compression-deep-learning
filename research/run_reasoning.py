@@ -57,13 +57,15 @@ def prompt_and_target(tok, question, answer, distill):
 
 @torch.inference_mode()
 def likelihood(lm, prompt, target):
+    full_target_tokens = len(target)
     target = target[:128]
     ids = torch.tensor([prompt + target])
     lm.reset()
     logits = lm.step(ids)[0, len(prompt)-1:len(prompt)-1+len(target)].float()
     loss = float(F.cross_entropy(logits, torch.tensor(target)))
     lm.reset()
-    return {"mean_nll": loss, "answer_target_tokens": len(target)}
+    return {"mean_nll": loss, "answer_target_tokens": len(target),
+            "full_target_tokens": full_target_tokens, "target_truncated": full_target_tokens > len(target)}
 
 
 @torch.inference_mode()

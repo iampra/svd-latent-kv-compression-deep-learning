@@ -57,6 +57,11 @@ distillation causally. R1-Distill-Qwen uses Qwen attention: testing it is not a
 test of native DeepSeek MLA. Audio and video were added as small, separate
 questions rather than as evidence that all attention architectures are interchangeable.
 
+The measured loaded parameter counts are 1,543,714,304 for the Math parent and
+1,777,088,000 for the distill, despite both carrying a 1.5B model name. The
+embedding configuration is one reason not to describe this as an otherwise
+identical pair with just a changed training objective.
+
 ## Before judging quality, we checked the computation
 
 Native versus full-rank controls ask whether our altered computation recovers
@@ -149,13 +154,16 @@ that self-cache saves 147,456 bytes, about 0.79% of self-plus-cross KV in this
 example. The encoder features and weights are additional. A true 50% targeted
 self-cache saving is not a 50% total ASR memory saving. All per-utterance counts
 are in [speech_memory.csv](../results/research/analysis/speech_memory.csv).
+Aggregating the same self-plus-cross payload over all eight evaluated examples
+gives only a 1.54% reduction; this aggregation is a payload calculation, not
+simultaneous-batch peak memory.
 
 ## Video calibration improved preservation, not established understanding
 
 SmolVLM2 receives two fixed endpoint frames from each actual video, at the same
 preprocessing settings for every method. One archery clip calibrates the ranks;
 three other public fixture clips evaluate them. The native model generates a
-16-token caption for each clip. These captions and the native distribution are
+caption prefix capped at 16 tokens for each clip. These prefixes and the native distribution are
 pseudo-references: KL measures fidelity to that teacher, and NLL measures how
 likely its captions remain. A mistaken native caption can still be preserved.
 

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -17,6 +18,13 @@ STUDIES = ("math-parent-cpu", "deepseek-distill-cpu-gate2", "audio-whisper-tiny"
 
 def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def evidence_hash(path, mode="raw_bytes"):
+    data = Path(path).read_bytes()
+    if mode == "canonical_lf":
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def csv_file(path, rows):
@@ -160,7 +168,7 @@ def analyze(figures=True):
         # Hash evidence files, excluding logs, source data and tensors. This
         # records machine integrity, never human verification of a claim.
         for path in sorted(directory.rglob("*.json")):
-            inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "human_verified": False})
+            inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "hash_mode": "raw_bytes", "human_verified": False})
     historical, dtype = audit_historical()
     supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json", ROOT/"input_manifest_audit.json",
                   ROOT/"deepseek-distill-cpu/failure.json"]
@@ -176,7 +184,8 @@ def analyze(figures=True):
     supporting += [Path("results/qwen25/qwen25_final_comparison.csv")]
     for path in supporting:
         if path.exists():
-            inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "human_verified": False})
+            mode = "raw_bytes" if path.is_relative_to(ROOT) else "canonical_lf"
+            inventory.append({"path": path.as_posix(), "sha256": evidence_hash(path, mode), "hash_mode": mode, "human_verified": False})
     csv_file(out/"metrics.csv", metrics)
     csv_file(out/"allocations.csv", allocations)
     csv_file(out/"loss_vs_energy.csv", contrasts)
@@ -196,6 +205,26 @@ def analyze(figures=True):
             "scope": "imported aggregate results; no paired inferential interval without per-example evidence"})
     write_json(out/"imported_opt_contrasts.json", imported_contrasts)
     csv_file(out/"historical_qwen_dtype_audit.csv", dtype)
+    if (ROOT/"architecture_audit.json").exists():
+        architecture = read(ROOT/"architecture_audit.json")
+        storage = []
+        for study in STUDIES[:2]:
+            if not (ROOT/study/"completion.json").exists():
+                continue
+            cfg = read(ROOT/study/"run_spec.json")["config"]
+            geom = architecture[cfg["model_id"]]["config"]
+            d_in = geom["hidden_size"]
+            d_out = geom["num_key_value_heads"]*(d_in//geom["num_attention_heads"])
+            r = min(d_in, d_out)
+            factor_payload = 2*geom["num_hidden_layers"]*(d_out*r+r+r*d_in)*4
+            outcomes = read(ROOT/study/"results.json")
+            saved = outcomes["uncompressed"]["cache_bytes"]-outcomes["energy_b50"]["cache_bytes"]
+            storage.append({"study": study, "full_U_S_Vh_tensor_payload_bytes_derived": factor_payload,
+                "cache_payload_saved_at_50pct_measured": saved,
+                "factor_payload_over_cache_saving": factor_payload/saved,
+                "lower_bound_break_even_tokens_derived": factor_payload/(saved/cfg["sequence_length"]),
+                "scope": "factor tensors alone; prepared bases/metadata/workspaces also cost memory; not measured process peak"})
+        csv_file(out/"text_factor_overhead.csv", storage)
     write_json(out/"study_status.json", ledger)
     write_json(out/"evidence_inventory.json", {"human_verification_complete": False, "files": inventory})
     lines = ["# Generated outcome tables", "", "Regenerate with `python -m research.analyze`. Completed runs only.",
@@ -289,7 +318,7 @@ def plot(out, metrics, historical):
         ax.set_ylim(0, float(max(bottom))*1.15)
         ax.set_ylabel("Payload + encoded features (MiB)")
         ax.legend(fontsize=8, loc="lower left")
-        ax.text(.5, .97, "Weights/workspaces excluded", transform=ax.transAxes, ha="center", va="top", fontsize=9)
+        ax.text(.5, .97, "Weights, SVD bases, workspaces excluded", transform=ax.transAxes, ha="center", va="top", fontsize=8)
     fig.suptitle("Bounded multimodal diagnostics\nVideo: 3 fixture clips (dots), mean (bar); speech: 8 recordings, no population inference", fontsize=12)
     fig.savefig(out/"multimodal_outcomes.png", dpi=180)
     fig.savefig(out/"multimodal_outcomes.svg")

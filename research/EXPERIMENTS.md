@@ -14,6 +14,7 @@ is authoritative at `results/research/analysis/study_status.json`.
 | E4 | Test calibration with actual visual input | SmolVLM2: 1 calibration and 3 held-out fixture clips, 2 fixed frames, native teacher-prefix NLL/KL, 50% decoder KV | Completed. Video calibration improves both metrics over text-only on each held-out fixture. Prompt length/content confounding and pseudo-labels prevent causal modality or video-QA conclusions. |
 | E5 | Test actual speech and cache ownership | Whisper-tiny: 2 recordings/seed, 8 evaluation recordings; decoder self-KV, transcript NLL, greedy WER, separate cross-KV/features | Completed 17 conditions. Loss NLL improves at 50% for all seeds; WER gains are inconsistent, 75% has reversals, 25% collapses. Only about 1.54% aggregate self-plus-cross KV is saved by 50% self compression. |
 | E6 | Decide whether native MLA/larger modalities are feasible and scientifically useful | Model/config/resource audit and a GPU follow-up plan | Resource/design assessment completed; pretrained native-MLA and large audio/video experiments remain deferred. They require different adapters and more resources, not inference from these pilots. |
+| E7 | Diagnose the known 75% Math-parent reversal | Post hoc: zero-clip negative unit deltas or forbid ranks below 50%, each at the same 75% total bytes, all 3 seeds | Declared in amendment A6 before ablation outcomes. Compare all six rows with the original loss and energy results; do not replace primary outcomes with a selected favorable ablation. |
 
 ## Work finished before reporting
 

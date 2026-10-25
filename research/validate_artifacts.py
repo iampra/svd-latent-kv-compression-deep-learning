@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from research.analyze import ROOT, STUDIES, read
+from research.analyze import ROOT, STUDIES, read, evidence_hash
 from research.common import file_hash, write_json
 
 
@@ -13,7 +13,7 @@ def close(actual, expected, message, tolerance=1e-7):
         raise AssertionError(f"{message}: {actual} != {expected}")
 
 
-def validate(require_complete=False):
+def validate(require_complete=False, require_factors=False):
     checks = []
     for study in STUDIES:
         directory = ROOT/study
@@ -56,16 +56,25 @@ def validate(require_complete=False):
                     close(sum(r["correct"] for r in result["generation"])/4, result["exact_match_under_cap"], study)
                     assert all(not r["correct"] for r in result["generation"] if r["truncated"])
             assert len(read(directory/"surrogate_diagnostic.json")) == 9, study
+        factor_status = "not_persisted_or_reused_source_control"
         if (directory/"factor_provenance.json").exists():
             config = read(directory/"run_spec.json")["config"]
             provenance = read(directory/"factor_provenance.json")
-            for name, expected in provenance["file_hashes"].items():
-                assert file_hash(Path(config["factor_directory"])/name) == expected, (study, name)
-        checks.append({"study": study, "conditions": len(results), "arithmetic_and_controls_passed": True})
+            paths = [Path(config["factor_directory"])/name for name in provenance["file_hashes"]]
+            if all(path.exists() for path in paths):
+                for path in paths:
+                    assert file_hash(path) == provenance["file_hashes"][path.name], (study, path.name)
+                factor_status = "local_factor_hashes_verified"
+            else:
+                if require_factors:
+                    raise AssertionError(f"Regenerate/download ignored factor cache before full local verification: {study}")
+                factor_status = "cache_absent; saved-outcome audit only; factor reproduction pending"
+        checks.append({"study": study, "conditions": len(results), "arithmetic_and_controls_passed": True,
+                       "factor_status": factor_status})
     inventory = read(ROOT/"analysis/evidence_inventory.json")
     for entry in inventory["files"]:
-        assert file_hash(entry["path"]) == entry["sha256"], entry["path"]
-    report = {"passed": True, "require_complete": require_complete, "studies_checked": checks,
+        assert evidence_hash(entry["path"], entry.get("hash_mode", "raw_bytes")) == entry["sha256"], entry["path"]
+    report = {"passed": True, "require_complete": require_complete, "require_factors": require_factors, "studies_checked": checks,
               "evidence_hashes_checked": len(inventory["files"]), "human_scientific_verification": False}
     write_json(ROOT/"analysis/artifact_validation.json", report)
     print(json.dumps(report))
@@ -75,4 +84,6 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-complete", action="store_true")
-    validate(parser.parse_args().require_complete)
+    parser.add_argument("--require-factors", action="store_true")
+    args = parser.parse_args()
+    validate(args.require_complete, args.require_factors)

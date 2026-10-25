@@ -238,11 +238,25 @@ LF-normalized hashes match the imported OPT manifest hashes. The raw-document
 hashes and selected JSON records agree. Research evidence is stored without
 Git newline conversion, so its recorded byte hashes survive cross-platform
 checkout. This is a provenance-format difference, not a changed data sample.
+Inventory entries for historical text artifacts explicitly use canonical LF
+hashes, preserving their existing Git behavior without rewriting teammate files.
 
 CPU jobs overlap, so their wall times are not fair comparative latency results.
 Our adapter reconstructs K/V for attention and preserves factor storage; payload
 savings need not imply a lower peak memory or faster inference. Those are
 separate measurements for a controlled GPU deployment study.
+
+The short-context text pilots make this limitation concrete. The geometry of
+each checkpoint's full U/S/Vh factors implies 102,817,792 bytes of tensor
+payload, whereas halving the 128-token cache saves only 3,670,016 bytes.
+The factors alone cost about 28 times that cache saving; prepared bases and
+workspaces add more. A derived lower-bound break-even length is about 3586
+tokens if everything else were equal. This is not a measured peak-memory
+result, and that bound is optimistic because it excludes the other overheads.
+The current persistent full-basis research implementation therefore does not
+demonstrate a net short-context memory reduction. Deployment would require
+careful static factor trimming/weight disposal or longer-context evidence,
+with new correctness and peak-memory measurements.
 
 ## A stronger next study follows the failures
 

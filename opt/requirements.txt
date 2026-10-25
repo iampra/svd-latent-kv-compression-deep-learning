@@ -2,6 +2,7 @@ torch>=2.14.1
 transformers==5.20.2
 datasets>=5.1.0
 pandas>=3.1.0
+matplotlib>=3.8
 huggingface_hub>=2.3.0
 accelerate>=1.15.0
 pyarrow

@@ -9,7 +9,7 @@ is authoritative at `results/research/analysis/study_status.json`.
 |---|---|---|---|
 | E0 | Exclude a broken computation or unfair byte count | Native/full-rank, cache stepping/reset, byte reconciliation; adapter integration tests | Passing checks supports the tested computations. The initial DeepSeek gate failed and was amended transparently; this is not a compression-quality failure. |
 | E1 | Audit existing support before duplicating team work | Fetch main/all branches, merge yash, recompute OPT/Qwen tables and inspect provenance/dtypes | Imported OPT supports loss allocation at benchmark scale; Qwen has a short in-domain protocol and dtype-accounting caveat. Independent GPU replication was not performed. |
-| E2 | Compare actual Math parent and reasoning distill at matched bytes | Both FP32, 3 calibration seeds, 1 C4 document/seed, 12 WT2 windows, 128 tokens, 25/50/75% budgets; 50% primary | Read every seed/budget and paired window contrast. Raw cross-tokenizer PPL and causal distillation claims are invalid. Completion is recorded per study. |
+| E2 | Compare actual Math parent and reasoning distill at matched bytes | Both FP32, 3 calibration seeds, 1 C4 document/seed, 12 WT2 windows, 128 tokens, 25/50/75% budgets; 50% primary | Read every seed/budget and paired window contrast. Selected token IDs match exactly; model/prompt configurations still prevent an isolated causal distillation claim. Completion is recorded per study. |
 | E3 | Check that likelihood is not mistaken for useful reasoning | GSM8K indices 0--3, gold-prefix NLL for 6 conditions, native vs loss-seed0 generation at 128 tokens, index0 additionally at 512 | Explicit-final exact match under a cap is a bounded diagnostic. Show censoring, baseline weakness and every output. No full GSM8K score is claimed. |
 | E4 | Test calibration with actual visual input | SmolVLM2: 1 calibration and 3 held-out fixture clips, 2 fixed frames, native teacher-prefix NLL/KL, 50% decoder KV | Completed. Video calibration improves both metrics over text-only on each held-out fixture. Prompt length/content confounding and pseudo-labels prevent causal modality or video-QA conclusions. |
 | E5 | Test actual speech and cache ownership | Whisper-tiny: 2 recordings/seed, 8 evaluation recordings; decoder self-KV, transcript NLL, greedy WER, separate cross-KV/features | Completed 17 conditions. Loss NLL improves at 50% for all seeds; WER gains are inconsistent, 75% has reversals, 25% collapses. Only about 1.54% aggregate self-plus-cross KV is saved by 50% self compression. |
@@ -28,7 +28,7 @@ is authoritative at `results/research/analysis/study_status.json`.
 * Generate tables, source-data CSVs, static figures, arithmetic/hash validation,
   literature positioning, methods and a hypothesis-first research narrative.
 * Provide a sequential Windows launcher and keep credentials/model caches out
-  of git. The full test suite passed 66 tests; see the retained validation log.
+  of git. The full test suite passed 67 tests; see the retained validation log.
 
 Text and reasoning completion is determined by the generated status file rather
 than this checklist. An unfinished run is not silently considered completed
@@ -48,4 +48,4 @@ because its implementation exists.
 | Independent reproduction and human source/claim review | Hash checks and AI self-review do not establish scientific validity | Another person reproduces from pinned inputs, verifies every cited source/interpretation and approves any submission |
 
 These are genuine remaining experiments/review dependencies. They are not
-reported as achieved by the CPU pilots or hidden behind the word ‚Äúcomplete.‚Äù
+reported as achieved by the CPU pilots or hidden behind the word ìcomplete.î

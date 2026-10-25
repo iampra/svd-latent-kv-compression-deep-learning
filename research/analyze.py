@@ -115,6 +115,8 @@ def mechanism_rows(directory):
 def analyze(figures=True):
     out = ROOT/"analysis"
     out.mkdir(parents=True, exist_ok=True)
+    from research.rescore_reasoning import rescore
+    rescore(ROOT)
     metrics, contrasts, memory, ledger, mechanisms, inventory, allocations = [], [], [], [], [], [], []
     for study in STUDIES:
         directory = ROOT/study
@@ -170,12 +172,14 @@ def analyze(figures=True):
         for path in sorted(directory.rglob("*.json")):
             inventory.append({"path": path.as_posix(), "sha256": file_hash(path), "hash_mode": "raw_bytes", "human_verified": False})
     historical, dtype = audit_historical()
-    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json", ROOT/"input_manifest_audit.json",
+    supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json", ROOT/"input_manifest_audit.json", ROOT/"tokenization_audit.json",
                   ROOT/"deepseek-distill-cpu/failure.json"]
     supporting += sorted((ROOT/"input-manifests").glob("*.json"))
-    supporting += [ROOT/"logs/deepseek-distill.log", ROOT/"logs/final-tests.log", ROOT/"logs/video-probe.log", ROOT/"logs/video-probe-pyav.log"]
+    supporting += [ROOT/"logs/deepseek-distill.log", ROOT/"logs/final-tests.log", ROOT/"logs/final-tests-67.log", ROOT/"logs/video-probe.log", ROOT/"logs/video-probe-pyav.log", Path("research/harness_reference.json")]
     for study, logfile in (("math-parent-cpu", "math-parent.log"), ("deepseek-distill-cpu-gate2", "deepseek-distill-gate2.log"),
-                           ("audio-whisper-tiny", "audio.log"), ("video-smolvlm2", "video.log")):
+                           ("audio-whisper-tiny", "audio.log"), ("video-smolvlm2", "video.log"),
+                           ("reasoning-parent", "reasoning-parent.log"), ("reasoning-distill", "reasoning-distill.log"),
+                           ("math-parent-budget75-ablation", "math-budget75-ablation.log")):
         if (ROOT/study/"completion.json").exists():
             supporting.append(ROOT/"logs"/logfile)
     supporting += sorted(Path("results/opt/opt-1p3b").glob("*.json"))

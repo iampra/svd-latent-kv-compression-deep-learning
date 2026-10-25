@@ -1,0 +1,336 @@
+{
+  "uncompressed": {
+    "condition": "uncompressed",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 1.2713494300842285,
+        "answer_target_tokens": 60,
+        "full_target_tokens": 60,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 1.8764411211013794,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 0.8044849634170532,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 210,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 1.4916441440582275,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      }
+    ],
+    "generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "16\n\nExplanation:\nJanet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning, leaving 13 eggs. She bakes 4 eggs for her friends, leaving 9 eggs. She sells the remaining 9 eggs at the farmers' market for $2 per egg, making a total of $18. However, the question asks for the amount she makes every day at the farmers' market, which is $18.",
+        "generated_tokens": 98,
+        "generation_limit": 128,
+        "stopped_before_cap": true,
+        "truncated": false,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 1,
+        "gold": "3",
+        "correct": false,
+        "text": "3 #### 1\n\n",
+        "generated_tokens": 5,
+        "generation_limit": 128,
+        "stopped_before_cap": true,
+        "truncated": false,
+        "parsed_final_answer": "1"
+      },
+      {
+        "index": 2,
+        "gold": "7E+4",
+        "correct": false,
+        "text": "125,000\n\nTo solve this problem, we need to follow these steps:\n\n1. Calculate the total cost of the house after repairs.\n2. Determine the new value of the house after the repairs.\n3. Calculate the profit by subtracting the total cost from the new value of the house.\n\nLet's break it down:\n\n1. The initial cost of the house is $80,000.\n2. The cost of repairs is $50,000.\n3. The total cost after repairs is $80,000 + $50,000 = $1",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 3,
+        "gold": "5.4E+2",
+        "correct": false,
+        "text": "180 m\nTo solve the problem, we need to calculate the total distance James runs in a week. James runs 3 sprints each week, and each sprint is 60 meters long. Therefore, the total distance he runs in a week is the number of sprints per week multiplied by the distance of each sprint.\n\nLet's calculate this using Python code.\n```python\n# Number of sprints per week\nsprints_per_week = 3\n\n# Distance of each sprint in meters\ndistance_per_sprint = 60\n\n# Total distance run in a week\ntotal_distance_per_week = sprints_per",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      }
+    ],
+    "extended_generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "16\n\nExplanation:\nJanet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning, leaving 13 eggs. She bakes 4 eggs for her friends, leaving 9 eggs. She sells the remaining 9 eggs at the farmers' market for $2 per egg, making a total of $18. However, the question asks for the amount she makes every day at the farmers' market, which is $18.",
+        "generated_tokens": 98,
+        "generation_limit": 512,
+        "stopped_before_cap": true,
+        "truncated": false,
+        "parsed_final_answer": null
+      }
+    ],
+    "mean_answer_nll": 1.3609799146652222,
+    "exact_match_under_cap": 0.0,
+    "truncated_generations": 2
+  },
+  "uniform_b50": {
+    "condition": "uniform_b50",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 7.651517391204834,
+        "answer_target_tokens": 60,
+        "full_target_tokens": 60,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 7.691176414489746,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 5.283178329467773,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 210,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 6.173418998718262,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 6.699822783470154
+  },
+  "energy_b50": {
+    "condition": "energy_b50",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 8.579758644104004,
+        "answer_target_tokens": 60,
+        "full_target_tokens": 60,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 8.203883171081543,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 6.424493789672852,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 210,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 6.794775009155273,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 7.500727653503418
+  },
+  "loss_b50_seed0": {
+    "condition": "loss_b50_seed0",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 2.3434829711914062,
+        "answer_target_tokens": 60,
+        "full_target_tokens": 60,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 2.640716314315796,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 1.3452457189559937,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 210,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 2.6843066215515137,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      }
+    ],
+    "generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "12\n\nStep-by-step explanation:\nJanet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes 16 eggs per day. She sells the remainder at the farmers' market. She sells the remainder at the farmers' market. How much in dollars does she make every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market, we need to follow these steps:\n\n1. Determine the number of eggs she sells at the farmers'",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 1,
+        "gold": "3",
+        "correct": false,
+        "text": "2\n\nThe problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 2,
+        "gold": "7E+4",
+        "correct": false,
+        "text": "150% of 80,000 = 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 3,
+        "gold": "5.4E+2",
+        "correct": false,
+        "text": "180 meters.\n\nAssistant: To solve this problem, we need to calculate the total distance James runs in a week. Here's the step-by-step reasoning:\n\n1. James runs 60 meters each time he runs.\n2. He runs 60 meters each time he runs.\n3. He runs 60 meters each time he runs.\n4. He runs 60 meters each time he runs.\n5. He runs 60 meters each time he runs.\n6. He runs 60 meters each time he runs.\n7. He runs 60 meters each time he runs.\n8. He runs",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      }
+    ],
+    "extended_generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "12\n\nStep-by-step explanation:\nJanet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes 16 eggs per day. She sells the remainder at the farmers' market. She sells the remainder at the farmers' market. How much in dollars does she make every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market, we need to follow these steps:\n\n1. Determine the number of eggs she sells at the farmers' market.\n2. Determine the price per egg.\n3. Calculate the total revenue from selling the eggs.\n\nLet's assume the price per egg is $1 (since the price per egg is not specified, we assume it is $1 for simplicity).\n\n1. The number of eggs she sells is 16 (16 eggs - 4 eggs = 12 eggs).\n2. The price per egg is $1, so the total revenue is 12 eggs * $1/egg = $12.\n\nTherefore, the total amount of money she makes per day is $12.\n\nThe final answer is \\boxed{12}.",
+        "generated_tokens": 259,
+        "generation_limit": 512,
+        "stopped_before_cap": true,
+        "truncated": false,
+        "parsed_final_answer": "12"
+      }
+    ],
+    "mean_answer_nll": 2.2534379065036774,
+    "exact_match_under_cap": 0.0,
+    "truncated_generations": 4
+  },
+  "loss_b50_seed1": {
+    "condition": "loss_b50_seed1",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 2.630042314529419,
+        "answer_target_tokens": 60,
+        "full_target_tokens": 60,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 2.919677734375,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 1.5131216049194336,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 210,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 2.778481960296631,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 2.460330903530121
+  },
+  "loss_b50_seed2": {
+    "condition": "loss_b50_seed2",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 2.9699370861053467,
+        "answer_target_tokens": 60,
+        "full_target_tokens": 60,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 3.210434913635254,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 1.8070788383483887,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 210,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 2.996941089630127,
+        "answer_target_tokens": 47,
+        "full_target_tokens": 47,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 2.746097981929779
+  }
+}

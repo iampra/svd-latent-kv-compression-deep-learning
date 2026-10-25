@@ -1,7 +1,6 @@
 """Bounded actual GSM8K probes; report truncation rather than hiding failures."""
 
 import argparse
-from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 import re
@@ -17,26 +16,13 @@ from transformers.utils import logging as hf_logging
 from adapters.latent_lm import LatentLM
 from evaluation.lm import HFCachedLM
 from research.common import environment, file_hash, write_json
+from research.scoring import normalize_number, final_number
 from runner.environment import load_hf_token
 from runner.llama import load_factors
 from compression.svd import factor_hash
 
 DATASET = "openai/gsm8k"
 DATA_REVISION = "740312add88f781978c0658806c59bc2815b9866"
-
-
-def normalize_number(text):
-    try:
-        return str(Decimal(text.replace(",", "").strip()).normalize())
-    except InvalidOperation:
-        return None
-
-
-def final_number(text):
-    matches = re.findall(r"####\s*([-+]?\d[\d,]*(?:\.\d+)?)", text)
-    if not matches:
-        matches = re.findall(r"\\boxed\{\s*([-+]?\d[\d,]*(?:\.\d+)?)\s*\}", text)
-    return normalize_number(matches[-1]) if matches else None
 
 
 def prompt_and_target(tok, question, answer, distill):

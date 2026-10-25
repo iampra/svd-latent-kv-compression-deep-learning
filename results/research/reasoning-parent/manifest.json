@@ -1,0 +1,71 @@
+{
+  "spec": {
+    "model_id": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "dataset": "openai/gsm8k",
+    "data_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "test_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "likelihood_target_cap": 128,
+    "generation_conditions": [
+      "uncompressed",
+      "loss_b50_seed0"
+    ],
+    "generation_cap": 128,
+    "extended_cap": 512,
+    "extended_indices": [
+      0
+    ],
+    "source_config_sha256": "6f2920b0f2e0d53a2e0af4eeb9cf6859eb3d35ce375109e9046e4f102ee4cceb",
+    "surrogate_diagnostic": "all nine original loss allocations on their original calibration sample",
+    "scope": "small deterministic probe; neither full GSM8K pass@1 nor a causal distillation comparison"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 4,
+    "cuda": false,
+    "git_commit": "f0c33d604fce63946d453c8a3d5b8fb104cd475f",
+    "git_dirty": true
+  },
+  "dataset_sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+  "source_allocation_results_sha256": "6d7108b99263ea3bf160ef69b47889227efa4576ace825cf58a3d730e8e54fac",
+  "examples": [
+    {
+      "index": 0,
+      "prompt_mode": "plain base-model question/answer prefix",
+      "gold": "18",
+      "question_sha256": "2b2e3f9639f6fa282a0b0c1d622e0c75cc03797b43268945f32b134da4fee344"
+    },
+    {
+      "index": 1,
+      "prompt_mode": "plain base-model question/answer prefix",
+      "gold": "3",
+      "question_sha256": "de563650cee0d9af13492eae156046720df4ca9c1f177f29d4ea25b2c9d82c83"
+    },
+    {
+      "index": 2,
+      "prompt_mode": "plain base-model question/answer prefix",
+      "gold": "7E+4",
+      "question_sha256": "d3c6224db7dd6691e29bc2962559f2e3a24bdfacba0eb526357d59462b7ea046"
+    },
+    {
+      "index": 3,
+      "prompt_mode": "plain base-model question/answer prefix",
+      "gold": "5.4E+2",
+      "question_sha256": "94ff3611e184b3ba921a04a94b9310b4a3ada972c4966ff11054d227cc6d7c3c"
+    }
+  ],
+  "limitations": [
+    "four selected questions",
+    "generation cap can censor reasoning",
+    "model-specific prompting/config/tokenizer confound between-model comparisons",
+    "public benchmark training contamination is not independently excluded"
+  ]
+}

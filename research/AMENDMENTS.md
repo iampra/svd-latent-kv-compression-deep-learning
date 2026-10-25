@@ -96,3 +96,16 @@ by a known reversal. Report all six outcomes, including worsening. They can
 probe whether the reversal is sensitive to negative estimates or aggressive
 isolated cuts; they cannot identify a unique mechanism or confirm a new general
 hypothesis. They do not select a replacement result for the main comparison.
+
+## A7: Post hoc reasoning-format sensitivity
+
+Inspecting the completed parent outputs showed that its first answer states
+the correct number but omits the requested tag. Retain the prespecified strict
+score. Separately report a post hoc last-numeric-mention extraction, normalizing
+commas and decimals and continuing to censor capped outputs. Apply it to every
+saved native/loss generation and extended diagnostic for both checkpoints, not
+just the favorable example. It may mistake an intermediate/contradictory number
+for an answer, so it is a metric-sensitivity diagnostic, not manual mathematical
+grading or a replacement primary score. The pinned EleutherAI GSM8K config
+provides precedent for reporting strict/flexible filters separately; our prompts,
+few-shot counts, stops and regex are not its full benchmark protocol.

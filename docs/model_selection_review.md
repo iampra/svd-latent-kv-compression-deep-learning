@@ -1,5 +1,11 @@
 # Branch audit and model selection — 2026-10-25
 
+Historical review before integration. The `yash` work described below was
+subsequently merged in `8122fcd` on the research branch. Current implementation,
+CPU outcomes and remaining work are in [`research/README.md`](../research/README.md)
+and [`research/EXPERIMENTS.md`](../research/EXPERIMENTS.md). The unmerged/dirty
+state below describes the time of this audit, not the current checkout.
+
 ## Repository state reviewed
 
 `git pull --ff-only origin main` completed: main is already current at

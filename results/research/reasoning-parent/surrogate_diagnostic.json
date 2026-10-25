@@ -1,0 +1,65 @@
+{
+  "loss_b75_seed0": {
+    "predicted_additive_calibration_delta_nll": -0.41149360457078954,
+    "observed_joint_calibration_delta_nll": -0.13180302074784045,
+    "interaction_residual": 0.2796905838229491,
+    "heldout_delta_nll": 0.22582621064118502,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b50_seed0": {
+    "predicted_additive_calibration_delta_nll": -0.29907814707441593,
+    "observed_joint_calibration_delta_nll": 0.4616470091268563,
+    "interaction_residual": 0.7607251562012722,
+    "heldout_delta_nll": 0.7358495650378507,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b25_seed0": {
+    "predicted_additive_calibration_delta_nll": 8.066616089417824,
+    "observed_joint_calibration_delta_nll": 6.2081726941987725,
+    "interaction_residual": -1.8584433952190516,
+    "heldout_delta_nll": 6.566680890063944,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b75_seed1": {
+    "predicted_additive_calibration_delta_nll": -0.30824204305219816,
+    "observed_joint_calibration_delta_nll": 0.04561621675407146,
+    "interaction_residual": 0.3538582598062696,
+    "heldout_delta_nll": 0.14938927199416163,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b50_seed1": {
+    "predicted_additive_calibration_delta_nll": -0.2675422870005866,
+    "observed_joint_calibration_delta_nll": 0.6625789494719356,
+    "interaction_residual": 0.9301212364725222,
+    "heldout_delta_nll": 1.0009912037234163,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b25_seed1": {
+    "predicted_additive_calibration_delta_nll": 8.266379617882425,
+    "observed_joint_calibration_delta_nll": 6.432563368672887,
+    "interaction_residual": -1.833816249209538,
+    "heldout_delta_nll": 6.566680890063944,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b75_seed2": {
+    "predicted_additive_calibration_delta_nll": -0.3543101397946198,
+    "observed_joint_calibration_delta_nll": -0.04023478594590291,
+    "interaction_residual": 0.3140753538487169,
+    "heldout_delta_nll": 0.41006843055744335,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b50_seed2": {
+    "predicted_additive_calibration_delta_nll": -0.3279038075748253,
+    "observed_joint_calibration_delta_nll": 0.5641452963858122,
+    "interaction_residual": 0.8920491039606375,
+    "heldout_delta_nll": 1.314538831625407,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  },
+  "loss_b25_seed2": {
+    "predicted_additive_calibration_delta_nll": 9.27823525428218,
+    "observed_joint_calibration_delta_nll": 6.651944282412433,
+    "interaction_residual": -2.6262909718697465,
+    "heldout_delta_nll": 6.566680890063944,
+    "interpretation": "descriptive post-allocation diagnostic; residual includes nonlinear interactions and numerical effects"
+  }
+}

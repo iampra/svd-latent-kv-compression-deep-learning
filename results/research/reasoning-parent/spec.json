@@ -1,0 +1,25 @@
+{
+  "model_id": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "dataset": "openai/gsm8k",
+  "data_revision": "740312add88f781978c0658806c59bc2815b9866",
+  "test_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "likelihood_target_cap": 128,
+  "generation_conditions": [
+    "uncompressed",
+    "loss_b50_seed0"
+  ],
+  "generation_cap": 128,
+  "extended_cap": 512,
+  "extended_indices": [
+    0
+  ],
+  "source_config_sha256": "6f2920b0f2e0d53a2e0af4eeb9cf6859eb3d35ce375109e9046e4f102ee4cceb",
+  "surrogate_diagnostic": "all nine original loss allocations on their original calibration sample",
+  "scope": "small deterministic probe; neither full GSM8K pass@1 nor a causal distillation comparison"
+}

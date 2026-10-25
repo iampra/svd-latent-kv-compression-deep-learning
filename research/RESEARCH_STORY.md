@@ -142,6 +142,71 @@ directly; it does not turn those plausible explanations into identified causes.
 All seed/budget outcomes and conditional paired-window intervals are retained
 in the generated tables and original comparison JSON.
 
+## The surrogate failed on its own calibration sample
+
+Scoring the selected joint allocations gave a more direct diagnosis than
+speculating from held-out results alone. At 50%, the parent's summed single-unit
+surrogate predicted calibration NLL improvements of 0.268--0.328 nats. The
+jointly compressed model instead increased calibration NLL by 0.462--0.663.
+Its positive interaction residuals were 0.761--0.930 nats. Thus the additive
+prediction had the wrong sign even on its own calibration sample for all seeds.
+Held-out domain shift is not the only explanation available for prediction error.
+
+At 75%, residuals were also positive, 0.280--0.354 nats; at 25%, the sum instead
+overpredicted damage by 1.83--2.63 nats. Nonadditivity is not a constant penalty
+that can simply be subtracted. The solver can be exactly right about its
+specified objective while that objective is wrong about joint model behavior.
+These measurements do not identify particular interacting layers or eliminate
+calibration noise; they directly delimit the surrogate assumption.
+
+## Two simple repairs did not remove the reversal
+
+After seeing the 75% parent reversal, amendment A6 fixed two post hoc
+interventions: clip negative single-unit estimates to zero, or retain raw
+estimates while forbidding any rank below 50%. The total budget stayed 75%,
+all three original seeds were evaluated, and the primary results were preserved.
+
+| Calibration seed | Original loss NLL | Clip negative estimates | Minimum 50% unit rank | Energy NLL |
+|---|---:|---:|---:|---:|
+| 0 | 3.99975 | 4.02379 | 3.97821 | 3.85977 |
+| 1 | 3.92331 | 4.31304 | 3.93077 | 3.85977 |
+| 2 | 4.18399 | 5.04652 | 4.03821 | 3.85977 |
+
+Zero-clipping worsened every seed. The rank floor helped two seeds, worsened
+one slightly, and never beat energy. Energy's own 75% allocation already avoids
+the 25% unit ranks. Aggressive isolated cuts are therefore a useful sensitivity
+to test, but prohibiting them is not a complete solution. Similarly, negative
+estimates alone do not support a successful universal zero-clipping repair.
+Clipping also changes ties and relative preferences; these outcomes do not
+identify whether particular negative estimates were noise or useful information.
+Every exploratory result is retained rather than selecting a replacement win.
+
+## The reasoning probe exposed a metric boundary
+
+For the Math parent, the four-question gold-target-prefix NLL is 1.36098 native,
+6.69982 uniform, 7.50073 energy, and 2.25344--2.74610 across loss-aware seeds
+at 50%. Loss calibration transfers better than energy to this likelihood proxy,
+but remains worse than native. One target is truncated at 128 tokens, so this
+is not complete-answer likelihood for every question.
+
+The prespecified strict-format generation score is 0/4 for both native and
+loss seed 0. The raw outputs show why that is not an equivalence result: native
+has two capped responses, whereas compression has four; native's first response
+actually states the correct $18 but omits the requested tag. A separate,
+explicitly post hoc last-number sensitivity score gives native 1/4 and loss 0/4.
+Neither score manually grades mathematical reasoning. Last-number extraction
+can also mistake a contradictory or intermediate number for an answer, and
+capped responses remain censored in both analyses.
+
+The single 512-token diagnostic does not rescue the compressed first answer:
+it stops after 259 tokens with an incorrect last number, while native repeats
+its correct untagged answer in 98 tokens. This is suggestive output damage,
+not a population estimate from one question. The strict and supplementary
+scores are both retained. [The pinned harness reference](harness_reference.json)
+documents the precedent for separate strict/flexible extraction; we did not
+reproduce its few-shot GSM8K protocol. A larger, model-appropriate prompting
+and decoding study is needed to answer useful reasoning preservation properly.
+
 ## The speech result separated likelihood, recognition and memory
 
 Whisper-tiny runs locally on real recordings from a small LibriSpeech test
@@ -217,8 +282,11 @@ savings. Their byte counts are reported separately in the video manifest.
 The new text pilots use one C4 document per calibration seed and twelve
 128-token WikiText-2 windows. This is deliberately much smaller than the shared
 full protocol. Windows are aligned across methods within a checkpoint, but
-checkpoint-specific tokenization can change the underlying sampled text spans
-between checkpoints. Raw PPL is not ranked across tokenizers. Conditional
+tokenizer compatibility was checked rather than assumed: all selected evaluation
+and calibration token-ID sequences are exactly equal for this pair, as recorded
+in `tokenization_audit.json`. This does not prove identical whole tokenizers or
+model/prompt configurations. We retain within-model deltas as our estimand,
+rather than ranking models from raw PPL on this small text sample. Conditional
 paired bootstrap intervals describe this fixed small sample; dependent windows
 and only three calibration seeds do not support population significance claims.
 

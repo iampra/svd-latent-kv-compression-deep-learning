@@ -30,5 +30,9 @@
     "WikiText-2": "not_run; Member 3 evaluator/data integration",
     "PIQA": "not_run; Member 3 task harness",
     "ARC-Easy": "not_run; Member 3 task harness"
-  }
+  },
+  "snapshot_scope": "Original Meta-Llama smoke snapshot; ungated research results are separate",
+  "current_integrated_validation": "../research/test_validation.json",
+  "shared_evaluator_integration": "complete",
+  "external_benchmarks_scope": "Meta-Llama pretrained only; imported OPT and ungated research families are recorded separately"
 }

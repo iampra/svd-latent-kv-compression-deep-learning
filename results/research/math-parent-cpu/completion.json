@@ -1,0 +1,11 @@
+{
+  "status": "completed_cpu_pilot",
+  "metrics": 17,
+  "full_protocol_complete": false,
+  "limitations": [
+    "small calibration subset",
+    "short contexts",
+    "sampled held-out windows",
+    "no reasoning task accuracy implied by NLL"
+  ]
+}

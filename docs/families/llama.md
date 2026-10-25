@@ -40,7 +40,11 @@ All 16 experiment rows (native plus uniform/energy and three loss-aware seeds
 at each budget) completed, with every allocation inside its cap. See
 `results/llama/smoke/smoke_report.json` and `results/llama/completion_status.json`.
 
-**Pretrained experiments remain pending.** This checkout has no Llama 1B/3B
+For the subsequent shared-evaluator integration and ungated pretrained CPU
+studies, see [`research/README.md`](../../research/README.md). The 15-test count
+above is the original smoke snapshot, not the current 67-test repository suite.
+
+**Pretrained Meta-Llama experiments remain pending.** This checkout has no Llama 1B/3B
 weights, CUDA device or supplied calibration/evaluation corpus. No pretrained
 perplexity, task accuracy or family-comparison conclusion is claimed. Running
 on CPU is supported, but full checkpoints and repeated sensitivity sweeps can

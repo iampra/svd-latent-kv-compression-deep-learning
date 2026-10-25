@@ -1,0 +1,128 @@
+{
+  "spec": {
+    "source_results_sha256": "6d7108b99263ea3bf160ef69b47889227efa4576ace825cf58a3d730e8e54fac",
+    "model_id": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "budget": 0.75,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rules": [
+      "clip_negative",
+      "floor_half"
+    ],
+    "status": "post_hoc_exploratory_after_primary_outcomes"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 4,
+    "cuda": false,
+    "git_commit": "680ba75f3fddf740f58aca9e68eadb42b3e12dd7",
+    "git_dirty": true
+  },
+  "data": {
+    "calibration_seed0": {
+      "manifest_sha256": "9f5f5579e5d4c7381e5fe3a87b47d66647c3a642aff622308ca31cdcac387761",
+      "selected_document_ids": [
+        "en/c4-train.00000-of-01024.json.gz#L77"
+      ]
+    },
+    "calibration_seed1": {
+      "manifest_sha256": "c140274b1bf5ad3f2ca99469a93d645d02383ae0526c24ef4794249937a924ce",
+      "selected_document_ids": [
+        "en/c4-train.00000-of-01024.json.gz#L187"
+      ]
+    },
+    "calibration_seed2": {
+      "manifest_sha256": "39acae7f875eedae63b7c8d95dc7e72d8e6c02da044c7c9c365f6287b84c61bb",
+      "selected_document_ids": [
+        "en/c4-train.00000-of-01024.json.gz#L220"
+      ]
+    },
+    "evaluation": {
+      "manifest_sha256": "b095c0a2f771ddf14466fa1906ab091b2241262dd288b6c0c3aff05b248e743b",
+      "window_indices": [
+        0,
+        212,
+        425,
+        637,
+        849,
+        1061,
+        1274,
+        1486,
+        1698,
+        1910,
+        2123,
+        2335
+      ],
+      "available_windows": 2336,
+      "scope": "fixed evenly spaced subset of nonoverlapping WikiText-2 test windows; not full benchmark"
+    }
+  },
+  "factor_hash": "260aa9387cc10ee15ac47a180817757845ff87c0fb9630de1109d012c3ba879c",
+  "file_hashes": {
+    "L00_k.pt": "9a00979469159c7b34d6374c8329a87bc82dcbc2f72e278e35b804c9543d9a1a",
+    "L00_v.pt": "bc1b1e119230be96234a292868f2d9abc521b390c2d5509556fe65666f504cf1",
+    "L01_k.pt": "cd3e915b704570dc26c9406c76ee13e5b23eea755bd8381791c8117718915e57",
+    "L01_v.pt": "bcd896bae132c28397c9966a1ae4f7eb10c03e7675e7b90016f8ea65e9d3f335",
+    "L02_k.pt": "4b2c61bf84ebb7815c3e9a594ac354f88c1004d7699fa7682bbcc5ebeba96d80",
+    "L02_v.pt": "ec6e2bea8bd356230eb32609ba2c8a866186566407eb05edf668e389cee6ef29",
+    "L03_k.pt": "03964a83f17b56eb81395657b3b5f9c8ff6ab8cf72273b231e8e3af61efe1ca6",
+    "L03_v.pt": "aade86c54699ec9c1f801d5495f3cff5742aca9a65270575fd68b9f08065a1aa",
+    "L04_k.pt": "b339c737f52bd0a0cdf634b99c186545aeb0a6cf113d90c8a0cc2493961df91b",
+    "L04_v.pt": "d1e4e235fd6a6bac5e368a2bc522eb60058f3298c4eb29f0443656e20d2c3f03",
+    "L05_k.pt": "7f2792b96b2210774e129603c55bc96203f87b35262fdaadf1400d8a4c3eb3db",
+    "L05_v.pt": "403c81c2ca91d0ce9d8dbf09c5f9f2037fefc53867c3e718dffe698310b2c27f",
+    "L06_k.pt": "8b5e60664134452e86a2c56f54e281507915eed435bfeba1975b3e892bfa19e4",
+    "L06_v.pt": "631d31a173cbe97674425c9a5f62dc7d96b06fa324d0ed02db28c17da7a6eb2a",
+    "L07_k.pt": "e4775a6745a1047441f14013157f26743bcdf383118bc7a5ca5d5ab610219be3",
+    "L07_v.pt": "f7efa6778a77056461ef02a5e2d2e5dda1f9b07b267ffd3f8d5deb05be4f56bc",
+    "L08_k.pt": "cac7ad83927a3be2edcb785d7060e3f8b9f89b199ea605e23fccd5d0edaa8fef",
+    "L08_v.pt": "70b6eea3969650614ea7fdc1115a74cef0e5fe4a61d1eaa54c9331d48c3ff1e5",
+    "L09_k.pt": "60b75b58f0e2607b62d2f3ed74e9a89e4d0c29532006364c5888479612dd4c99",
+    "L09_v.pt": "d3823195787c5b4bafa9af31ed96893ebaa667e08c6bd85d867b2ee2591231df",
+    "L10_k.pt": "11a027828307e0f8ad9f2955ea02849b29a869bb6f5f98788d4e2ac082440860",
+    "L10_v.pt": "3e979b7e722b6b94b208b210dd6c8ace671f7dbc09038a4564b9426299dc7c41",
+    "L11_k.pt": "55d725b7b3ff7de39a6c3286c97fde08a11878365e7cb40f21131e0db5c44d7a",
+    "L11_v.pt": "27e8a5fc72d63e0aa2cbf1de26ed747fe9ab395531e3353e53b61ec6a9899d94",
+    "L12_k.pt": "554eb549f8a62d000d8e0f67dfb89765099a312982898646af925e3ea46ae7ef",
+    "L12_v.pt": "64f3cc12cd61c51fe461e8612d7663a19e2026c4f1e6dff3b20b98ce989af3d0",
+    "L13_k.pt": "fcbb24c6221e717c0fe5a72f61d43c4ec0a4e5db6c015b3378c01db1983f7104",
+    "L13_v.pt": "11147929e868b0bc8d6afb52b6b3eb897362c4c2d8e914505ca62f1e3dc20f9e",
+    "L14_k.pt": "30f2855a59628738fb42d28d4c3f012022a67df894975727fa0b7223e0fa7beb",
+    "L14_v.pt": "60f7b22459378f8624b7b928293f3ac160125dd4910a40b16371c2a0d6f45449",
+    "L15_k.pt": "98cebfb23268c0badac09f0f1c4d889e71255af0759a7a59c5bbdeb23981188b",
+    "L15_v.pt": "b7d8fe66cd04e397a155d896e01b55cabab715743c97264ca883e3f633a82e94",
+    "L16_k.pt": "2bf0af1f403c2eb1f91297333478ec4de3e8e63de76945257e2ba861fe09b7cb",
+    "L16_v.pt": "fd39c2b6b57608607fd9f0f7593947b90b5feccb853e3655a48e0745d27d42b3",
+    "L17_k.pt": "6dcd69b43d8d0f236065246ed18742f415a87674ad897ca0527c59d0cc7c22ab",
+    "L17_v.pt": "06e51fb4bcb6b939ad3ecffbd75d5a6fe6ed4700fd8aa5fd1cde0016fde14733",
+    "L18_k.pt": "b69754bedf6846ff56c444a97f920ccacdca1b17c58f93695ffa51c7b3287168",
+    "L18_v.pt": "df9d5430ca7d6a6111bfc640d39bedcb26d9f82eb464edb3861b1b481e101f31",
+    "L19_k.pt": "22fb73f8080a2e06df6fb76d6d33100b20ce283bfa2a5387ed3252b866b02be8",
+    "L19_v.pt": "172951b1b703b8931d7f61ac354eb0f41cd61966dbe009c6675fd67ad4013d2d",
+    "L20_k.pt": "f1302f9ac74c11da8c3979c465a5b4e1713b029758512c9f3f6633c8b182d0e5",
+    "L20_v.pt": "02ef133830d78868787f790efe19fb352b91a7a1365ae63b6fd048759b048c47",
+    "L21_k.pt": "438d03ae2c402d0b68c65cb1d0c573c2fd5bae8cb51f8f8c819ef72f33d2d982",
+    "L21_v.pt": "5c2d2863cafb0b04aa4c52d1b7e3a98f3eb96e5c66382b7cf20f6e8bdf77782b",
+    "L22_k.pt": "280f9cd17638bdf06441c16bdef746601d1d174709b3b4fa55d92d0c57147ac9",
+    "L22_v.pt": "7dc1854d4c64240d537f4563ee1b89ea200d5f2b266005a583c43868600af6b3",
+    "L23_k.pt": "cb853cc959a5c1fd1e9384da3f4251fcec2b4e6507632243277682d76607fa8b",
+    "L23_v.pt": "418ea2ff6a88ef456a23632d212c64cc291ad80ef580f4e900f86f548cc8ec05",
+    "L24_k.pt": "8e1ba113c627099e8dfcde250914cde3659eea79d629c4949307cebb1e146319",
+    "L24_v.pt": "0b31f306251a1568e64d60a281e3a5ee5a5e1c9ebc199c20cabc3f7b9507cfa5",
+    "L25_k.pt": "01ca7b13439bbfd8b57a3c1a52b32fab0789c82bbf31374ced6ce669a74ee341",
+    "L25_v.pt": "e5a0679963c2df898db7e414bd7e0f50789a88e194f8f2c3c12c90d34e806283",
+    "L26_k.pt": "469c0a8875631c5e5618a100787329e5103f404a8c40b88ac61edcaf2ec0f1c3",
+    "L26_v.pt": "92b02759d2ab8457bc90cda8477d926027f9aec382ee905a796de6f378e6970a",
+    "L27_k.pt": "06e26d49387dfafd72cfb9bca419f101333369db249a50b823a4785c2f562dfe",
+    "L27_v.pt": "4436d55105eea11a7b045c11c576bdc4739fe2af4657fb601c8bbb04f9383837"
+  },
+  "source_verification_sha256": "968447f7593eb144a5cc6eec994c68c36972287b194a922a432348dc8575b7ae",
+  "interpretation": "same checkpoint/factors and independent cache reset; exploratory allocation-rule intervention"
+}

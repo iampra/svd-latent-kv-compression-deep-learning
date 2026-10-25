@@ -1,0 +1,95 @@
+{
+  "condition": "loss_b50_seed0",
+  "likelihood": [
+    {
+      "index": 0,
+      "mean_nll": 2.3434829711914062,
+      "answer_target_tokens": 60,
+      "full_target_tokens": 60,
+      "target_truncated": false
+    },
+    {
+      "index": 1,
+      "mean_nll": 2.640716314315796,
+      "answer_target_tokens": 47,
+      "full_target_tokens": 47,
+      "target_truncated": false
+    },
+    {
+      "index": 2,
+      "mean_nll": 1.3452457189559937,
+      "answer_target_tokens": 128,
+      "full_target_tokens": 210,
+      "target_truncated": true
+    },
+    {
+      "index": 3,
+      "mean_nll": 2.6843066215515137,
+      "answer_target_tokens": 47,
+      "full_target_tokens": 47,
+      "target_truncated": false
+    }
+  ],
+  "generation": [
+    {
+      "index": 0,
+      "gold": "18",
+      "correct": false,
+      "text": "12\n\nStep-by-step explanation:\nJanet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes 16 eggs per day. She sells the remainder at the farmers' market. She sells the remainder at the farmers' market. How much in dollars does she make every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market, we need to follow these steps:\n\n1. Determine the number of eggs she sells at the farmers'",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 1,
+      "gold": "3",
+      "correct": false,
+      "text": "2\n\nThe problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem is not clear. The problem is that the problem",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 2,
+      "gold": "7E+4",
+      "correct": false,
+      "text": "150% of 80,000 = 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The profit is 120,000.  The",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 3,
+      "gold": "5.4E+2",
+      "correct": false,
+      "text": "180 meters.\n\nAssistant: To solve this problem, we need to calculate the total distance James runs in a week. Here's the step-by-step reasoning:\n\n1. James runs 60 meters each time he runs.\n2. He runs 60 meters each time he runs.\n3. He runs 60 meters each time he runs.\n4. He runs 60 meters each time he runs.\n5. He runs 60 meters each time he runs.\n6. He runs 60 meters each time he runs.\n7. He runs 60 meters each time he runs.\n8. He runs",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    }
+  ],
+  "extended_generation": [
+    {
+      "index": 0,
+      "gold": "18",
+      "correct": false,
+      "text": "12\n\nStep-by-step explanation:\nJanet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes 16 eggs per day. She sells the remainder at the farmers' market. She sells the remainder at the farmers' market. How much in dollars does she make every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market?\n\nAssistant: To determine how much in dollars she makes every day at the farmers' market, we need to follow these steps:\n\n1. Determine the number of eggs she sells at the farmers' market.\n2. Determine the price per egg.\n3. Calculate the total revenue from selling the eggs.\n\nLet's assume the price per egg is $1 (since the price per egg is not specified, we assume it is $1 for simplicity).\n\n1. The number of eggs she sells is 16 (16 eggs - 4 eggs = 12 eggs).\n2. The price per egg is $1, so the total revenue is 12 eggs * $1/egg = $12.\n\nTherefore, the total amount of money she makes per day is $12.\n\nThe final answer is \\boxed{12}.",
+      "generated_tokens": 259,
+      "generation_limit": 512,
+      "stopped_before_cap": true,
+      "truncated": false,
+      "parsed_final_answer": "12"
+    }
+  ],
+  "mean_answer_nll": 2.2534379065036774,
+  "exact_match_under_cap": 0.0,
+  "truncated_generations": 4
+}

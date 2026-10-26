@@ -1,7 +1,9 @@
 # A hypothesis-led KV compression study
 
-Start with [the frozen plan](PLAN.md), then read the research story and generated
-outcome tables in `results/research/analysis/TABLES.md`. The separate branch is
+Start with [the frozen plan](PLAN.md), then read the [research story](RESEARCH_STORY.md)
+and [generated outcome tables](../results/research/analysis/TABLES.md).
+[Experiments and pending tasks](EXPERIMENTS.md), [methods](METHODS.md), and
+[self-review](SELF_REVIEW.md) provide the audit details. The separate branch is
 `research/kv-compression-reasoning-multimodal`. Main and the teammate's `yash`
 branch were fetched and inspected; substantive OPT/data/evaluation work was
 merged rather than recreated. See [the branch audit](../docs/model_selection_review.md)
@@ -59,6 +61,13 @@ per-example artifacts are retained. Original imported requirements and recorded
 runtime versions differ; do not infer a tested environment from loose dependency
 minimums alone.
 
+The launcher skips committed completed outputs. For independent execution,
+preserve those original artifacts, copy the text configs with new `output` and
+`factor_directory` paths, and use new `--output` paths for speech, video and
+reasoning. Do not mix outputs from different environments, source versions or
+specifications into a partially completed run. The default launcher supports
+resumption of this declared study; skipping completed rows is not a new replication.
+
 ## Interpreting completion
 
 `results/research/analysis/study_status.json` is generated from completion files,
@@ -68,6 +77,12 @@ speech uses 6 calibration and 8 evaluation recordings; video uses 1 calibration
 and 3 held-out fixture clips. Reasoning is a four-question bounded diagnostic.
 At the minimum 25% grid budget all units have the same forced minimum rank,
 so that endpoint cannot distinguish the allocation strategies.
+
+A full shared-protocol text calibration trial processes `128*1024` input
+tokens, versus `1*128` here: 1024 times the calibration token count before any
+additional rank trials or context-dependent attention cost. This is why full
+protocol execution remains a substantial compute task rather than a box that
+can be checked by relabeling the CPU pilot.
 
 See [amendments](AMENDMENTS.md) for failed controls and scope changes and
 [skills/provenance](SKILLS.md) for the online research procedures used.

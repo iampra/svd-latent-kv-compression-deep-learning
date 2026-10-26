@@ -192,6 +192,11 @@ specified objective while that objective is wrong about joint model behavior.
 These measurements do not identify particular interacting layers or eliminate
 calibration noise; they directly delimit the surrogate assumption.
 
+The distill shows the same wrong-sign pattern at 50%: predicted calibration
+changes are -0.044 to -0.915 nats, whereas observed joint changes are +0.542
+to +1.261. This further limits the additive interpretation even though its
+chosen allocations beat energy on the sampled held-out text.
+
 The distinction is useful: a unit score can help choose which projections to
 protect under a tight budget while badly predicting the magnitude or even sign
 of the combined loss. Our 50% results support decision usefulness on this
@@ -244,6 +249,22 @@ scores are both retained. [The pinned harness reference](harness_reference.json)
 documents the precedent for separate strict/flexible extraction; we did not
 reproduce its few-shot GSM8K protocol. A larger, model-appropriate prompting
 and decoding study is needed to answer useful reasoning preservation properly.
+
+For the distill, gold-prefix NLL is 1.84653 native, 6.82194 uniform, 6.98924
+energy, and 2.42337--3.18437 for loss-aware seeds. The likelihood comparison
+again favors loss calibration over energy while remaining worse than native.
+One gold target is capped. All four native and all four loss-seed-0 generations
+hit the 128-token limit, so their strict and supplementary scores are both 0/4
+under that resource budget. This does not identify their uncensored accuracy.
+
+The first-question 512-token diagnostic separates them: native finishes with
+the correct boxed 18 in 368 tokens; compression remains unfinished at 512.
+The baseline is therefore capable on this example, and the short cap had hidden
+that success. The compressed result is evidence of damage under this larger
+budget on one question, not proof that every reasoning task fails. Taken together,
+the probes do not establish preservation of useful reasoning. They show why
+text-likelihood wins and equal short-cap scores cannot substitute for generated
+task evaluation with suitable lengths and scoring.
 
 ## The speech result separated likelihood, recognition and memory
 
@@ -401,3 +422,29 @@ where it fails, and which proposed mechanism the next intervention can test.
 An exact solution of the allocator's surrogate is evidence about a constrained
 optimization problem. It is not proof that its prediction of a model's behavior,
 or the overall research program, is optimal.
+
+## Which hypothesis survived?
+
+The narrow, prespecified claim survived this text pilot: at 50% actual cache
+payload, loss-aware allocation beats the declared energy comparator for each
+checkpoint and calibration seed on the fixed held-out sample. The universal
+claim failed: the Math parent reverses at 75%, the distill varies by seed, and
+speech likelihood/recognition do not move together consistently. The video
+condition favors matched calibration on its three fixtures, with the stated
+length/content confound and teacher-preservation limitation.
+
+The additive prediction assumption failed directly on the parent's own
+calibration sample, even where the resulting allocation remained useful against
+energy. The two post hoc repairs did not solve its 75% reversal. This separates
+a useful allocation heuristic from an accurate model of joint compression loss.
+
+The cache-payload accounting succeeded, while a broader deployment-memory claim
+did not: retained factors dominate these short text contexts, untargeted speech
+cross-KV dominates the ASR cache, and the imported OPT peak is higher. Reasoning
+generation also requires its own suitable decoding budget and scoring analysis;
+likelihood improvements alone cannot establish preservation of useful answers.
+
+What we achieved is an integrated, tested experiment pipeline, explicit positive
+and negative evidence, and a sharper set of follow-up questions. The remaining
+full-protocol, external-baseline, long-generation and independent-review tasks
+are substantive research work, listed explicitly rather than labeled complete.

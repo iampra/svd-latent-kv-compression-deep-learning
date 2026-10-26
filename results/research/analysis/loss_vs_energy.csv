@@ -1,0 +1,34 @@
+study,condition,loss_minus_energy_nll,loss_over_energy_ppl,directional_improvement,metric,primary_text_budget,descriptive_bootstrap_low,descriptive_bootstrap_high,interval_scope
+math-parent-cpu,loss_b75_seed0,0.13997228697889375,1.1502419217368693,False,mean_nll,False,0.08641858484107633,0.18981235188953643,conditional paired windows; not population inference
+math-parent-cpu,loss_b50_seed0,-4.752044137271298,0.008634028013728041,True,mean_nll,True,-5.036017911513553,-4.438777192127211,conditional paired windows; not population inference
+math-parent-cpu,loss_b25_seed0,0.0,1.0,False,mean_nll,False,0.0,0.0,conditional paired windows; not population inference
+math-parent-cpu,loss_b75_seed1,0.06353534833187036,1.0655971522175172,False,mean_nll,False,0.02717584193739336,0.09793338275321704,conditional paired windows; not population inference
+math-parent-cpu,loss_b50_seed1,-4.486902498585732,0.011255453653596844,True,mean_nll,True,-4.798644439858037,-4.170146200459605,conditional paired windows; not population inference
+math-parent-cpu,loss_b25_seed1,0.0,1.0,False,mean_nll,False,0.0,0.0,conditional paired windows; not population inference
+math-parent-cpu,loss_b75_seed2,0.3242145068951521,1.382943926312714,False,mean_nll,False,0.25924484801270786,0.3937999043121842,conditional paired windows; not population inference
+math-parent-cpu,loss_b50_seed2,-4.173354870683742,0.015400506651067783,True,mean_nll,True,-4.450755542267196,-3.884572744600886,conditional paired windows; not population inference
+math-parent-cpu,loss_b25_seed2,0.0,1.0,False,mean_nll,False,0.0,0.0,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b75_seed0,-0.3891625831032197,0.6776240908300735,True,mean_nll,False,-0.5588596702648019,-0.2504761359477317,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b50_seed0,-3.29721430703718,0.03698605582235625,True,mean_nll,True,-3.611846406074209,-2.928237455882527,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b25_seed0,0.0,1.0,False,mean_nll,False,0.0,0.0,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b75_seed1,0.06716298229413376,1.0694697686074814,False,mean_nll,False,-0.09723059598661488,0.2334252072360126,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b50_seed1,-2.959762336480006,0.051831234102567854,True,mean_nll,True,-3.196474266640266,-2.7148884864977525,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b25_seed1,0.0,1.0,False,mean_nll,False,0.0,0.0,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b75_seed2,-0.08081184180104817,0.9223672260741447,True,mean_nll,False,-0.27630152920216555,0.08501851418725476,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b50_seed2,-3.127296049582034,0.043836167971060915,True,mean_nll,True,-3.3736779925795073,-2.8264176107438064,conditional paired windows; not population inference
+deepseek-distill-cpu-gate2,loss_b25_seed2,0.0,1.0,False,mean_nll,False,0.0,0.0,conditional paired windows; not population inference
+audio-whisper-tiny,loss_b75_seed0,0.08126298593588488,1.0846561083635422,False,mean_nll,False,,,
+audio-whisper-tiny,loss_b50_seed0,-0.06439685889307145,0.9376328177616274,True,mean_nll,False,,,
+audio-whisper-tiny,loss_b25_seed0,0.0,1.0,False,mean_nll,False,,,
+audio-whisper-tiny,loss_b75_seed1,0.0019512288891545548,1.001953133774998,False,mean_nll,False,,,
+audio-whisper-tiny,loss_b50_seed1,-0.1460617207270205,0.8641043683888899,True,mean_nll,False,,,
+audio-whisper-tiny,loss_b25_seed1,0.0,1.0,False,mean_nll,False,,,
+audio-whisper-tiny,loss_b75_seed2,-0.0012708537913825868,0.9987299534013194,True,mean_nll,False,,,
+audio-whisper-tiny,loss_b50_seed2,-0.14073046144774026,0.8687234346005527,True,mean_nll,False,,,
+audio-whisper-tiny,loss_b25_seed2,0.0,1.0,False,mean_nll,False,,,
+reasoning-parent,loss_b50_seed0,-5.247289746999741,0.005261759791837792,True,mean_answer_nll,False,,,
+reasoning-parent,loss_b50_seed1,-5.040396749973297,0.006471180368267728,True,mean_answer_nll,False,,,
+reasoning-parent,loss_b50_seed2,-4.754629671573639,0.008611733272460334,True,mean_answer_nll,False,,,
+reasoning-distill,loss_b50_seed0,-4.565871030092239,0.010400815836520545,True,mean_answer_nll,False,,,
+reasoning-distill,loss_b50_seed1,-3.8048761785030365,0.022261953503814932,True,mean_answer_nll,False,,,
+reasoning-distill,loss_b50_seed2,-3.9140703678131104,0.019959094640636322,True,mean_answer_nll,False,,,

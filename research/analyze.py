@@ -362,7 +362,7 @@ def plot(out, metrics, historical):
         ax.axhline(0, color="black", lw=.8, ls="--")
         ax.set_xticks([0, 1, 2], ["Seed 0", "Seed 1", "Seed 2"])
         ax.set_ylabel("Loss minus energy NLL (nats)")
-        ax.text(.5, .98, "Conditional window intervals" if comparisons else "Imported; intervals unavailable",
+        ax.text(.5, .90, "Descriptive paired-window intervals" if comparisons else "Imported; intervals unavailable",
                 transform=ax.transAxes, va="top", ha="center", fontsize=8)
     fig.suptitle("50% retained KV: prespecified text contrast\nLower favors loss allocation; panels have different scales and protocols", fontsize=12)
     fig.savefig(out/"text_primary_contrast.png", dpi=180)

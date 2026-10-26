@@ -1,0 +1,25 @@
+{
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "dataset": "openai/gsm8k",
+  "data_revision": "740312add88f781978c0658806c59bc2815b9866",
+  "test_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "likelihood_target_cap": 128,
+  "generation_conditions": [
+    "uncompressed",
+    "loss_b50_seed0"
+  ],
+  "generation_cap": 128,
+  "extended_cap": 512,
+  "extended_indices": [
+    0
+  ],
+  "source_config_sha256": "d709939f3e74deddcf64cceb0d7f3fc9f339930dd485a5ec775a4c013d0c9ceb",
+  "surrogate_diagnostic": "all nine original loss allocations on their original calibration sample",
+  "scope": "small deterministic probe; neither full GSM8K pass@1 nor a causal distillation comparison"
+}

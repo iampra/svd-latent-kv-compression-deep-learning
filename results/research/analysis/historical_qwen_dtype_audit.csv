@@ -1,0 +1,10 @@
+checkpoint,retained_rank_pct,runtime_dtype,latent_dtype,latent_payload_bytes,theoretical_native_bf16_payload_bytes,latent_over_native_bf16,native_payload_is_derived_not_measured
+0.5B,75,torch.bfloat16,float32,9437184,6291456,1.5,True
+0.5B,50,torch.bfloat16,float32,6291456,6291456,1.0,True
+0.5B,25,torch.bfloat16,float32,3145728,6291456,0.5,True
+1.5B,75,torch.bfloat16,float32,22020096,14680064,1.5,True
+1.5B,50,torch.bfloat16,float32,14680064,14680064,1.0,True
+1.5B,25,torch.bfloat16,float32,7340032,14680064,0.5,True
+3B,75,torch.bfloat16,float32,28311552,18874368,1.5,True
+3B,50,torch.bfloat16,float32,18874368,18874368,1.0,True
+3B,25,torch.bfloat16,float32,9437184,18874368,0.5,True

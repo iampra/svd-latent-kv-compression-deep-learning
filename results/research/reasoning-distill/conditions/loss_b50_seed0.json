@@ -1,0 +1,95 @@
+{
+  "condition": "loss_b50_seed0",
+  "likelihood": [
+    {
+      "index": 0,
+      "mean_nll": 2.4919207096099854,
+      "answer_target_tokens": 62,
+      "full_target_tokens": 62,
+      "target_truncated": false
+    },
+    {
+      "index": 1,
+      "mean_nll": 2.85160493850708,
+      "answer_target_tokens": 49,
+      "full_target_tokens": 49,
+      "target_truncated": false
+    },
+    {
+      "index": 2,
+      "mean_nll": 1.5534871816635132,
+      "answer_target_tokens": 128,
+      "full_target_tokens": 212,
+      "target_truncated": true
+    },
+    {
+      "index": 3,
+      "mean_nll": 2.7964751720428467,
+      "answer_target_tokens": 49,
+      "full_target_tokens": 49,
+      "target_truncated": false
+    }
+  ],
+  "generation": [
+    {
+      "index": 0,
+      "gold": "18",
+      "correct": false,
+      "text": "First, Janet's ducks lay 16 eggs per day. She uses 1 egg for each duck, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg, so she uses 1 egg, so she",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 1,
+      "gold": "3",
+      "correct": false,
+      "text": "To determine the total number of blue and white fibers, we start with the given ratio of blue to white fibers. The problem states that the ratio is 2:1. \n\nGiven that, we can calculate the number of each color.\n\nFirst, the total number of fibers is 12. The ratio of blue to white is 2:1, meaning for every 2 blue, there is 1 white. \n\nTo find the number of each color, we can think of the total number of fibers and divide by the total parts in the ratio. The total parts are 2 (blue) + 1 (white)",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 2,
+      "gold": "7E+4",
+      "correct": false,
+      "text": "To determine the profit, I need to calculate the profit from the investment. The initial investment was $80,000, and the profit was $15,000. The profit percentage is 15%. The profit is calculated as 15% of 80,000, which is $800,000. The profit is 15% of 80,000, which is $800,000. The profit is 15% of 80,000, which is $800,00",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 3,
+      "gold": "5.4E+2",
+      "correct": false,
+      "text": "To find the total distance James runs in a week, I need to multiply the distance he runs each time he starts his run. He runs 60 meters each time he starts his run. So, 60 meters per run multiplied by the number of times he runs in a week.\n\nWait, the problem says he runs 60 meters each time he starts. So, 60 meters each time he starts, so 60 meters each time he starts, so 60 meters each time he starts, so 60 meters each time he starts, so 60 meters each time he starts, so ",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    }
+  ],
+  "extended_generation": [
+    {
+      "index": 0,
+      "gold": "18",
+      "correct": false,
+      "text": "First, Janet's ducks lay 16 eggs per day. She uses 1 egg for each duck, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so",
+      "generated_tokens": 512,
+      "generation_limit": 512,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    }
+  ],
+  "mean_answer_nll": 2.4233720004558563,
+  "exact_match_under_cap": 0.0,
+  "truncated_generations": 4
+}

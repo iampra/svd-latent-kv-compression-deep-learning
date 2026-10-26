@@ -1,0 +1,36 @@
+{
+  "condition": "loss_b50_seed2",
+  "likelihood": [
+    {
+      "index": 0,
+      "mean_nll": 3.554983615875244,
+      "answer_target_tokens": 62,
+      "full_target_tokens": 62,
+      "target_truncated": false
+    },
+    {
+      "index": 1,
+      "mean_nll": 3.593000650405884,
+      "answer_target_tokens": 49,
+      "full_target_tokens": 49,
+      "target_truncated": false
+    },
+    {
+      "index": 2,
+      "mean_nll": 2.0624356269836426,
+      "answer_target_tokens": 128,
+      "full_target_tokens": 212,
+      "target_truncated": true
+    },
+    {
+      "index": 3,
+      "mean_nll": 3.090270757675171,
+      "answer_target_tokens": 49,
+      "full_target_tokens": 49,
+      "target_truncated": false
+    }
+  ],
+  "generation": [],
+  "extended_generation": [],
+  "mean_answer_nll": 3.0751726627349854
+}

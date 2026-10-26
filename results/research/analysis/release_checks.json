@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-10-26T00:17:36.794492+00:00",
+  "branch": "research/kv-compression-reasoning-multimodal",
+  "all_seven_declared_cpu_runs_complete": true,
+  "unit_integration_tests_passed": 68,
+  "artifact_validation": "artifact_validation.json",
+  "evidence_hashes_matched_staged_git_blobs": 173,
+  "staged_whitespace_check_passed": true,
+  "potential_credential_files_found": 0,
+  "local_research_links_valid": true,
+  "full_benchmarks_complete": false,
+  "independent_replication_complete": false,
+  "human_scientific_verification_complete": false,
+  "submission_ready": false
+}

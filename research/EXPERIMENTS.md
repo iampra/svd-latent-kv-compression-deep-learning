@@ -5,6 +5,10 @@ more effectively than weight energy. These questions were frozen in PLAN.md;
 the exact changes and failed controls are in AMENDMENTS.md. Generated run status
 is authoritative at `results/research/analysis/study_status.json`.
 
+All seven declared CPU run directories, including the post hoc allocation
+diagnostic, have completed. The retained suite passes 68 tests. The full
+benchmark and independent-review tasks below remain separate and unfinished.
+
 | ID | What we meant to learn | What was implemented/measured | How to interpret it |
 |---|---|---|---|
 | E0 | Exclude a broken computation or unfair byte count | Native/full-rank, cache stepping/reset, byte reconciliation; adapter integration tests | Passing checks supports the tested computations. The initial DeepSeek gate failed and was amended transparently; this is not a compression-quality failure. |
@@ -30,9 +34,8 @@ is authoritative at `results/research/analysis/study_status.json`.
 * Provide a sequential Windows launcher and keep credentials/model caches out
   of git. The full test suite passed 68 tests; see the retained validation log.
 
-Text and reasoning completion is determined by the generated status file rather
-than this checklist. An unfinished run is not silently considered completed
-because its implementation exists.
+Completion records distinguish executed CPU studies from implemented tooling.
+The generated status file and final arithmetic/hash audit support this snapshot.
 
 ## Remaining research, with the reason it remains
 

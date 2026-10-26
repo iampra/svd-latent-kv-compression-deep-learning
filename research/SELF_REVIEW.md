@@ -21,7 +21,8 @@ intended to make the working draft inspectable rather than certify publication.
 | Are source and artifact checks human verification? | Inventory explicitly marks human verification false; primary-source literature links retained. | A person must verify references, outputs and interpretations before submission; no gate is fabricated as satisfied. |
 
 Release/readiness decision: suitable as an **exploratory repository research
-working draft** once its declared CPU runs and arithmetic audit complete. Not
+working draft**: all declared CPU runs completed and passed the arithmetic/hash
+audit. Not
 ready to claim universal improvement, lossless compression, lower end-to-end
 memory/latency, causal distillation or modality effects, benchmark-level
 reasoning/video accuracy, native-MLA support, or independent replication.

@@ -1,0 +1,3 @@
+study,full_U_S_Vh_tensor_payload_bytes_derived,cache_payload_saved_at_50pct_measured,factor_payload_over_cache_saving,lower_bound_break_even_tokens_derived,scope
+math-parent-cpu,102817792,3670016,28.015625,3586.0,factor tensors alone; prepared bases/metadata/workspaces also cost memory; not measured process peak
+deepseek-distill-cpu-gate2,102817792,3670016,28.015625,3586.0,factor tensors alone; prepared bases/metadata/workspaces also cost memory; not measured process peak

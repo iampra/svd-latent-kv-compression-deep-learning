@@ -4,25 +4,27 @@ import weakref
 
 import pytest
 import torch
-from transformers import Qwen2Config, Qwen2ForCausalLM
+from transformers import Qwen2Config, Qwen2ForCausalLM, LlamaConfig, LlamaForCausalLM
 
 from adapters.latent_lm import LatentLM
 from adapters.static_latent import StaticLatentLM, tensor_payload, load_bundle
 from runner.llama import factorize_model
 
 
-def fixture():
+def fixture(family="qwen2"):
     torch.set_num_threads(1)
     torch.manual_seed(25)
-    cfg = Qwen2Config(vocab_size=64, hidden_size=32, intermediate_size=48,
-        num_hidden_layers=2, num_attention_heads=4, num_key_value_heads=2)
+    config_class,model_class=(Qwen2Config,Qwen2ForCausalLM) if family=="qwen2" else (LlamaConfig,LlamaForCausalLM)
+    cfg = config_class(vocab_size=64, hidden_size=32, intermediate_size=48,
+        num_hidden_layers=2, num_attention_heads=4, num_key_value_heads=2,tie_word_embeddings=True)
     cfg._attn_implementation = "eager"
-    return Qwen2ForCausalLM(cfg).eval()
+    return model_class(cfg).eval()
 
 
 @pytest.mark.parametrize("fraction", [1., .5])
-def test_static_matches_reversible_decode_and_releases_storage(fraction):
-    model = fixture()
+@pytest.mark.parametrize("family", ["qwen2","llama"])
+def test_static_matches_reversible_decode_and_releases_storage(fraction,family):
+    model = fixture(family)
     static_model = copy.deepcopy(model)
     factors, _ = factorize_model(model)
     ranks = {f"L{i:02d}_{u}": int(len(t[1])*fraction) for i, kv in factors.items() for u, t in kv.items()}
@@ -68,3 +70,11 @@ def test_direct_bundle_load_roundtrip(tmp_path):
     ids = torch.randint(0,64,(1,11))
     torch.testing.assert_close(lm.step(ids),other.step(ids),atol=0,rtol=0)
     assert tensor_payload(model) == tensor_payload(loaded)
+
+
+def test_invalid_static_request_does_not_mutate_model():
+    model=fixture()
+    factors,_=factorize_model(model)
+    original=model.model.layers[0].self_attn
+    with pytest.raises(ValueError):StaticLatentLM(model,{"L00_k":4,"L00_v":4},factors)
+    assert model.model.layers[0].self_attn is original

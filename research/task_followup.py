@@ -2,6 +2,7 @@
 import argparse
 import gc
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -80,7 +81,13 @@ def child(condition):
     dtypes = sorted({str(t.dtype) for layer in lm.cache.layers for t in (layer.keys,layer.values)})
     lm.reset()
     gate = {"passed":all(r["passed"] for r in controls),"controls":controls,
-            "cache_bytes_at_8_tokens":cache_bytes,"cache_dtypes":dtypes,"environment":environment()}
+            "cache_bytes_at_8_tokens":cache_bytes,"cache_dtypes":dtypes,"environment":environment(),
+            "scoring_mode":"shared_prefix" if getattr(lm,"allow_prefix_branching",True) else "independent_candidates"}
+    prior=directory/"verification.json"
+    if prior.exists() and not json.loads(prior.read_text())["passed"]:
+        archive=directory/"verification_branched_failed.json"
+        if not archive.exists():
+            shutil.copyfile(prior,archive)
     write_json(directory/"verification.json", gate)
     if not gate["passed"]:
         raise AssertionError("Pretrained candidate scorer gate failed")

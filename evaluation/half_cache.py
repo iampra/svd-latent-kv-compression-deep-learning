@@ -19,6 +19,10 @@ class HalfStorageLM(HFCachedLM):
     Temporary dequantized tensors are not part of persistent cache_bytes().
     This is a CPU FP32 comparator, not an additional saving over native FP16 KV.
     """
+    # Pretrained branched-vs-independent scores exceeded the frozen tolerance.
+    # Keep the independent evaluation path instead of relaxing that tolerance.
+    allow_prefix_branching = False
+
     def reset(self):
         cfg = self.model.config
         if cfg.model_type not in ("qwen2", "llama") or getattr(cfg, "use_sliding_window", False):

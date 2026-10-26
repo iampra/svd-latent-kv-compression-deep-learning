@@ -1,0 +1,5 @@
+{
+  "pid": 37236,
+  "state": "failed",
+  "error": "Command '['C:\\\\Users\\\\anand\\\\Development\\\\svd-latent-kv-compression-deep-learning\\\\.venv\\\\Scripts\\\\python.exe', '-u', '-m', 'research.task_followup']' returned non-zero exit status 1."
+}

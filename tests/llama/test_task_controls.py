@@ -18,6 +18,19 @@ class Tokenizer:
         return SimpleNamespace(input_ids=[1] + [ord(c) % 60 + 2 for c in text])
 
 
+def test_declared_independent_scoring_never_enters_model_branch(monkeypatch):
+    import evaluation.branched_tasks as scoring
+    calls=[]
+    def independent(lm,tok,context,answer):
+        calls.append((context,answer))
+        return (-float(len(answer)),len(answer))
+    monkeypatch.setattr(scoring,"continuation_loglik",independent)
+    # No model attribute: entering the optimized path would fail.
+    lm=SimpleNamespace(allow_prefix_branching=False)
+    assert scoring.score_candidates(lm,None,"prompt",["a","bc"])==[(-1.,1),(-2.,2)]
+    assert calls==[("prompt","a"),("prompt","bc")]
+
+
 @pytest.mark.parametrize("family", ["qwen2", "llama"])
 @pytest.mark.parametrize("kind", ["native", "half", "static"])
 def test_branch_scores_match_independent_candidates(family, kind):

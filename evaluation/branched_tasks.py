@@ -7,6 +7,8 @@ from evaluation.tasks import encode_pair, continuation_loglik
 
 @torch.inference_mode()
 def score_candidates(lm, tokenizer, context, continuations):
+    if not getattr(lm, "allow_prefix_branching", True):
+        return [continuation_loglik(lm, tokenizer, context, c) for c in continuations]
     pairs = [encode_pair(tokenizer, context, c) for c in continuations]
     n = pairs[0][1]
     prefix = pairs[0][0][:n]

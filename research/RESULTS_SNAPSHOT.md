@@ -148,11 +148,28 @@ than energy therefore does not establish preservation of useful reasoning.
 
 ## Current new downstream result and remaining work
 
-Native Math-1.5B PIQA evaluation has completed: 1,838 examples, 68.66% raw
-accuracy and 68.34% character-normalized accuracy. Its ARC evaluation and the
-three compression/storage controls are still running. No compressed task
-comparison is available from this new study yet. This is the repository's fixed
-prompt/scorer result, not a claim of identical leaderboard settings.
+Native, energy50 and loss50 seed0 Math-1.5B task evaluations have completed on
+all 1,838 PIQA and 2,376 ARC-Easy examples. Raw accuracies are:
+
+| Condition | PIQA | ARC-Easy |
+|---|---:|---:|
+| Native | 68.66% | 68.69% |
+| Energy, 50% KV | 52.39% | 28.03% |
+| Loss-aware seed0, 50% KV | 63.71% | 53.20% |
+
+Loss-aware gains 11.32 percentage points on PIQA and 25.17 on ARC over energy,
+while remaining 4.95 and 15.49 points below native. This supports damage
+reduction on downstream tasks, not native-quality preservation. Calibration
+still uses the one-document pilot and seed0 selection remains post hoc. These
+are the repository's fixed prompt/scorer results, not a claim of identical
+leaderboard settings.
+
+Half-storage stopped at its pretrained scoring gate before task outcomes:
+0.0021698 score error exceeded the fixed 0.002 bound. All eight control decisions
+agreed, which does not establish score equivalence. The failure is preserved;
+the baseline now uses independent candidate scoring instead of the optimization.
+See CPU_SCORING_AMENDMENT.md. Nine targeted fallback tests passed. Its task and
+perplexity outcomes remain pending, followed by the full small-model studies.
 
 The suite passes 82 tests. Full-rank, cache reset, cached/whole, byte-accounting
 and pretrained scorer checks support the tested computations; they do not prove

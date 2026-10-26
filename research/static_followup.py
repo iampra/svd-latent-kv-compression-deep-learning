@@ -136,6 +136,24 @@ def quality_child(condition):
 
 def quality():
     require_gate()
+    # Check the second allocation too, before inspecting its expanded outcomes.
+    gate_path=OUT/"energy_verification.json"
+    if not gate_path.exists():
+        setup()
+        with torch.inference_mode():
+            ids=windows()[:1,:32]
+            flexible=lm_for("flexible")
+            ranks=json.loads((BUNDLE/"manifest.json").read_text())["conditions"]["energy_b50"]["ranks"]
+            flexible.set_ranks(ranks)
+            reference=logits(flexible,ids).clone()
+            flexible.close();del flexible;gc.collect()
+            deployed=lm_for("energy_b50")
+            checks={"prefill":compare(logits(deployed,ids),reference,ids),
+                    "cached":compare(logits(deployed,ids,True),reference,ids)}
+            write_json(gate_path,{"passed":all(r["passed"] for r in checks.values()),"controls":checks,
+                                 "bundle_manifest_sha256":file_hash(BUNDLE/"manifest.json")})
+            del deployed,reference;gc.collect()
+    if not json.loads(gate_path.read_text())["passed"]:raise AssertionError("Energy static numerical gate failed")
     for condition in ("native","energy_b50","loss_b50_seed0"):
         if (OUT/"full-wikitext2"/condition/"completion.json").exists():continue
         print("Starting full held-out condition: "+condition,flush=True)

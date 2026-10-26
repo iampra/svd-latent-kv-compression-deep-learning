@@ -78,3 +78,8 @@ def test_invalid_static_request_does_not_mutate_model():
     original=model.model.layers[0].self_attn
     with pytest.raises(ValueError):StaticLatentLM(model,{"L00_k":4,"L00_v":4},factors)
     assert model.model.layers[0].self_attn is original
+    ranks={f"L{i:02d}_{u}":len(t[1]) for i,kv in factors.items() for u,t in kv.items()}
+    U,S,Vh=factors[0]["k"]
+    factors[0]["k"]=(U[:,:8],S[:8],Vh[:8])
+    with pytest.raises(ValueError):StaticLatentLM(model,ranks,factors)
+    assert model.model.layers[0].self_attn is original

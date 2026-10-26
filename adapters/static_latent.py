@@ -76,7 +76,7 @@ def install_static(model, ranks, factors=None):
                 raise ValueError("Invalid fixed rank")
             if factors is not None:
                 U, S, Vh = _unit(factors, i, kind)
-                if U.shape != (proj.out_features, len(S)) or Vh.shape != (len(S), proj.in_features):
+                if U.ndim!=2 or S.ndim!=1 or Vh.ndim!=2 or r>len(S) or U.shape != (proj.out_features, len(S)) or Vh.shape != (len(S), proj.in_features):
                     raise ValueError("Factor geometry mismatch")
                 if not all(torch.isfinite(t).all() for t in (U, S, Vh)):
                     raise ValueError("Nonfinite factors")
@@ -103,6 +103,7 @@ class StaticLatentLM:
         if not already_installed:
             install_static(model, ranks, factors)
         self.model = model
+        self.device = next(model.parameters()).device
         self.cache = LlamaLatentCache(len(model.model.layers), torch.float32)
 
     def reset(self):
@@ -110,7 +111,7 @@ class StaticLatentLM:
 
     @torch.inference_mode()
     def step(self, input_ids, **kwargs):
-        return self.model(input_ids=input_ids, past_key_values=self.cache, use_cache=True, **kwargs).logits
+        return self.model(input_ids=input_ids.to(self.device), past_key_values=self.cache, use_cache=True, **kwargs).logits
 
     def cache_bytes(self):
         return self.cache.byte_count()

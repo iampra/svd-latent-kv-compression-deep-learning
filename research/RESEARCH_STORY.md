@@ -169,6 +169,12 @@ with calibration seed. They show that weight energy does not supply a stable
 ordering of the sampled predictive sensitivities. They neither establish
 causation nor validate the sum of those sensitivities as a joint-loss predictor.
 
+![Quality across all retained budgets; each panel has its own protocol and scale](../results/research/analysis/allocation_quality.png)
+
+The figure includes every declared budget. Error bars for loss allocation show
+the range of three calibration seeds, not confidence intervals. The OPT panel
+is imported and uses a different grid/protocol; panels are not pooled.
+
 ## The surrogate failed on its own calibration sample
 
 Scoring the selected joint allocations gave a more direct diagnosis than
@@ -224,7 +230,7 @@ is not complete-answer likelihood for every question.
 The prespecified strict-format generation score is 0/4 for both native and
 loss seed 0. The raw outputs show why that is not an equivalence result: native
 has two capped responses, whereas compression has four; native's first response
-actually states the correct $18 but omits the requested tag. A separate,
+actually states the correct answer of 18 dollars but omits the requested tag. A separate,
 explicitly post hoc last-number sensitivity score gives native 1/4 and loss 0/4.
 Neither score manually grades mathematical reasoning. Last-number extraction
 can also mistake a contradictory or intermediate number for an answer, and
@@ -308,6 +314,12 @@ underlying content and are not representative independent benchmark samples.
 The vision encoder and its projected features are not compressed. Frame count
 and resolution therefore remain fixed rather than being used as hidden memory
 savings. Their byte counts are reported separately in the video manifest.
+
+![Video preservation, speech recognition and separated memory payloads](../results/research/analysis/multimodal_outcomes.png)
+
+Video dots are the three fixture clips; bars mark their means. Speech memory
+shows one short utterance's payload and encoded features, excluding weights,
+SVD bases and workspaces. It is not a process-memory comparison.
 
 ## What remains bounded even after a pilot completes
 

@@ -1,0 +1,8 @@
+{
+  "source": "https://raw.githubusercontent.com/huggingface/transformers/v5.1.0/src/transformers/models/qwen2_audio/modeling_qwen2_audio.py",
+  "tag": "v5.1.0",
+  "remote_file_sha256": "5a0ed649aa43cf47aad3a445017ca5cfb21a8ded63bba802fcb31f0053a0c03d",
+  "machine_check": "retrieved primary source; audio features inserted via inputs_embeds.masked_scatter before language-model forward",
+  "human_verified": false,
+  "inference": "audio-conditioned prefix contributes decoder self-cache; no model-quality experiment performed"
+}

@@ -8,7 +8,7 @@ Host: 13th Gen Intel(R) Core(TM) i5-1334U; 31.65 GiB RAM; six Torch threads; CPU
 
 The original pilot retained full bases and original K/V weights. This follow-up exports only selected factor tensors, replaces the K/V weights, and directly loads a shared FP32 trunk. Native and deployed models use the same common weights and loading method.
 
-Status: **in_progress** (snapshot 2026-10-26T03:28:32.668430+00:00). Memory runs: 18/18. Completed full-corpus quality conditions: 0/3.
+Status: **complete** (snapshot 2026-10-26T07:39:26.307492+00:00). Memory runs: 18/18. Completed full-corpus quality conditions: 3/3.
 
 ## Actual Windows process memory
 
@@ -39,11 +39,13 @@ Allocations were frozen from the earlier 128-token pilot. The new test uses ever
 
 | Condition | Completed windows | Primary unseen NLL | Primary unseen PPL | Full-test NLL |
 |---|---:|---:|---:|---:|
-| native | 107 (running/pending) | — | — | — |
-| energy_b50 | 0 (running/pending) | — | — | — |
-| loss_b50_seed0 | 0 (running/pending) | — | — | — |
+| native | 292 | 3.024559 | 20.5849 | 3.023490 |
+| energy_b50 | 292 | 9.664218 | 15744.0458 | 9.667779 |
+| loss_b50_seed0 | 292 | 3.983250 | 53.6912 | 3.983321 |
 
-Quality conclusions remain pending. Partial progress is not a completed benchmark result.
+On the primary expanded subset, loss-aware allocation improves NLL relative to energy by 5.680968 nats. The conditional descriptive paired-window interval is [-5.719576796142984, -5.6417796316742725]. Corpus windows may be dependent; this is not population significance or independent replication.
+
+Loss-aware minus native NLL is +0.958691. A gain over energy does not establish native-quality preservation.
 
 ## Scope and reproduction
 

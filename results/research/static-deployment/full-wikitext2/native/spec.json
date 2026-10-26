@@ -1,0 +1,22 @@
+{
+  "condition": "native",
+  "sequence_length": 1024,
+  "chunk_size": 1024,
+  "all_windows": 292,
+  "excluded_overlap_windows": [
+    0,
+    26,
+    53,
+    79,
+    106,
+    132,
+    159,
+    185,
+    212,
+    238,
+    265,
+    291
+  ],
+  "bundle_manifest_sha256": "44123d4b5cf1ce1e1fd0f8e3c716bdee0dd6f8ed8bd3a45b3184b7e35fb981c2",
+  "selection": "all complete test windows; primary excludes pilot-overlapping 1024-token blocks"
+}

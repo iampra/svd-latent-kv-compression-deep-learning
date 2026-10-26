@@ -1,5 +1,5 @@
 {
-  "complete": false,
+  "complete": true,
   "human_verified": false,
   "files": [
     {
@@ -101,6 +101,66 @@
     {
       "path": "results/research/static-deployment/memory/native_t128_r2.json",
       "sha256": "c6b8ebe9fd86ba812a7f439ed134b39434e2091e8588bf15bed9a88456421a7e"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/native/completion.json",
+      "sha256": "f2ae42ae7b50a1624f57dba15b8a854702f0d25895eeeb2821c17633e8d56718"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/native/environment.json",
+      "sha256": "2f9516fb3a81de76f380e66b1eb3d6f11b099b35d955be7e031babfdea84d158"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/native/per_window.json",
+      "sha256": "95bc234871bb140f69ae1a968fcc3f8817e1f9b4569b501a089c6a56358c357f"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/native/results.json",
+      "sha256": "a2503407d56facb01fa66dac8bb01f1a802d0e77e1d95e6348ff48e5b57be15c"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/native/spec.json",
+      "sha256": "ef222aae404b863c4c44edc9f2923f24ef80fddb6c16f35f49580a8af3b0198c"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/energy_b50/completion.json",
+      "sha256": "f2ae42ae7b50a1624f57dba15b8a854702f0d25895eeeb2821c17633e8d56718"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/energy_b50/environment.json",
+      "sha256": "8a086967ecc37aabc4d03030b6ef02996ee9645b05b8b888885a533fe01b945f"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/energy_b50/per_window.json",
+      "sha256": "802058472037111d04bbe4252d976db53792ca624a71980cca8ae788d6e483f7"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/energy_b50/results.json",
+      "sha256": "48f96ada1ffff5390e7ae42f1b266d565cc5f1b5c29d701b402090234d27761b"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/energy_b50/spec.json",
+      "sha256": "2d589ddb8136964542f7f9380493721fb87e43c8adfcce02152c6b45f015c956"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/loss_b50_seed0/completion.json",
+      "sha256": "f2ae42ae7b50a1624f57dba15b8a854702f0d25895eeeb2821c17633e8d56718"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/loss_b50_seed0/environment.json",
+      "sha256": "8a086967ecc37aabc4d03030b6ef02996ee9645b05b8b888885a533fe01b945f"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/loss_b50_seed0/per_window.json",
+      "sha256": "0c9798e6e35d56bf3c58e2d4c08b860e780e0be7fdd392e4f9865ee8ac991d30"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/loss_b50_seed0/results.json",
+      "sha256": "a31a300edd319986857fe72b244f8330f69ddd754b9bb7ea5db5f40d01f41655"
+    },
+    {
+      "path": "results/research/static-deployment/full-wikitext2/loss_b50_seed0/spec.json",
+      "sha256": "ee98281caff322a68bd14942e802e415010e67b8a367cb9a93218537c95c62a1"
     }
   ]
 }

@@ -1,8 +1,12 @@
 {
   "passed": true,
-  "complete": false,
+  "complete": true,
   "memory_runs_checked": 18,
-  "quality_conditions_checked": [],
+  "quality_conditions_checked": [
+    "native",
+    "energy_b50",
+    "loss_b50_seed0"
+  ],
   "human_verification": false,
   "scope": "saved arithmetic, declared sample exclusions and numerical-control status"
 }

@@ -1,6 +1,6 @@
 {
-  "status": "in_progress",
-  "generated_at_utc": "2026-10-26T03:28:32.668430+00:00",
+  "status": "complete",
+  "generated_at_utc": "2026-10-26T07:39:26.307492+00:00",
   "memory_runs": 18,
   "memory_groups": [
     {
@@ -154,12 +154,108 @@
       }
     }
   ],
-  "completed_quality_conditions": [],
+  "completed_quality_conditions": [
+    "native",
+    "energy_b50",
+    "loss_b50_seed0"
+  ],
   "quality_progress": {
-    "native": 107
+    "native": 292,
+    "energy_b50": 292,
+    "loss_b50_seed0": 292
   },
-  "quality_results": {},
-  "descriptive_comparisons": {},
+  "quality_results": {
+    "native": {
+      "full_test": {
+        "mean_nll": 3.0234899137274365,
+        "ppl": 20.56292945644758,
+        "n_windows": 292,
+        "n_tokens": 298716
+      },
+      "primary_unseen": {
+        "mean_nll": 3.024558939070838,
+        "ppl": 20.58492350317318,
+        "n_windows": 280,
+        "n_tokens": 286440
+      },
+      "seconds_this_session": 5907.292749200016,
+      "process_memory": {
+        "rss": 8034648064,
+        "private_commit": 8813301760,
+        "lifetime_peak_rss": 8276320256,
+        "lifetime_peak_commit": 8928436224
+      },
+      "model_tensor_payload": 6174857728
+    },
+    "energy_b50": {
+      "full_test": {
+        "mean_nll": 9.667779383055246,
+        "ppl": 15800.223793419867,
+        "n_windows": 292,
+        "n_tokens": 298716
+      },
+      "primary_unseen": {
+        "mean_nll": 9.664217526693042,
+        "ppl": 15744.045774188,
+        "n_windows": 280,
+        "n_tokens": 286440
+      },
+      "seconds_this_session": 6074.046894900035,
+      "process_memory": {
+        "rss": 8125353984,
+        "private_commit": 8778719232,
+        "lifetime_peak_rss": 8207847424,
+        "lifetime_peak_commit": 8863436800
+      },
+      "model_tensor_payload": 6138157568
+    },
+    "loss_b50_seed0": {
+      "full_test": {
+        "mean_nll": 3.983320516634564,
+        "ppl": 53.69503379158344,
+        "n_windows": 292,
+        "n_tokens": 298716
+      },
+      "primary_unseen": {
+        "mean_nll": 3.983249837452477,
+        "ppl": 53.69123880462778,
+        "n_windows": 280,
+        "n_tokens": 286440
+      },
+      "seconds_this_session": 5241.8276144999545,
+      "process_memory": {
+        "rss": 8145756160,
+        "private_commit": 8761036800,
+        "lifetime_peak_rss": 8212127744,
+        "lifetime_peak_commit": 8863883264
+      },
+      "model_tensor_payload": 6138157568
+    }
+  },
+  "descriptive_comparisons": {
+    "loss_minus_energy_unseen": {
+      "mean_delta_nll": -5.680967689240565,
+      "n_evaluation_units": 280,
+      "descriptive_bootstrap_95": [
+        -5.719576796142984,
+        -5.6417796316742725
+      ],
+      "bootstrap_seed": 20261025,
+      "bootstrap_repetitions": 5000,
+      "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+    },
+    "loss_minus_native_unseen": {
+      "mean_delta_nll": 0.9586908983816392,
+      "n_evaluation_units": 280,
+      "descriptive_bootstrap_95": [
+        0.945500646837207,
+        0.972364612546051
+      ],
+      "bootstrap_seed": 20261025,
+      "bootstrap_repetitions": 5000,
+      "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+    }
+  },
   "human_verified": false,
   "limitations": [
     "one checkpoint and illustrative post-hoc seed",

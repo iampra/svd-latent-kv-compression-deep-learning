@@ -453,3 +453,11 @@ What we achieved is an integrated, tested experiment pipeline, explicit positive
 and negative evidence, and a sharper set of follow-up questions. The remaining
 full-protocol, external-baseline, long-generation and independent-review tasks
 are substantive research work, listed explicitly rather than labeled complete.
+
+## Completed static follow-up: the memory improvement has a quality cost
+
+The static follow-up completed all 18 memory probes and all three full WikiText-2 conditions, with 292 windows each. The primary expanded subset excludes 12 blocks overlapping the original pilot, leaving 280 windows and 286,440 scored tokens per condition. Its perplexities are 20.5849 native, 15,744.0458 energy50, and 53.6912 loss50 seed0. Loss-aware allocation strongly reduces damage relative to energy but still has about 2.61 times native perplexity. This is not satisfactory native-quality preservation.
+
+The static implementation also reduced median OS-recorded peak working-set memory by about 57.4 MiB (0.86%) at 1024 tokens in the separate controlled prefill/decode probes. The NLL-evaluation processes independently recorded lifetime peaks of 8,276,320,256 bytes native and 8,212,127,744 bytes loss50, a different workload whose timings and operating-system conditions should not be pooled with those probes.
+
+The stronger conclusion is therefore mixed: the implementation now demonstrates a modest real process-memory reduction and the allocation advantage extends beyond the small pilot. The quality cost is large relative to the sub-1% memory saving in this setup, so the current 50% configuration is not a compelling deployment tradeoff. The full calibration protocol, task suite, independent replication and human verification remain pending. See [the completed report](../results/research/static-deployment/REPORT.md) for all outcomes and limitations.

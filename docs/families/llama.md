@@ -42,7 +42,9 @@ at each budget) completed, with every allocation inside its cap. See
 
 For the subsequent shared-evaluator integration and ungated pretrained CPU
 studies, see [`research/README.md`](../../research/README.md). The 15-test count
-above is the original smoke snapshot, not the current 68-test repository suite.
+above is the original smoke snapshot. The integrated study passed 68 tests;
+the subsequent static-deployment extension passes 74, recorded separately under
+`results/research/static-deployment/test_validation.json`.
 
 **Pretrained Meta-Llama experiments remain pending.** This checkout has no Llama 1B/3B
 weights, CUDA device or supplied calibration/evaluation corpus. No pretrained

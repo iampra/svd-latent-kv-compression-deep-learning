@@ -1,0 +1,9 @@
+{
+  "passed": 74,
+  "failed": 0,
+  "seconds": 26.15,
+  "command": ".venv/Scripts/python.exe -m pytest tests -q --tb=short",
+  "log": "results/research/logs/static-final-tests.log",
+  "log_sha256": "0f3c82c1fccad9c29d12c20fbb349f5f8f6535fb6befe4c72012e0c1381a49fc",
+  "scope": "unit/integration validation; full-corpus quality evaluation is a separate stage"
+}

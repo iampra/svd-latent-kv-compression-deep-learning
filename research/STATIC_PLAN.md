@@ -40,3 +40,12 @@ pilot: this does not complete the 128-document calibration protocol or PIQA/ARC.
 Run conditions sequentially on CPU. Preserve original studies and failures.
 Human verification and independent reproduction remain pending. Report all
 memory repetitions and all quality outcomes, including no benefit or regressions.
+
+Execution notes: the dataset fingerprint was recorded by deterministic
+recomputation after the first quality worker started; the loader verifies the
+pinned raw-text hash each time it tokenizes. Tokenization is repeated per worker,
+not globally shared. A supplementary 1024-token cached target-likelihood parity
+check was added after memory measurement, before compressed full-corpus outcomes,
+using excluded window 0. Its limits were fixed before inspection: maximum
+target-logprob error 5e-4 and mean-NLL error 1e-4. No allocations or primary
+sample-selection rules changed.

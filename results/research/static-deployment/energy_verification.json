@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "controls": {
+    "prefill": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nll_error": 0.0,
+      "passed": true
+    },
+    "cached": {
+      "max_abs": 0.00019741058349609375,
+      "relative_l2": 4.720021934190299e-06,
+      "nll_error": 3.814697265625e-06,
+      "passed": true
+    }
+  },
+  "bundle_manifest_sha256": "44123d4b5cf1ce1e1fd0f8e3c716bdee0dd6f8ed8bd3a45b3184b7e35fb981c2"
+}

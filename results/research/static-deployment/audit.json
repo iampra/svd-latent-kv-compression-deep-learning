@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "complete": false,
+  "memory_runs_checked": 18,
+  "quality_conditions_checked": [],
+  "human_verification": false,
+  "scope": "saved arithmetic, declared sample exclusions and numerical-control status"
+}

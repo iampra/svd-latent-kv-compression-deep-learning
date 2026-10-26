@@ -1,5 +1,10 @@
 # A hypothesis-led KV compression study
 
+The subsequent static deployment work is described in
+[STATIC_REPRODUCTION.md](STATIC_REPRODUCTION.md), with its frozen design in
+[STATIC_PLAN.md](STATIC_PLAN.md). Its separate report distinguishes completed
+memory measurements from the long full-corpus quality run.
+
 Start with [the frozen plan](PLAN.md), then read the [research story](RESEARCH_STORY.md)
 and [generated outcome tables](../results/research/analysis/TABLES.md).
 [Experiments and pending tasks](EXPERIMENTS.md), [methods](METHODS.md), and

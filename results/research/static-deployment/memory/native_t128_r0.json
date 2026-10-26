@@ -1,0 +1,46 @@
+{
+  "condition": "native",
+  "context": 128,
+  "decode_steps": 8,
+  "cache_bytes": 7798784,
+  "model_tensor_payload": 6174857728,
+  "seconds": 3.609019600087777,
+  "end_memory": {
+    "rss": 6610944000,
+    "private_commit": 7116951552,
+    "lifetime_peak_rss": 6627569664,
+    "lifetime_peak_commit": 7166652416
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 6,
+    "cuda": false,
+    "git_commit": "fab4f9a492b7a5a6921e4c891767524b1c3df21e",
+    "git_dirty": true
+  },
+  "sampled_phase_peaks": {
+    "loading": {
+      "rss": 633749504,
+      "private_commit": 7036403712
+    },
+    "warmup": {
+      "rss": 6592970752,
+      "private_commit": 7039000576
+    },
+    "inference": {
+      "rss": 6627569664,
+      "private_commit": 7166455808
+    },
+    "done": {
+      "rss": 6529384448,
+      "private_commit": 7117012992
+    }
+  },
+  "samples": 804,
+  "max_sample_gap_seconds": 0.025852999999187887,
+  "requested_sampling_interval_seconds": 0.01,
+  "repetition": 0
+}

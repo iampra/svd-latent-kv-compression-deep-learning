@@ -1,5 +1,10 @@
 # When does a better rank budget preserve a model?
 
+Follow-up: the static deployment experiment removes retained full bases and
+original K/V weights. See [its separate report](../results/research/static-deployment/REPORT.md)
+and [frozen follow-up plan](STATIC_PLAN.md). The original memory findings below
+describe the earlier reversible research implementation and remain unchanged.
+
 AI-assisted research working draft. This is a repository study and self-audit,
 not independent peer review or a human-verified, submission-ready manuscript.
 Numerical tables are regenerated from artifacts; an accountable human still

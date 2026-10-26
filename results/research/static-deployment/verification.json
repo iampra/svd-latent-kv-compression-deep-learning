@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "controls": {
+    "native_cached": {
+      "max_abs": 1.8715858459472656e-05,
+      "relative_l2": 7.219757662824122e-07,
+      "nll_error": 0.0,
+      "passed": true
+    },
+    "native_vs_static_full_rank": {
+      "max_abs": 4.0531158447265625e-05,
+      "relative_l2": 1.5106122646102449e-06,
+      "nll_error": 4.76837158203125e-07,
+      "passed": true
+    },
+    "flexible_vs_static": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nll_error": 0.0,
+      "passed": true
+    },
+    "flexible_vs_static_cached": {
+      "max_abs": 2.47955322265625e-05,
+      "relative_l2": 9.854436484602047e-07,
+      "nll_error": 0.0,
+      "passed": true
+    },
+    "static_reset": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nll_error": 0.0,
+      "passed": true
+    }
+  },
+  "model_tensor_payload": {
+    "flexible_model_excluding_external_factors": 6174857728,
+    "static": 6138157568
+  },
+  "bundle_manifest_sha256": "44123d4b5cf1ce1e1fd0f8e3c716bdee0dd6f8ed8bd3a45b3184b7e35fb981c2",
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 6,
+    "cuda": false,
+    "git_commit": "a81bce183a29555ad87c248432561f9fe325c206",
+    "git_dirty": true
+  }
+}

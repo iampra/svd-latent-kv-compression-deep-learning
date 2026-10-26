@@ -9,6 +9,9 @@ __pycache__/
 # Pretrained SVD tensors are large; manifests and measured outputs remain tracked.
 factors/
 artifacts/static_inference/
+results/research/static-deployment/supervisor.lock
+results/research/static-deployment/supervisor.json
+results/research/static-deployment/memory/*.phase.json
 results/llama/**/factors/
 # Downloaded/tokenized corpora are regenerated from recorded dataset revisions.
 data/raw/

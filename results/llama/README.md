@@ -1,7 +1,9 @@
 # Llama result status
 
 This folder retains the original Meta-Llama smoke snapshot. The integrated
-repository suite now passes 68 tests; see `../research/test_validation.json`.
+original repository suite passed 68 tests; see `../research/test_validation.json`.
+The later static-deployment extension passes 74 tests, recorded separately in
+`../research/static-deployment/test_validation.json`.
 Ungated pretrained text/speech/video studies and current pending tasks are
 documented in `../../research/README.md`. They are not Meta-Llama results.
 The latest Meta-Llama access check still returns HTTP 403.

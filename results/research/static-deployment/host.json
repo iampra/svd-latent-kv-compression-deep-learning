@@ -1,0 +1,9 @@
+{
+    "cpu":  "13th Gen Intel(R) Core(TM) i5-1334U",
+    "physical_cores":  10,
+    "logical_processors":  12,
+    "physical_ram_bytes":  33986117632,
+    "torch_threads":  6,
+    "recorded_after_memory_runs":  true,
+    "measurement":  "CPU FP32 eager inference"
+}

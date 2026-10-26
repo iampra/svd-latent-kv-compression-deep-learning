@@ -1,0 +1,173 @@
+{
+  "status": "in_progress",
+  "generated_at_utc": "2026-10-26T03:28:32.668430+00:00",
+  "memory_runs": 18,
+  "memory_groups": [
+    {
+      "context": 128,
+      "condition": "native",
+      "repeats": 3,
+      "sampled_inference_peak_rss": {
+        "median": 6627868672,
+        "min": 6627569664,
+        "max": 6628794368
+      },
+      "sampled_inference_peak_commit": {
+        "median": 7166078976,
+        "min": 7165886464,
+        "max": 7166455808
+      },
+      "lifetime_peak_rss": {
+        "median": 6627868672,
+        "min": 6627569664,
+        "max": 6628794368
+      },
+      "lifetime_peak_commit": {
+        "median": 7169490944,
+        "min": 7166652416,
+        "max": 7169683456
+      }
+    },
+    {
+      "context": 128,
+      "condition": "flexible",
+      "repeats": 3,
+      "sampled_inference_peak_rss": {
+        "median": 6657970176,
+        "min": 6656950272,
+        "max": 6665531392
+      },
+      "sampled_inference_peak_commit": {
+        "median": 7309287424,
+        "min": 7304929280,
+        "max": 7320379392
+      },
+      "lifetime_peak_rss": {
+        "median": 6658166784,
+        "min": 6657081344,
+        "max": 6665728000
+      },
+      "lifetime_peak_commit": {
+        "median": 7312433152,
+        "min": 7305650176,
+        "max": 7323525120
+      }
+    },
+    {
+      "context": 128,
+      "condition": "loss_b50_seed0",
+      "repeats": 3,
+      "sampled_inference_peak_rss": {
+        "median": 6582358016,
+        "min": 6581768192,
+        "max": 6583431168
+      },
+      "sampled_inference_peak_commit": {
+        "median": 7095136256,
+        "min": 7091736576,
+        "max": 7096012800
+      },
+      "lifetime_peak_rss": {
+        "median": 6584901632,
+        "min": 6584463360,
+        "max": 6585888768
+      },
+      "lifetime_peak_commit": {
+        "median": 7096512512,
+        "min": 7093243904,
+        "max": 7097389056
+      }
+    },
+    {
+      "context": 1024,
+      "condition": "native",
+      "repeats": 3,
+      "sampled_inference_peak_rss": {
+        "median": 7008411648,
+        "min": 7007342592,
+        "max": 7015858176
+      },
+      "sampled_inference_peak_commit": {
+        "median": 7546241024,
+        "min": 7539396608,
+        "max": 7564075008
+      },
+      "lifetime_peak_rss": {
+        "median": 7009460224,
+        "min": 7008391168,
+        "max": 7016906752
+      },
+      "lifetime_peak_commit": {
+        "median": 7584055296,
+        "min": 7577210880,
+        "max": 7601889280
+      }
+    },
+    {
+      "context": 1024,
+      "condition": "flexible",
+      "repeats": 3,
+      "sampled_inference_peak_rss": {
+        "median": 7006711808,
+        "min": 7005462528,
+        "max": 7006883840
+      },
+      "sampled_inference_peak_commit": {
+        "median": 7654313984,
+        "min": 7653695488,
+        "max": 7690948608
+      },
+      "lifetime_peak_rss": {
+        "median": 7006711808,
+        "min": 7005462528,
+        "max": 7006883840
+      },
+      "lifetime_peak_commit": {
+        "median": 7694086144,
+        "min": 7693561856,
+        "max": 7694385152
+      }
+    },
+    {
+      "context": 1024,
+      "condition": "loss_b50_seed0",
+      "repeats": 3,
+      "sampled_inference_peak_rss": {
+        "median": 6948442112,
+        "min": 6948200448,
+        "max": 6948491264
+      },
+      "sampled_inference_peak_commit": {
+        "median": 7483297792,
+        "min": 7481466880,
+        "max": 7484489728
+      },
+      "lifetime_peak_rss": {
+        "median": 6949249024,
+        "min": 6948507648,
+        "max": 6949380096
+      },
+      "lifetime_peak_commit": {
+        "median": 7518736384,
+        "min": 7516905472,
+        "max": 7519928320
+      }
+    }
+  ],
+  "completed_quality_conditions": [],
+  "quality_progress": {
+    "native": 107
+  },
+  "quality_results": {},
+  "descriptive_comparisons": {},
+  "human_verified": false,
+  "limitations": [
+    "one checkpoint and illustrative post-hoc seed",
+    "small original calibration",
+    "one held-out corpus",
+    "sampling may miss transient memory peaks",
+    "mmap working set differs from private commit",
+    "not a GPU benchmark",
+    "not the full calibration/task suite"
+  ]
+}

@@ -39,6 +39,10 @@ def windows():
 
 
 def lm_for(condition):
+    if condition=="half_storage":
+        from evaluation.half_cache import HalfStorageLM
+        model,_=load_bundle(BUNDLE,"native")
+        return HalfStorageLM(model)
     model, info=load_bundle(BUNDLE,"native" if condition=="flexible" else condition)
     if condition=="native":return HFCachedLM(model)
     if condition=="flexible":

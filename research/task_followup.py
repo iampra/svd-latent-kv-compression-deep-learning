@@ -31,6 +31,8 @@ def get_lm(condition):
 
 
 def tokenizer():
+    from runner.environment import load_hf_token
+    load_hf_token()
     source = json.loads((BUNDLE/"manifest.json").read_text())["provenance"]
     return AutoTokenizer.from_pretrained(source["model_id"], revision=source["revision"])
 

@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 import time
+from datetime import datetime, timezone
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -40,6 +41,8 @@ def selected_data(tokenizer, config):
                             "selected_document_ids": [d["id"] for d in docs]}
     all_windows = load.wikitext2_windows(tokenizer, seq_len=length)
     count = config["evaluation_windows"]
+    if count is None:
+        count = len(all_windows)
     if count > len(all_windows):
         raise ValueError("Not enough WikiText-2 windows")
     indices = torch.linspace(0, len(all_windows) - 1, count).round().long().unique()
@@ -47,7 +50,7 @@ def selected_data(tokenizer, config):
         raise ValueError("Evaluation selection produced duplicate windows")
     provenance["evaluation"] = {"manifest_sha256": file_hash(MANIFEST_DIR / "wikitext2_test.json"),
         "window_indices": indices.tolist(), "available_windows": len(all_windows),
-        "scope": "fixed evenly spaced subset of nonoverlapping WikiText-2 test windows; not full benchmark"}
+        "scope": "all complete nonoverlapping WikiText-2 test windows" if config["evaluation_windows"] is None else "fixed evenly spaced subset of nonoverlapping WikiText-2 test windows; not full benchmark"}
     return calibration, all_windows[indices], provenance
 
 
@@ -68,11 +71,15 @@ def record_nll(lm, windows, chunk):
 def run(config_path):
     load_hf_token()
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    full_protocol = config.get("full_protocol", False)
+    if full_protocol and (config["calibration_sequences"] != 128 or config["sequence_length"] != 1024
+                          or config["seeds"] != [0,1,2] or config["evaluation_windows"] is not None):
+        raise ValueError("Full protocol requires 128 documents, three seeds, 1024 tokens and all windows")
     torch.set_num_threads(config["threads"])
     torch.manual_seed(config["initialization_seed"])
     out = Path(config["output"])
     out.mkdir(parents=True, exist_ok=True)
-    signature = {"protocol": "shared-data-v1-cpu-exploratory-v1", "config": config}
+    signature = {"protocol": "shared-data-v1-cpu-full-v1" if full_protocol else "shared-data-v1-cpu-exploratory-v1", "config": config}
     manifest_path = out / "run_spec.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != signature:
         raise ValueError("Existing run has a different specification; choose a new output")
@@ -84,7 +91,7 @@ def run(config_path):
     calibration, evaluation, provenance = selected_data(tok, config)
     write_json(out / "manifest.json", {"config": config, "environment": environment(),
         "parameter_count": sum(p.numel() for p in model.parameters()), "data": provenance,
-        "scope": "predeclared bounded CPU pilot; independent full protocol replication remains separate"})
+        "scope": "full small-checkpoint CPU protocol; independent reproduction remains separate" if full_protocol else "predeclared bounded CPU pilot; independent full protocol replication remains separate"})
     factor_dir = Path(config["factor_directory"])
     if (factor_dir / "manifest.json").exists():
         factors, paths = load_factors(factor_dir, len(model.model.layers))
@@ -125,6 +132,11 @@ def run(config_path):
         start = time.perf_counter()
         result = record_nll(lm, evaluation, config["chunk_size"])
         result.update(condition=name, seconds=time.perf_counter()-start)
+        if full_protocol:
+            result["nll_seconds"] = result["seconds"]
+            result["piqa"] = tasks.piqa(lm,tok,load.piqa_examples(),config["chunk_size"])
+            result["arc_easy"] = tasks.arc_easy(lm,tok,load.arc_easy_examples(),config["chunk_size"])
+            result["seconds"] = time.perf_counter()-start
         if allocation is not None:
             result["allocation"] = allocation
             expected = config["sequence_length"] * sum(allocation["ranks_by_unit"].values()) * 4
@@ -137,6 +149,22 @@ def run(config_path):
     full = {u: max(grid) for u, grid in candidates.items()}
     results = {"uncompressed": reference}
     try:
+        if full_protocol and not (out/"cpu_forecast.json").exists():
+            lm.set_ranks(full)
+            start = time.perf_counter()
+            nll.mean_nll(lm,calibration[config["seeds"][0]][:4],config["chunk_size"])
+            seconds = time.perf_counter()-start
+            trials = sum(len(grid)-1 for grid in candidates.values())
+            forecast = seconds/4*128*(trials+1)*len(config["seeds"])
+            deadline = datetime.fromisoformat(config["calibration_finish_before_utc"])
+            remaining = (deadline-datetime.now(timezone.utc)).total_seconds()
+            write_json(out/"cpu_forecast.json",{"four_document_seconds":seconds,
+                "trials_per_seed":trials,"estimated_calibration_seconds":forecast,
+                "remaining_seconds_before_calibration_cutoff":remaining,
+                "fits_with_50_percent_runtime_margin":forecast*1.5<remaining,
+                "caveat":"linear extrapolation; evaluation runtime is additional"})
+        if full_protocol and not json.loads((out/"cpu_forecast.json").read_text())["fits_with_50_percent_runtime_margin"]:
+            raise RuntimeError("Measured calibration forecast exceeds deadline allowance; retain evidence and revise queue")
         results["full_rank"] = evaluate("full_rank", lm, {"ranks_by_unit": full})
         energy = energy_options(spectra, candidates, 4)
         for frac in config["budgets"]:
@@ -191,8 +219,8 @@ def run(config_path):
     finally:
         lm.close()
     write_json(out / "results.json", results)
-    write_json(out / "completion.json", {"status": "completed_cpu_pilot", "metrics": len(results),
-        "full_protocol_complete": False, "limitations": ["small calibration subset", "short contexts", "sampled held-out windows", "no reasoning task accuracy implied by NLL"]})
+    write_json(out / "completion.json", {"status": "completed_full_small_model_cpu_protocol" if full_protocol else "completed_cpu_pilot", "metrics": len(results),
+        "full_protocol_complete": full_protocol, "limitations": ["one small checkpoint", "CPU FP32", "independent reproduction pending"] if full_protocol else ["small calibration subset", "short contexts", "sampled held-out windows", "no reasoning task accuracy implied by NLL"]})
     log("Completed " + str(out))
 
 

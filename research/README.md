@@ -131,3 +131,10 @@ inserts projected audio features into decoder input embeddings. We therefore
 infer that compressing its self-cache could target an audio-conditioned prefix,
 rather than only Whisper's short transcript self-cache. That is a useful new
 memory/quality question, not a measured Qwen2-Audio result from this study.
+# Current CPU execution queue
+
+The November 20 submission deadline permits full calibration on smaller models.
+See [CPU_QUEUE.md](CPU_QUEUE.md) for the sequential jobs, status, resumption and
+deadline guard, and [CPU_COMPLETION_PLAN.md](CPU_COMPLETION_PLAN.md) for the frozen
+task and half-storage comparison. These runs are additional work in progress;
+the earlier completed pilot and static deployment evidence remains preserved.

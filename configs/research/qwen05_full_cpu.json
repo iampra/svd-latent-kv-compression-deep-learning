@@ -1,0 +1,18 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "sequence_length": 1024,
+  "calibration_sequences": 128,
+  "evaluation_windows": null,
+  "seeds": [0, 1, 2],
+  "rank_fractions": [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+  "budgets": [0.75, 0.5, 0.25],
+  "chunk_size": 1024,
+  "threads": 6,
+  "initialization_seed": 0,
+  "numerical_gate_version": 2,
+  "full_protocol": true,
+  "calibration_finish_before_utc": "2026-11-17T00:00:00+00:00",
+  "factor_directory": "factors/research/qwen05-full-cpu",
+  "output": "results/research/qwen05-full-cpu"
+}

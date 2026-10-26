@@ -8,6 +8,7 @@ __pycache__/
 .pytest_cache/
 # Pretrained SVD tensors are large; manifests and measured outputs remain tracked.
 factors/
+artifacts/static_inference/
 results/llama/**/factors/
 # Downloaded/tokenized corpora are regenerated from recorded dataset revisions.
 data/raw/

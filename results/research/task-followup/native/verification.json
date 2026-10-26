@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "task": "piqa",
+      "id": "piqa-val-0",
+      "max_abs_score_error": 3.119278699159622e-05,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "piqa",
+      "id": "piqa-val-1",
+      "max_abs_score_error": 1.5817582607269287e-05,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "piqa",
+      "id": "piqa-val-2",
+      "max_abs_score_error": 1.901388168334961e-05,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "piqa",
+      "id": "piqa-val-3",
+      "max_abs_score_error": 5.841255187988281e-06,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "arc_easy",
+      "id": "Mercury_417466",
+      "max_abs_score_error": 1.0013580322265625e-05,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "arc_easy",
+      "id": "Mercury_7081673",
+      "max_abs_score_error": 3.5017728805541992e-06,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "arc_easy",
+      "id": "Mercury_7239733",
+      "max_abs_score_error": 7.331371307373047e-06,
+      "same_decisions": true,
+      "passed": true
+    },
+    {
+      "task": "arc_easy",
+      "id": "NYSEDREGENTS_2015_4_8",
+      "max_abs_score_error": 7.62939453125e-06,
+      "same_decisions": true,
+      "passed": true
+    }
+  ],
+  "cache_bytes_at_8_tokens": 458752,
+  "cache_dtypes": [
+    "torch.float32"
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 6,
+    "cuda": false,
+    "git_commit": "fb8b0e3af92aa0c9a37d6555159c635978228eeb",
+    "git_dirty": true
+  }
+}

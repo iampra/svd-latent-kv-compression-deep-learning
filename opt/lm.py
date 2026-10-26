@@ -40,6 +40,21 @@ class OPTLatentLM:
     def cache_bytes(self):
         return self.cache.byte_count()
 
+    def prepared_basis_bytes(self):
+        """Actual full up/down tensor payload retained on the model device.
+
+        Rank changes slice these bases; they do not free their storage. This
+        excludes original model weights and separately retained source factors.
+        """
+        tensors = {}
+        for layer in self.model.model.decoder.layers:
+            if not isinstance(layer.self_attn, LatentOPTAttention):
+                continue
+            for mapping in (layer.self_attn.up, layer.self_attn.down):
+                for tensor in mapping.values():
+                    tensors[tensor.data_ptr()] = tensor
+        return sum(t.numel()*t.element_size() for t in tensors.values())
+
     def uninstall(self):
         for layer, orig in zip(self.model.model.decoder.layers, self.originals):
             layer.self_attn = orig

@@ -91,6 +91,11 @@ Its shared latent and positional cache requires a new adapter and a fair native
 MLA baseline; applying the Qwen independent-K/V adapter would answer the wrong
 architectural question.
 
+The native-MLA follow-up asks whether **additional** post-training compression
+helps an already trained latent bottleneck. Keep the positional component
+explicit and compare against native MLA at matched total bytes. A smaller
+independent K/V rank cannot simply be substituted for a shared MLA latent.
+
 [Qwen2-Audio-7B-Instruct](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct)
 is a useful larger audio-understanding extension. The card lists about 8B total
 parameters, so FP32 weights alone approach 32 GB; the encoder, factors and
@@ -99,3 +104,10 @@ with audio-QA outcomes, separately reporting encoder features, self-/cross-KV
 where applicable, and total peak memory. No large-model result is inferred from
 our Whisper or SmolVLM pilots. Larger capacity is useful only if it resolves
 these scientific questions, rather than replacing controls with a model name.
+
+Whisper's untargeted cross-cache result motivates a different audio architecture.
+The [Qwen2-Audio implementation](https://github.com/huggingface/transformers/blob/v5.1.0/src/transformers/models/qwen2_audio/modeling_qwen2_audio.py)
+inserts projected audio features into decoder input embeddings. We therefore
+infer that compressing its self-cache could target an audio-conditioned prefix,
+rather than only Whisper's short transcript self-cache. That is a useful new
+memory/quality question, not a measured Qwen2-Audio result from this study.

@@ -142,6 +142,33 @@ directly; it does not turn those plausible explanations into identified causes.
 All seed/budget outcomes and conditional paired-window intervals are retained
 in the generated tables and original comparison JSON.
 
+## The distill repeated the primary win, with a different secondary pattern
+
+The complete DeepSeek-R1-Distill-Qwen sweep has the same geometry, rank grid,
+selected token IDs and 17 conditions. Native NLL is 4.49925. At 50%, energy is
+8.91205 and uniform 8.94079; loss-aware seeds give 5.61484, 5.95229 and 5.78476.
+All three directional comparisons favor loss calibration at exactly the same
+3,670,016 cache bytes. Every compressed result is still worse than native.
+
+At 75%, energy NLL is 5.15152; loss gives 4.76236, 5.21869 and 5.07071. Two
+seeds win and one loses. At the forced 25% endpoint all methods have NLL
+10.52821. This differs from the Math parent's three losses at 75%, but it does
+not isolate a causal effect of distillation: the checkpoints bundle training,
+embedding-tying and other configuration differences. Native scores on this
+small text sample do not rank the models' overall reasoning usefulness.
+
+The primary directional hypothesis therefore succeeds on both checkpoints'
+fixed pilot sample across three calibration seeds each. These are six contrasts
+on shared data, not six independent population replications. The secondary
+budget results reject a universal “loss-aware always wins” interpretation.
+
+Within the 50%-rank unit curves, the energy-versus-measured-loss Spearman
+correlations range from 0.106 to 0.503 for the parent and approximately -0.004
+to 0.350 for the distill. These descriptive, dependent-layer correlations vary
+with calibration seed. They show that weight energy does not supply a stable
+ordering of the sampled predictive sensitivities. They neither establish
+causation nor validate the sum of those sensitivities as a joint-loss predictor.
+
 ## The surrogate failed on its own calibration sample
 
 Scoring the selected joint allocations gave a more direct diagnosis than
@@ -158,6 +185,11 @@ that can simply be subtracted. The solver can be exactly right about its
 specified objective while that objective is wrong about joint model behavior.
 These measurements do not identify particular interacting layers or eliminate
 calibration noise; they directly delimit the surrogate assumption.
+
+The distinction is useful: a unit score can help choose which projections to
+protect under a tight budget while badly predicting the magnitude or even sign
+of the combined loss. Our 50% results support decision usefulness on this
+sample, not a calibrated additive model of the network's joint behavior.
 
 ## Two simple repairs did not remove the reversal
 
@@ -325,6 +357,22 @@ The current persistent full-basis research implementation therefore does not
 demonstrate a net short-context memory reduction. Deployment would require
 careful static factor trimming/weight disposal or longer-context evidence,
 with new correctness and peak-memory measurements.
+
+The imported OPT GPU probe provides an actual, separately sourced peak measure:
+native reports 3,026,249,728 CUDA-allocated bytes, while 50% loss seed 0 reports
+3,737,192,448, about 23.5% higher. The cache itself shrinks from 192 to 96 MiB.
+The implementation retains 768 MiB of full prepared bases, consistent with a
+higher overall allocation despite the 96 MiB cache saving. These are imported
+one-window chunked-NLL allocation probes, not our independent GPU reproduction
+or an end-to-end task peak.
+
+Its legacy `factor_bytes=402,653,184` at 50% describes hypothetical
+prefix-trimmed bases, not the full resident bases used by that implementation.
+We preserve the original files and identify the discrepancy in
+`imported_opt_memory_audit.csv`. Future OPT evaluations now report actual
+`prepared_basis_bytes` alongside an explicit interpretation of the legacy
+nominal field. A regression test checks that changing rank leaves full-basis
+residency unchanged and uninstalling removes those prepared model bases.
 
 ## A stronger next study follows the failures
 

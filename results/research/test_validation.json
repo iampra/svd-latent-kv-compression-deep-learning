@@ -1,10 +1,13 @@
 {
   "command": ".venv/Scripts/python.exe -m pytest tests -q",
-  "passed": 67,
+  "passed": 68,
   "failed": 0,
-  "duration_seconds": 16.15,
-  "log": "results/research/logs/final-tests-67.log",
-  "log_sha256": "8328b85e3cae94fd67cc13631f062cf731570ea5bb5c9807ab7b914f5aedbad8",
-  "earlier_66_test_log_retained": "results/research/logs/final-tests.log",
-  "scope": "unit/integration controls, not pretrained benchmark reproduction"
+  "duration_seconds": 17.34,
+  "log": "results/research/logs/final-tests-68.log",
+  "log_sha256": "d86af06b23809fd8945b39912c88120785d05523c6b724a7a8cd6158e07137db",
+  "earlier_logs_retained": [
+    "results/research/logs/final-tests.log",
+    "results/research/logs/final-tests-67.log"
+  ],
+  "scope": "unit/integration controls and prepared-basis residency regression, not pretrained benchmark reproduction"
 }

@@ -34,4 +34,11 @@ Stages run in order: `manifest` → `factors` → `verify` → `sensitivity` →
 
 ## Outputs (`results/opt/<tag>/`)
 
+Memory interpretation: the persistent adapter retains full up/down bases when
+ranks change. The legacy `factor_bytes` field is the **nominal prefix-trimmed**
+factor size. New evaluations also report `prepared_basis_bytes` from actual
+retained tensors. Original imported metrics are preserved; their CUDA peak
+measurements include the resident allocation and do not demonstrate lower peak
+memory simply because cache payload shrinks. See the research memory audit.
+
 `manifest.json`, `factors.json`, `spectra.csv`, `verification.json`, `sensitivity_seed{s}.csv`, `allocations/<condition>.json`, `metrics/<condition>.json`, `per_example/<condition>.jsonl`, `summary.csv`, `energy_vs_loss.csv`. Factor tensors go to `factors/<tag>/`, which is gitignored; `factors.json` records their hash.

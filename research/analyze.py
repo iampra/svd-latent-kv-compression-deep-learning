@@ -175,7 +175,7 @@ def analyze(figures=True):
     supporting = [ROOT/"test_validation.json", ROOT/"environment-packages.json", ROOT/"llama_access_check.json", ROOT/"architecture_audit.json", ROOT/"input_manifest_audit.json", ROOT/"tokenization_audit.json",
                   ROOT/"deepseek-distill-cpu/failure.json"]
     supporting += sorted((ROOT/"input-manifests").glob("*.json"))
-    supporting += [ROOT/"logs/deepseek-distill.log", ROOT/"logs/final-tests.log", ROOT/"logs/final-tests-67.log", ROOT/"logs/video-probe.log", ROOT/"logs/video-probe-pyav.log", Path("research/harness_reference.json")]
+    supporting += [ROOT/"logs/deepseek-distill.log", ROOT/"logs/final-tests.log", ROOT/"logs/final-tests-67.log", ROOT/"logs/final-tests-68.log", ROOT/"logs/video-probe.log", ROOT/"logs/video-probe-pyav.log", Path("research/harness_reference.json")]
     for study, logfile in (("math-parent-cpu", "math-parent.log"), ("deepseek-distill-cpu-gate2", "deepseek-distill-gate2.log"),
                            ("audio-whisper-tiny", "audio.log"), ("video-smolvlm2", "video.log"),
                            ("reasoning-parent", "reasoning-parent.log"), ("reasoning-distill", "reasoning-distill.log"),
@@ -196,6 +196,21 @@ def analyze(figures=True):
     csv_file(out/"speech_memory.csv", memory)
     csv_file(out/"energy_loss_correlations.csv", mechanisms)
     csv_file(out/"imported_opt_metrics.csv", historical)
+    opt_manifest = read("results/opt/opt-1p3b/manifest.json")
+    prepared = 2*opt_manifest["config"]["num_hidden_layers"]*2*opt_manifest["config"]["hidden_size"]**2*2
+    native_peak = read("results/opt/opt-1p3b/metrics/uncompressed.json")["memory"]["peak_allocated_bytes"]
+    peak_rows = []
+    for path in sorted(Path("results/opt/opt-1p3b/metrics").glob("*.json")):
+        result = read(path)
+        mem = result["memory"]
+        peak_rows.append({"condition": result["condition"], "cache_payload_bytes_measured": mem["measured_cache_bytes"],
+            "legacy_nominal_selected_factor_bytes": mem["factor_bytes"],
+            "full_prepared_basis_bytes_derived": 0 if result["condition"] == "uncompressed" else prepared,
+            "imported_peak_allocated_bytes": mem["peak_allocated_bytes"],
+            "peak_minus_native_bytes": mem["peak_allocated_bytes"]-native_peak,
+            "peak_over_native": mem["peak_allocated_bytes"]/native_peak,
+            "scope": "imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak"})
+    csv_file(out/"imported_opt_memory_audit.csv", peak_rows)
     indexed_opt = {row["condition"]: row for row in historical}
     imported_contrasts = []
     for budget in (75, 50, 25):

@@ -1,5 +1,9 @@
 # Sequential execution supplement, October 26
 
+October 27 update: continue CPU-only. The proposed Brev session was not
+provisioned because GPU credits/access were unavailable. The CPU queue remains
+active, currently running full OPT-125M; GPU preparation is dormant.
+
 The frozen task plan remains CPU_COMPLETION_PLAN.md, launched at commit fb8b0e3.
 This supplement specifies subsequent jobs without changing that study.
 

@@ -71,6 +71,13 @@ def record_nll(lm, windows, chunk):
 def run(config_path):
     load_hf_token()
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    device = torch.device(config.get("device", "cpu"))
+    if device.type == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA configuration requires a working CUDA PyTorch installation")
+        torch.set_float32_matmul_precision("highest")
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
     full_protocol = config.get("full_protocol", False)
     if full_protocol and (config["calibration_sequences"] != 128 or config["sequence_length"] != 1024
                           or config["seeds"] != [0,1,2] or config["evaluation_windows"] is not None):
@@ -84,10 +91,10 @@ def run(config_path):
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != signature:
         raise ValueError("Existing run has a different specification; choose a new output")
     write_json(manifest_path, signature)
-    log(f"Loading {config['model_id']}@{config['revision']} as FP32 on CPU")
+    log(f"Loading {config['model_id']}@{config['revision']} as FP32 on {device}")
     tok = AutoTokenizer.from_pretrained(config["model_id"], revision=config["revision"])
     model = AutoModelForCausalLM.from_pretrained(config["model_id"], revision=config["revision"],
-        dtype=torch.float32, attn_implementation="eager").eval()
+        dtype=torch.float32, attn_implementation="eager").to(device).eval()
     calibration, evaluation, provenance = selected_data(tok, config)
     write_json(out / "manifest.json", {"config": config, "environment": environment(),
         "parameter_count": sum(p.numel() for p in model.parameters()), "data": provenance,
@@ -115,12 +122,12 @@ def run(config_path):
         log("Verifying pretrained full-rank and cached decoding")
         if config.get("numerical_gate_version", 1) == 2:
             from research.verification import verify_latent_path
-            verification = verify_latent_path(model, factors, evaluation[:1, :32])
+            verification = verify_latent_path(model, factors, evaluation[:1, :32].to(device))
             write_json(parity_path, verification)
             if not verification["passed"]:
                 raise AssertionError("Amended numerical gate failed; no compression outcomes accepted")
         else:
-            write_json(parity_path, verify(model, factors, evaluation[:1, :32], atol=1e-4, rtol=1e-4))
+            write_json(parity_path, verify(model, factors, evaluation[:1, :32].to(device), atol=1e-4, rtol=1e-4))
     elif not json.loads(parity_path.read_text())["passed"]:
         raise ValueError("Previous parity verification failed")
     metrics_dir = out / "metrics"

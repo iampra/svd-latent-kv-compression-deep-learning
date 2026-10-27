@@ -8,6 +8,7 @@ __pycache__/
 .pytest_cache/
 # Pretrained SVD tensors are large; manifests and measured outputs remain tracked.
 factors/
+.venv-brev/
 artifacts/static_inference/
 results/research/static-deployment/supervisor.lock
 results/research/static-deployment/supervisor.json

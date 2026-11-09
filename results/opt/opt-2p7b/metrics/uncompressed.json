@@ -1,0 +1,31 @@
+{
+  "condition": "uncompressed",
+  "ppl": 14.32547287371654,
+  "mean_nll": 2.662039272437581,
+  "n_tokens": 286440,
+  "n_windows": 280,
+  "piqa": {
+    "acc": 0.7393906420021763,
+    "acc_norm": 0.7475516866158868,
+    "n": 1838
+  },
+  "arc_easy": {
+    "acc": 0.6031144781144782,
+    "acc_norm": 0.5521885521885522,
+    "n": 2376
+  },
+  "memory": {
+    "measured_cache_bytes": 335544320,
+    "nominal_cache_bytes": 335544320,
+    "metadata_bytes": 0,
+    "match": true,
+    "full_cache_bytes": 335544320,
+    "factor_bytes": 0,
+    "weight_bytes": 5303193600,
+    "peak_allocated_bytes": 5829851136,
+    "full_history_tensors": 64,
+    "note": "stock HF cache; full_history_tensors > 0 is expected here"
+  },
+  "retained_frac": 1.0,
+  "eval_seconds": 268.23154735565186
+}

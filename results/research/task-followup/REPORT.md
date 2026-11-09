@@ -9,7 +9,7 @@ The hypothesis was that measured-loss allocation beats spectral allocation at eq
 | native | 1838/1838 | 68.66% | 2376/2376 | 68.69% |
 | energy_b50 | 1838/1838 | 52.39% | 2376/2376 | 28.03% |
 | loss_b50_seed0 | 1838/1838 | 63.71% | 2376/2376 | 53.20% |
-| half_storage | 0/1838 | pending | 0/2376 | pending |
+| half_storage | 1838/1838 | 68.66% | 2376/2376 | 68.64% |
 
 Only complete aligned task sets support final comparisons. Partial accuracies are progress indicators and may reflect example ordering.
 
@@ -24,7 +24,7 @@ See summary.json for character-normalized accuracy and conditional paired accura
 | native | 20.58492 |
 | energy_b50 | 15744.04577 |
 | loss_b50_seed0 | 53.69124 |
-| half_storage | pending |
+| half_storage | 20.58477 |
 
 ## Full calibration studies
 
@@ -32,10 +32,34 @@ These studies test the allocation hypothesis with 128 documents per seed on smal
 
 ### OPT-125M
 
+Full run complete.
+
+| Condition | Perplexity | PIQA acc | ARC-Easy acc |
+|---|---:|---:|---:|
+| energy_b25 | 53.93232 | 60.72% | 39.52% |
+| energy_b50 | 35.68826 | 62.19% | 42.89% |
+| energy_b75 | 32.27914 | 62.68% | 42.97% |
+| full_rank | 31.76073 | 62.84% | 42.97% |
+| loss_b25_seed0 | 64.07679 | 60.61% | 40.45% |
+| loss_b25_seed1 | 70.12434 | 59.74% | 40.82% |
+| loss_b25_seed2 | 65.22959 | 59.52% | 39.35% |
+| loss_b50_seed0 | 34.77486 | 62.73% | 42.63% |
+| loss_b50_seed1 | 34.91434 | 62.68% | 42.93% |
+| loss_b50_seed2 | 34.47100 | 62.24% | 42.76% |
+| loss_b75_seed0 | 31.87424 | 62.68% | 42.93% |
+| loss_b75_seed1 | 31.88452 | 62.84% | 42.97% |
+| loss_b75_seed2 | 31.85347 | 62.89% | 42.85% |
+| uncompressed | 31.76074 | 62.84% | 42.97% |
+| uniform_b25 | 56.90016 | 60.72% | 38.55% |
+| uniform_b50 | 36.11578 | 61.75% | 43.10% |
+| uniform_b75 | 32.35438 | 62.62% | 42.68% |
+
+### Qwen2.5-0.5B, original eight-rank grid
+
 Full run pending or interrupted; no completion claim.
 
 
-### Qwen2.5-0.5B
+### Qwen2.5-0.5B, revised quarter-step grid
 
 Full run pending or interrupted; no completion claim.
 

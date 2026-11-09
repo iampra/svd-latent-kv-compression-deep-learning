@@ -1,5 +1,5 @@
 {
-  "complete_task_sets": false,
+  "complete_task_sets": true,
   "conditions": {
     "native": {
       "piqa": {
@@ -51,20 +51,171 @@
     },
     "half_storage": {
       "piqa": {
-        "n": 0,
+        "n": 1838,
         "expected": 1838,
-        "complete": false,
-        "acc": null,
-        "acc_norm": null
+        "complete": true,
+        "acc": 0.6866158868335147,
+        "acc_norm": 0.6833514689880305
       },
       "arc_easy": {
-        "n": 0,
+        "n": 2376,
         "expected": 2376,
-        "complete": false,
-        "acc": null,
-        "acc_norm": null
+        "complete": true,
+        "acc": 0.6864478114478114,
+        "acc_norm": 0.6510942760942761
       }
     }
   },
-  "vs_native": {}
+  "vs_native": {
+    "energy_b50": {
+      "piqa": {
+        "correct": {
+          "n_evaluation_units": 1838,
+          "descriptive_bootstrap_95": [
+            -0.18770402611534276,
+            -0.1376360174102287
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.16267682263329705
+        },
+        "correct_norm": {
+          "n_evaluation_units": 1838,
+          "descriptive_bootstrap_95": [
+            -0.20783460282916214,
+            -0.1528835690968444
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.18008705114254625
+        }
+      },
+      "arc_easy": {
+        "correct": {
+          "n_evaluation_units": 2376,
+          "descriptive_bootstrap_95": [
+            -0.4292929292929293,
+            -0.382996632996633
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.4065656565656566
+        },
+        "correct_norm": {
+          "n_evaluation_units": 2376,
+          "descriptive_bootstrap_95": [
+            -0.40025252525252525,
+            -0.35269360269360267
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.37626262626262624
+        }
+      }
+    },
+    "loss_b50_seed0": {
+      "piqa": {
+        "correct": {
+          "n_evaluation_units": 1838,
+          "descriptive_bootstrap_95": [
+            -0.06637649619151251,
+            -0.033188248095756254
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.04951033732317737
+        },
+        "correct_norm": {
+          "n_evaluation_units": 1838,
+          "descriptive_bootstrap_95": [
+            -0.07780195865070728,
+            -0.042437431991294884
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.06039173014145811
+        }
+      },
+      "arc_easy": {
+        "correct": {
+          "n_evaluation_units": 2376,
+          "descriptive_bootstrap_95": [
+            -0.17382154882154882,
+            -0.1351010101010101
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.15488215488215487
+        },
+        "correct_norm": {
+          "n_evaluation_units": 2376,
+          "descriptive_bootstrap_95": [
+            -0.1675084175084175,
+            -0.13005050505050506
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.14898989898989898
+        }
+      }
+    },
+    "half_storage": {
+      "piqa": {
+        "correct": {
+          "n_evaluation_units": 1838,
+          "descriptive_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": 0.0
+        },
+        "correct_norm": {
+          "n_evaluation_units": 1838,
+          "descriptive_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": 0.0
+        }
+      },
+      "arc_easy": {
+        "correct": {
+          "n_evaluation_units": 2376,
+          "descriptive_bootstrap_95": [
+            -0.0012626262626262627,
+            0.0
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.00042087542087542086
+        },
+        "correct_norm": {
+          "n_evaluation_units": 2376,
+          "descriptive_bootstrap_95": [
+            -0.0021043771043771043,
+            0.0008417508417508417
+          ],
+          "bootstrap_seed": 20261025,
+          "bootstrap_repetitions": 5000,
+          "interpretation": "conditional paired example bootstrap; one checkpoint and allocation; not seed robustness",
+          "mean_delta_accuracy": -0.00042087542087542086
+        }
+      }
+    }
+  }
 }

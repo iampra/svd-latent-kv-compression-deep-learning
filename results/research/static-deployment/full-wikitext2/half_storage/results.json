@@ -1,0 +1,22 @@
+{
+  "full_test": {
+    "mean_nll": 3.0234833222089463,
+    "ppl": 20.562793915964566,
+    "n_windows": 292,
+    "n_tokens": 298716
+  },
+  "primary_unseen": {
+    "mean_nll": 3.02455162868286,
+    "ppl": 20.584773019945928,
+    "n_windows": 280,
+    "n_tokens": 286440
+  },
+  "seconds_this_session": 6763.736137699918,
+  "process_memory": {
+    "rss": 8166961152,
+    "private_commit": 8779452416,
+    "lifetime_peak_rss": 8242958336,
+    "lifetime_peak_commit": 8892207104
+  },
+  "model_tensor_payload": 6174857728
+}

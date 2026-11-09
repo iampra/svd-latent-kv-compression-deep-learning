@@ -1,0 +1,60 @@
+{
+  "family": "opt",
+  "tag": "opt125-full-cpu",
+  "model_id": "facebook/opt-125m",
+  "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+  "tokenizer_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+  "param_count": 163848192,
+  "config": {
+    "num_hidden_layers": 12,
+    "hidden_size": 768,
+    "num_attention_heads": 12,
+    "ffn_dim": 3072,
+    "max_position_embeddings": 2048,
+    "enable_bias": true,
+    "do_layer_norm_before": true
+  },
+  "attention": "multi-head (n_kv_heads == n_heads), learned positional embeddings (offset 2), no RoPE",
+  "runtime_dtype": "float32",
+  "svd_dtype": "float32",
+  "device": "cpu",
+  "device_name": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "software": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "code_commit": "03188befee84404a57f3e7ac96e07706e1505007",
+  "code_dirty": true,
+  "data_protocol": "data-v1",
+  "data_manifest_sha256": {
+    "arc_easy_test.json": "c2262414e8fe53235efaf0e249a84733805de62a92f03fc99a5105359d6cde61",
+    "calibration_seed0.json": "9f5f5579e5d4c7381e5fe3a87b47d66647c3a642aff622308ca31cdcac387761",
+    "calibration_seed1.json": "c140274b1bf5ad3f2ca99469a93d645d02383ae0526c24ef4794249937a924ce",
+    "calibration_seed2.json": "39acae7f875eedae63b7c8d95dc7e72d8e6c02da044c7c9c365f6287b84c61bb",
+    "dev_c4_validation.json": "19585e06bf8cdec53cca47c4be093f21f355410af8b8ff8e717a85a3e8cc008d",
+    "piqa_validation.json": "a8405f936241123e67edcc6bfcdca1c47d847f4a6a18502946b0e1b90c471aa2",
+    "wikitext2_test.json": "b095c0a2f771ddf14466fa1906ab091b2241262dd288b6c0c3aff05b248e743b"
+  },
+  "settings": {
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seq_len": 1024,
+    "n_calibration": 128,
+    "calib_chunk": 1024,
+    "eval_chunk": 1024,
+    "max_windows": null,
+    "max_task_examples": null,
+    "smoke": false
+  },
+  "batch_size": 1
+}

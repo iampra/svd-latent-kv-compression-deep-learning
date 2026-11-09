@@ -1,8 +1,12 @@
-# Results available on October 26, 2026
+# Results available on November 9, 2026
 
 Working research explanation. Numerical claims below refer to retained local
 artifacts, not independent reproduction or human-verified publication claims.
-The full CPU queue is still running. Do not interpret queued studies as results.
+The CPU continuation is in progress. Do not interpret queued studies as results.
+
+November 9 update: OPT-125M completed its full study. The original Qwen0.5B
+eight-rank run stopped at the deadline guard. A separate quarter-step revision
+is being started with a fresh timing check; see QWEN_RUNTIME_AMENDMENT.md.
 
 ## Starting hypothesis
 
@@ -27,8 +31,9 @@ it preserve the original model? Does it save actual process memory or runtime?
 | Qwen2.5 base 0.5B/1.5B/3B | Historical uniform/energy pilots and dtype audit | Short in-domain repeated text, not held-out loss-aware benchmarks |
 
 Meta Llama has no pretrained result because repository access is gated. OPT-2.7B
-has verification/partial sensitivity, not a completed quality benchmark. New
-full OPT-125M and Qwen2.5-0.5B CPU studies are queued, not yet achieved.
+has verification/partial sensitivity, not a completed quality benchmark.
+The full OPT-125M CPU study is complete; the Qwen2.5-0.5B continuation has not
+produced compressed outcomes.
 
 ## Reading the metrics
 
@@ -164,14 +169,19 @@ still uses the one-document pilot and seed0 selection remains post hoc. These
 are the repository's fixed prompt/scorer results, not a claim of identical
 leaderboard settings.
 
-Half-storage stopped at its pretrained scoring gate before task outcomes:
+Half-storage initially stopped at its pretrained scoring gate before task outcomes:
 0.0021698 score error exceeded the fixed 0.002 bound. All eight control decisions
 agreed, which does not establish score equivalence. The failure is preserved;
 the baseline now uses independent candidate scoring instead of the optimization.
-See CPU_SCORING_AMENDMENT.md. Nine targeted fallback tests passed. Its task and
-perplexity outcomes remain pending, followed by the full small-model studies.
+See CPU_SCORING_AMENDMENT.md. Nine targeted fallback tests passed. Its completed
+primary WT2 perplexity is 20.5848 versus native 20.5849; PIQA accuracy is 68.66%
+for both; ARC-Easy is 68.64% versus native 68.69% (one fewer correct answer).
+These are negligible measured quality differences at half the persistent KV
+bytes of the FP32 native cache. They do not establish further savings over a
+native GPU FP16 cache or a 50% reduction in total process memory.
 
-The suite passes 82 tests. Full-rank, cache reset, cached/whole, byte-accounting
+The latest retained suite passed 84 tests with one CUDA-only test skipped.
+Full-rank, cache reset, cached/whole, byte-accounting
 and pretrained scorer checks support the tested computations; they do not prove
 every input or research conclusion correct. The initial DeepSeek numerical gate
 failure and its subsequent amendment remain preserved.
@@ -181,3 +191,24 @@ calibration and complete tasks. Remaining questions include longer reasoning,
 larger labeled multimodal controls, external/activation-aware baselines, native
 MLA, gated Llama and independent human review. See [CPU_QUEUE.md](CPU_QUEUE.md)
 and the [experiment register](EXPERIMENTS.md).
+
+## Completed full CPU calibration: OPT-125M
+
+All 504 reduced-rank calibration trials completed: 168 per seed, 128 documents
+of 1024 tokens per seed. All 17 conditions completed 280 WT2 windows, 1,838
+PIQA examples and 2,376 ARC-Easy examples. Full-rank/reset checks and cache-byte
+reconciliations passed. These local FP32 results are separate from the imported
+OPT-1.3B GPU results above.
+
+| OPT-125M condition | Perplexity | PIQA accuracy | ARC-Easy accuracy |
+|---|---:|---:|---:|
+| Native | 31.7607 | 62.84% | 42.97% |
+| Energy, 50% KV | 35.6883 | 62.19% | 42.89% |
+| Loss, 50% KV, three-seed range | 34.4710 to 34.9143 | 62.24% to 62.73% | 42.63% to 42.93% |
+
+Loss improves perplexity over energy in all three seeds at 50% and 75% KV.
+PIQA differences at 50% favor loss by 0.05 to 0.54 percentage points; ARC
+differences are mixed. At 25%, energy perplexity is 53.9323 versus loss
+64.0768, 70.1243 and 65.2296: loss is worse in all three seeds. Increasing
+calibration to 128 documents did not make the allocation universally superior.
+Source: [full OPT table](../results/opt/opt125-full-cpu/summary.csv).

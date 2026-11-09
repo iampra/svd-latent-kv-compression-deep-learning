@@ -24,9 +24,17 @@ def run(wait_pid=None):
         jobs=[("tasks",["research.task_followup"]),
               ("half-storage-wikitext",["research.cpu_queue","--half-quality"]),
               ("full-opt125",["research.full_opt_cpu"]),
-              ("full-qwen05",["research.run_text","--config","configs/research/qwen05_full_cpu.json"]),
+              ("qwen05-reference-reuse",["research.reuse_qwen_reference"]),
+              ("qwen05-quartergrid",["research.run_text","--config","configs/research/qwen05_quartergrid_cpu.json"]),
               ("report",["research.task_report"])]
+        completed={
+            "tasks":Path("results/research/task-followup/completion.json"),
+            "half-storage-wikitext":Path("results/research/static-deployment/full-wikitext2/half_storage/completion.json"),
+            "full-opt125":Path("results/opt/opt125-full-cpu/completion.json"),
+            "qwen05-quartergrid":Path("results/research/qwen05-quartergrid-cpu/completion.json")}
         for name,arguments in jobs:
+            if name in completed and completed[name].exists():
+                continue
             write_json(OUT/"state.json",{"pid":os.getpid(),"state":"running","job":name})
             with (OUT/(name+".log")).open("a",encoding="utf-8") as log:
                 subprocess.run([sys.executable,"-u","-m"]+arguments,

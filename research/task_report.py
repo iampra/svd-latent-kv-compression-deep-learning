@@ -85,7 +85,8 @@ def run():
                   "These studies test the allocation hypothesis with 128 documents per seed on smaller checkpoints. Their model sizes and precisions differ from the Math deployment study, so compare methods within each study."])
     opt=Path("results/opt/opt125-full-cpu")
     qwen=Path("results/research/qwen05-full-cpu")
-    for name,root in (("OPT-125M",opt),("Qwen2.5-0.5B",qwen)):
+    for name,root in (("OPT-125M",opt),("Qwen2.5-0.5B, original eight-rank grid",qwen),
+                      ("Qwen2.5-0.5B, revised quarter-step grid",Path("results/research/qwen05-quartergrid-cpu"))):
         done=(root/"completion.json").exists()
         lines.extend(["",f"### {name}","", "Full run complete." if done else "Full run pending or interrupted; no completion claim.",""])
         if root==opt:

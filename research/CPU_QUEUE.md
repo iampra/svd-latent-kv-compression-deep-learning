@@ -1,5 +1,12 @@
 # Sequential execution supplement, October 26
 
+November 9 update: all 17 full OPT-125M conditions completed. The original
+eight-rank Qwen study stopped at its runtime guard before compressed outcomes.
+See QWEN_RUNTIME_AMENDMENT.md: the active continuation uses a new quarter-step
+rank grid, retains 128 documents and three seeds, and keeps the deadline guard.
+The original eight-rank run remains incomplete. Completed jobs are skipped on
+queue restart; their results are preserved.
+
 October 27 update: continue CPU-only. The proposed Brev session was not
 provisioned because GPU credits/access were unavailable. The CPU queue remains
 active, currently running full OPT-125M; GPU preparation is dormant.

@@ -1,0 +1,36 @@
+{
+  "condition": "loss_b50_seed2",
+  "ppl": 14.571920895548166,
+  "mean_nll": 2.6790964506075756,
+  "n_tokens": 286440,
+  "n_windows": 280,
+  "piqa": {
+    "acc": 0.7372143634385201,
+    "acc_norm": 0.736126224156692,
+    "n": 1838
+  },
+  "arc_easy": {
+    "acc": 0.5976430976430976,
+    "acc_norm": 0.5568181818181818,
+    "n": 2376
+  },
+  "memory": {
+    "measured_cache_bytes": 167772160,
+    "nominal_cache_bytes": 167772160,
+    "metadata_bytes": 0,
+    "match": true,
+    "full_cache_bytes": 335544320,
+    "factor_bytes": 838860800,
+    "weight_bytes": 5303193600,
+    "peak_allocated_bytes": 7347884032,
+    "full_history_tensors": 0
+  },
+  "retained_frac": 0.5,
+  "eval_seconds": 287.4769518375397,
+  "method": "loss",
+  "budget_frac": 0.5,
+  "seed": 2,
+  "rank_sum": 81920,
+  "rank_slack": 0,
+  "construction_seconds": 10784.995068788528
+}

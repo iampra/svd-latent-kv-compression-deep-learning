@@ -1,0 +1,8 @@
+{
+  "four_document_seconds": 29.28819290001411,
+  "trials_per_seed": 336,
+  "estimated_calibration_seconds": 947531.6167012565,
+  "remaining_seconds_before_calibration_cutoff": 1162818.563687,
+  "fits_with_50_percent_runtime_margin": false,
+  "caveat": "linear extrapolation; evaluation runtime is additional"
+}

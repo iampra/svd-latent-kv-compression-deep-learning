@@ -1,0 +1,10 @@
+{
+  "source": "results\\research\\qwen05-full-cpu\\metrics\\uncompressed.json",
+  "source_sha256": "aa80ea757a64bd2863df75fd37e103299490e83e5e35aa2795983fd3ee6410c1",
+  "target": "results\\research\\qwen05-quartergrid-cpu\\metrics\\uncompressed.json",
+  "target_sha256": "aa80ea757a64bd2863df75fd37e103299490e83e5e35aa2795983fd3ee6410c1",
+  "old_config_sha256": "ec45347b166ae47a0318d0f3d4fe645b753756e8eb9640f43001a46d01428d5a",
+  "new_config_sha256": "377d58dc34872b9c197519ea90c8d293e50a812b3b24b58618c57ea032475fe5",
+  "reason": "Only rank grid/output changed; native weights, inputs, precision and scoring are identical",
+  "new_native_measurement": false
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\anand\Development\svd-latent-kv-compression-deep-learning\research\task_followup.py", line 128, in <module>
+    parser.add_argument("--child",choices=CONDITIONS)
+                                         ^^^^^
+  File "C:\Users\anand\Development\svd-latent-kv-compression-deep-learning\research\task_followup.py", line 119, in run
+        continue
+    with (OUT/(condition+".log")).open("a",encoding="utf-8") as log:
+  File "C:\Users\anand\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\anand\\Development\\svd-latent-kv-compression-deep-learning\\.venv\\Scripts\\python.exe', '-m', 'research.task_followup', '--child', 'half_storage']' returned non-zero exit status 1.

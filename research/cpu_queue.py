@@ -53,6 +53,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--wait-pid",type=int)
     parser.add_argument("--half-quality",action="store_true")
+    parser.add_argument("--allow-cpu",action="store_true",help="Explicitly resume the archival CPU queue")
     args=parser.parse_args()
     if args.half_quality:
         gate=Path("results/research/task-followup/half_storage/verification.json")
@@ -61,4 +62,6 @@ if __name__=="__main__":
         from research.static_followup import quality_child
         quality_child("half_storage")
     else:
+        if not args.allow_cpu:
+            parser.error("Pending work moved to research.gpu_queue; use --allow-cpu only to explicitly resume historical CPU work")
         run(args.wait_pid)

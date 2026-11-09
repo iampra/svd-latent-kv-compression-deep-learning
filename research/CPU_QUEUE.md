@@ -1,5 +1,10 @@
 # Sequential execution supplement, October 26
 
+November 9 GPU handoff supersedes the execution instructions below: the user
+requested pending model experiments on GPU. The local CPU queue was stopped
+with checkpoints preserved. Use ../GPU_AGENT_HANDOFF.md. CPU resumption now
+requires the explicit archival `--allow-cpu` flag; do not resume it by default.
+
 November 9 update: all 17 full OPT-125M conditions completed. The original
 eight-rank Qwen study stopped at its runtime guard before compressed outcomes.
 See QWEN_RUNTIME_AMENDMENT.md: the active continuation uses a new quarter-step

@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "planned_at": "2026-11-09",
+  "jobs": [
+    {
+      "id": "pilot_qwen05",
+      "group": "profiles",
+      "command": [
+        "-m",
+        "research.gpu_pilot",
+        "--profile",
+        "qwen05"
+      ],
+      "output": "results/research/gpu/pilot_qwen05",
+      "kind": "pilot",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "full_qwen05",
+      "group": "core",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_qwen05.json"
+      ],
+      "output": "results/research/gpu/full_qwen05",
+      "kind": "text",
+      "dependencies": [
+        "pilot_qwen05"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/full_qwen05.json"
+    },
+    {
+      "id": "memory_qwen05",
+      "group": "systems",
+      "command": [
+        "-m",
+        "research.gpu_memory",
+        "--config",
+        "configs/research/gpu/memory_qwen05.json"
+      ],
+      "output": "results/research/gpu/memory_qwen05",
+      "kind": "memory",
+      "dependencies": [
+        "full_qwen05"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/memory_qwen05.json"
+    },
+    {
+      "id": "pilot_math15",
+      "group": "profiles",
+      "command": [
+        "-m",
+        "research.gpu_pilot",
+        "--profile",
+        "math15"
+      ],
+      "output": "results/research/gpu/pilot_math15",
+      "kind": "pilot",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "full_math15",
+      "group": "core",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_math15.json"
+      ],
+      "output": "results/research/gpu/full_math15",
+      "kind": "text",
+      "dependencies": [
+        "pilot_math15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/full_math15.json"
+    },
+    {
+      "id": "memory_math15",
+      "group": "systems",
+      "command": [
+        "-m",
+        "research.gpu_memory",
+        "--config",
+        "configs/research/gpu/memory_math15.json"
+      ],
+      "output": "results/research/gpu/memory_math15",
+      "kind": "memory",
+      "dependencies": [
+        "full_math15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/memory_math15.json"
+    },
+    {
+      "id": "reasoning_math15",
+      "group": "reasoning",
+      "command": [
+        "-m",
+        "research.gpu_reasoning",
+        "--config",
+        "configs/research/gpu/reasoning_math15.json"
+      ],
+      "output": "results/research/gpu/reasoning_math15",
+      "kind": "reasoning",
+      "dependencies": [
+        "full_math15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/reasoning_math15.json"
+    },
+    {
+      "id": "activation_math15",
+      "group": "activation",
+      "command": [
+        "-m",
+        "research.gpu_activation",
+        "--config",
+        "configs/research/gpu/activation_math15.json"
+      ],
+      "output": "results/research/gpu/activation_math15",
+      "kind": "activation",
+      "dependencies": [
+        "full_math15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/activation_math15.json"
+    },
+    {
+      "id": "pilot_distill15",
+      "group": "profiles",
+      "command": [
+        "-m",
+        "research.gpu_pilot",
+        "--profile",
+        "distill15"
+      ],
+      "output": "results/research/gpu/pilot_distill15",
+      "kind": "pilot",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "full_distill15",
+      "group": "core",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_distill15.json"
+      ],
+      "output": "results/research/gpu/full_distill15",
+      "kind": "text",
+      "dependencies": [
+        "pilot_distill15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/full_distill15.json"
+    },
+    {
+      "id": "memory_distill15",
+      "group": "systems",
+      "command": [
+        "-m",
+        "research.gpu_memory",
+        "--config",
+        "configs/research/gpu/memory_distill15.json"
+      ],
+      "output": "results/research/gpu/memory_distill15",
+      "kind": "memory",
+      "dependencies": [
+        "full_distill15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/memory_distill15.json"
+    },
+    {
+      "id": "reasoning_distill15",
+      "group": "reasoning",
+      "command": [
+        "-m",
+        "research.gpu_reasoning",
+        "--config",
+        "configs/research/gpu/reasoning_distill15.json"
+      ],
+      "output": "results/research/gpu/reasoning_distill15",
+      "kind": "reasoning",
+      "dependencies": [
+        "full_distill15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/reasoning_distill15.json"
+    },
+    {
+      "id": "activation_distill15",
+      "group": "activation",
+      "command": [
+        "-m",
+        "research.gpu_activation",
+        "--config",
+        "configs/research/gpu/activation_distill15.json"
+      ],
+      "output": "results/research/gpu/activation_distill15",
+      "kind": "activation",
+      "dependencies": [
+        "full_distill15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/activation_distill15.json"
+    },
+    {
+      "id": "pilot_qwen15",
+      "group": "profiles",
+      "command": [
+        "-m",
+        "research.gpu_pilot",
+        "--profile",
+        "qwen15"
+      ],
+      "output": "results/research/gpu/pilot_qwen15",
+      "kind": "pilot",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "full_qwen15",
+      "group": "text_extended",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_qwen15.json"
+      ],
+      "output": "results/research/gpu/full_qwen15",
+      "kind": "text",
+      "dependencies": [
+        "pilot_qwen15"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/full_qwen15.json"
+    },
+    {
+      "id": "pilot_qwen3",
+      "group": "profiles",
+      "command": [
+        "-m",
+        "research.gpu_pilot",
+        "--profile",
+        "qwen3"
+      ],
+      "output": "results/research/gpu/pilot_qwen3",
+      "kind": "pilot",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "full_qwen3",
+      "group": "text_extended",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_qwen3.json"
+      ],
+      "output": "results/research/gpu/full_qwen3",
+      "kind": "text",
+      "dependencies": [
+        "pilot_qwen3"
+      ],
+      "optional": false,
+      "config": "configs/research/gpu/full_qwen3.json"
+    },
+    {
+      "id": "full_llama1",
+      "group": "gated",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_llama1.json"
+      ],
+      "output": "results/research/gpu/full_llama1",
+      "kind": "text",
+      "dependencies": [],
+      "optional": true,
+      "config": "configs/research/gpu/full_llama1.json"
+    },
+    {
+      "id": "full_llama3",
+      "group": "gated",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_llama3.json"
+      ],
+      "output": "results/research/gpu/full_llama3",
+      "kind": "text",
+      "dependencies": [],
+      "optional": true,
+      "config": "configs/research/gpu/full_llama3.json"
+    },
+    {
+      "id": "opt27",
+      "group": "text_extended",
+      "command": [
+        "-m",
+        "research.gpu_opt",
+        "--config",
+        "configs/research/gpu/opt27.json"
+      ],
+      "output": "results/research/gpu/opt27",
+      "kind": "opt",
+      "dependencies": [],
+      "optional": false,
+      "config": "configs/research/gpu/opt27.json"
+    },
+    {
+      "id": "audio_manifest",
+      "group": "multimodal",
+      "command": [
+        "-m",
+        "research.gpu_audio_manifest",
+        "--repo",
+        "openslr/librispeech_asr",
+        "--revision",
+        "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+        "--file",
+        "clean/validation/0000.parquet",
+        "--output",
+        "results/research/gpu/audio_multispeaker_manifest.json"
+      ],
+      "output": "results/research/gpu/audio_multispeaker_manifest.json",
+      "kind": "audio_manifest",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "audio_multispeaker",
+      "group": "multimodal",
+      "command": [
+        "-m",
+        "research.run_audio",
+        "--device",
+        "cuda",
+        "--data-config",
+        "results/research/gpu/audio_multispeaker_manifest.json",
+        "--output",
+        "results/research/gpu/audio_multispeaker"
+      ],
+      "output": "results/research/gpu/audio_multispeaker",
+      "kind": "audio",
+      "dependencies": [
+        "audio_manifest"
+      ],
+      "optional": false,
+      "config": null
+    },
+    {
+      "id": "video_length_control",
+      "group": "multimodal",
+      "command": [
+        "-m",
+        "research.run_video",
+        "--device",
+        "cuda",
+        "--length-matched-text",
+        "--output",
+        "results/research/gpu/video_length_control"
+      ],
+      "output": "results/research/gpu/video_length_control",
+      "kind": "video",
+      "dependencies": [],
+      "optional": false,
+      "config": null
+    }
+  ],
+  "agent_tasks": [
+    {
+      "id": "external_palu_or_quantized_baseline",
+      "status": "implementation_required",
+      "reason": "A matched published external method has not been reproduced; activation comparator is an in-house variant"
+    },
+    {
+      "id": "native_deepseek_mla",
+      "status": "adapter_required",
+      "reason": "Qwen distill is not native MLA; select a pinned checkpoint, profile capacity and implement its joint latent cache separately"
+    },
+    {
+      "id": "labeled_video_qa",
+      "status": "dataset_and_scorer_required",
+      "reason": "Fixture teacher KL and repeated-text length control are not human-labeled video-QA accuracy"
+    },
+    {
+      "id": "independent_reproduction",
+      "status": "independent_person_required",
+      "reason": "Automated checks and this agent's report are not independent replication"
+    },
+    {
+      "id": "human_source_and_submission_review",
+      "status": "human_required",
+      "reason": "Accountable authors must verify sources, interpretation and submission claims"
+    }
+  ]
+}

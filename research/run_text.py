@@ -73,11 +73,8 @@ def run(config_path):
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
     device = torch.device(config.get("device", "cpu"))
     if device.type == "cuda":
-        if not torch.cuda.is_available():
-            raise RuntimeError("CUDA configuration requires a working CUDA PyTorch installation")
-        torch.set_float32_matmul_precision("highest")
-        torch.backends.cuda.matmul.allow_tf32 = False
-        torch.backends.cudnn.allow_tf32 = False
+        from research.cuda_runtime import require_cuda
+        device=require_cuda()
     full_protocol = config.get("full_protocol", False)
     if full_protocol and (config["calibration_sequences"] != 128 or config["sequence_length"] != 1024
                           or config["seeds"] != [0,1,2] or config["evaluation_windows"] is not None):
@@ -86,7 +83,7 @@ def run(config_path):
     torch.manual_seed(config["initialization_seed"])
     out = Path(config["output"])
     out.mkdir(parents=True, exist_ok=True)
-    signature = {"protocol": "shared-data-v1-cpu-full-v1" if full_protocol else "shared-data-v1-cpu-exploratory-v1", "config": config}
+    signature = {"protocol": f"shared-data-v1-{device.type}-full-v1" if full_protocol else f"shared-data-v1-{device.type}-exploratory-v1", "config": config}
     manifest_path = out / "run_spec.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != signature:
         raise ValueError("Existing run has a different specification; choose a new output")
@@ -95,10 +92,13 @@ def run(config_path):
     tok = AutoTokenizer.from_pretrained(config["model_id"], revision=config["revision"])
     model = AutoModelForCausalLM.from_pretrained(config["model_id"], revision=config["revision"],
         dtype=torch.float32, attn_implementation="eager").to(device).eval()
+    if device.type=="cuda":
+        docs=[d for seed in config["seeds"] for d in load.manifest(f"calibration_seed{seed}")["documents"][:config["calibration_sequences"]]]
+        load._c4_texts(docs,"train_file")
     calibration, evaluation, provenance = selected_data(tok, config)
     write_json(out / "manifest.json", {"config": config, "environment": environment(),
         "parameter_count": sum(p.numel() for p in model.parameters()), "data": provenance,
-        "scope": "full small-checkpoint CPU protocol; independent reproduction remains separate" if full_protocol else "predeclared bounded CPU pilot; independent full protocol replication remains separate"})
+        "scope": f"full checkpoint protocol on {device.type}; independent reproduction remains separate" if full_protocol else "predeclared bounded pilot; independent full protocol replication remains separate"})
     factor_dir = Path(config["factor_directory"])
     if (factor_dir / "manifest.json").exists():
         factors, paths = load_factors(factor_dir, len(model.model.layers))
@@ -152,25 +152,32 @@ def run(config_path):
         write_json(path, result)
         return result
     reference = evaluate("uncompressed", HFCachedLM(model))
+    baseline_results={"uncompressed":reference}
+    if config.get("half_storage_baseline",False):
+        from evaluation.half_cache import HalfStorageLM
+        half=evaluate("half_storage",HalfStorageLM(model))
+        if half["cache_bytes"]*2!=reference["cache_bytes"]:
+            raise AssertionError("FP16 storage baseline did not halve native FP32 KV bytes")
+        baseline_results["half_storage"]=half
     lm = LatentLM(model, factors)
     full = {u: max(grid) for u, grid in candidates.items()}
-    results = {"uncompressed": reference}
+    results = baseline_results
     try:
-        if full_protocol and not (out/"cpu_forecast.json").exists():
+        forecast_path=out/("gpu_forecast.json" if device.type=="cuda" else "cpu_forecast.json")
+        if full_protocol and not forecast_path.exists():
             lm.set_ranks(full)
             start = time.perf_counter()
             nll.mean_nll(lm,calibration[config["seeds"][0]][:4],config["chunk_size"])
             seconds = time.perf_counter()-start
             trials = sum(len(grid)-1 for grid in candidates.values())
             forecast = seconds/4*128*(trials+1)*len(config["seeds"])
-            deadline = datetime.fromisoformat(config["calibration_finish_before_utc"])
-            remaining = (deadline-datetime.now(timezone.utc)).total_seconds()
-            write_json(out/"cpu_forecast.json",{"four_document_seconds":seconds,
+            remaining=(datetime.fromisoformat(config["calibration_finish_before_utc"])-datetime.now(timezone.utc)).total_seconds() if "calibration_finish_before_utc" in config else config["max_calibration_hours"]*3600
+            write_json(forecast_path,{"four_document_seconds":seconds,
                 "trials_per_seed":trials,"estimated_calibration_seconds":forecast,
                 "remaining_seconds_before_calibration_cutoff":remaining,
                 "fits_with_50_percent_runtime_margin":forecast*1.5<remaining,
                 "caveat":"linear extrapolation; evaluation runtime is additional"})
-        if full_protocol and not json.loads((out/"cpu_forecast.json").read_text())["fits_with_50_percent_runtime_margin"]:
+        if full_protocol and not json.loads(forecast_path.read_text())["fits_with_50_percent_runtime_margin"]:
             raise RuntimeError("Measured calibration forecast exceeds deadline allowance; retain evidence and revise queue")
         results["full_rank"] = evaluate("full_rank", lm, {"ranks_by_unit": full})
         energy = energy_options(spectra, candidates, 4)
@@ -226,8 +233,8 @@ def run(config_path):
     finally:
         lm.close()
     write_json(out / "results.json", results)
-    write_json(out / "completion.json", {"status": "completed_full_small_model_cpu_protocol" if full_protocol else "completed_cpu_pilot", "metrics": len(results),
-        "full_protocol_complete": full_protocol, "limitations": ["one small checkpoint", "CPU FP32", "independent reproduction pending"] if full_protocol else ["small calibration subset", "short contexts", "sampled held-out windows", "no reasoning task accuracy implied by NLL"]})
+    write_json(out / "completion.json", {"status": f"completed_full_small_model_{device.type}_protocol" if full_protocol else f"completed_{device.type}_pilot", "metrics": len(results),
+        "full_protocol_complete": full_protocol, "device":str(device), "limitations": ["one checkpoint",f"{device.type} FP32", "independent reproduction pending"] if full_protocol else ["small calibration subset", "short contexts", "sampled held-out windows", "no reasoning task accuracy implied by NLL"]})
     log("Completed " + str(out))
 
 

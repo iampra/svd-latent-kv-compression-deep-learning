@@ -1,5 +1,9 @@
 # KV-Cache Compression — 3-Member Project
 
+For the pending GPU experiments and whole-project report, start with
+[`GPU_AGENT_HANDOFF.md`](GPU_AGENT_HANDOFF.md). It includes the CUDA-only queue,
+frozen experiment configs, artifact audits, runtime limits and export checks.
+
 The integrated CPU research extension (DeepSeek distill/Math parent, speech,
 video, hypotheses and reproducible commands) is documented in
 [`research/README.md`](research/README.md). Generated completion records distinguish

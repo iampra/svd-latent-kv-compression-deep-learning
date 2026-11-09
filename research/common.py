@@ -22,11 +22,16 @@ def file_hash(path):
 def environment():
     import torch
     import transformers
-    return {"python": platform.python_version(), "torch": torch.__version__,
+    result={"python": platform.python_version(), "torch": torch.__version__,
             "transformers": transformers.__version__, "platform": platform.platform(),
             "torch_threads": torch.get_num_threads(), "cuda": torch.cuda.is_available(),
             "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
             "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())}
+    if torch.cuda.is_available():
+        result.update(gpu=torch.cuda.get_device_name(),cuda_runtime=torch.version.cuda,
+                      total_vram_bytes=torch.cuda.get_device_properties(0).total_memory,
+                      tf32=torch.backends.cuda.matmul.allow_tf32)
+    return result
 
 
 def paired_interval(reference, trial, seed=20261025, repetitions=5000):

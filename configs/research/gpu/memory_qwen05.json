@@ -1,0 +1,11 @@
+{
+  "source_config": "configs/research/gpu/full_qwen05.json",
+  "output": "results/research/gpu/memory_qwen05",
+  "contexts": [
+    128,
+    1024,
+    2048
+  ],
+  "repeats": 3,
+  "decode_tokens": 8
+}

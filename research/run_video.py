@@ -32,6 +32,7 @@ QUESTION = "Describe this video in one sentence."
 class EmbeddedNativeLM:
     def __init__(self, model):
         self.model = model
+        self.device=next(model.parameters()).device
         self.reset()
 
     def reset(self):
@@ -39,7 +40,7 @@ class EmbeddedNativeLM:
 
     @torch.inference_mode()
     def step(self, ids):
-        return self.model(input_ids=ids, past_key_values=self.cache, use_cache=True).logits
+        return self.model(input_ids=ids.to(self.device), past_key_values=self.cache, use_cache=True).logits
 
     @torch.inference_mode()
     def step_embeds(self, embeds):
@@ -76,7 +77,7 @@ def score(lm, examples):
     rows = []
     for sample in examples:
         logits = answer_logits(lm, sample).float()
-        nll = float(F.cross_entropy(logits, torch.tensor(sample["answer_ids"])))
+        nll = float(F.cross_entropy(logits, torch.tensor(sample["answer_ids"],device=logits.device)))
         logp = logits.log_softmax(-1)
         kl = float((sample["teacher_prob"]*(sample["teacher_logp"]-logp)).sum(-1).mean())
         rows.append({"clip": sample["clip"], "nll": nll, "teacher_kl_raw": kl,
@@ -87,7 +88,11 @@ def score(lm, examples):
             "mean_teacher_kl": sum(r["teacher_kl"] for r in rows)/len(rows), "per_clip": rows}
 
 
-def run(output):
+def run(output, device="cpu", length_matched_text=False):
+    device=torch.device(device)
+    if device.type=="cuda":
+        from research.cuda_runtime import require_cuda
+        device=require_cuda()
     load_hf_token()
     hf_logging.disable_progress_bar()
     torch.set_num_threads(2)
@@ -101,13 +106,18 @@ def run(output):
         "calibration_modes": ["text_only_same_question_and_teacher_caption", "matched_video"],
         "target": "preserve uncompressed model captions/distributions, not true video-QA accuracy",
         "limitations": ["one calibration clip", "three fixed held-out test fixtures", "no human ground truth", "possible shared source footage", "short generated references"]}
+    if device.type=="cuda":
+        spec["device"]=str(device)
+    if length_matched_text:
+        spec["calibration_modes"].append("text_repeated_tokens_matched_to_visual_prompt_length")
+        spec["limitations"].append("repeated text controls length, not natural text semantics or information")
     path = out / "spec.json"
     if path.exists() and json.loads(path.read_text()) != spec:
         raise ValueError("Video run specification changed")
     write_json(path, spec)
     processor = AutoProcessor.from_pretrained(MODEL, revision=REVISION)
     model = SmolVLMForConditionalGeneration.from_pretrained(MODEL, revision=REVISION,
-        dtype=torch.float32, attn_implementation="eager").eval()
+        dtype=torch.float32, attn_implementation="eager").to(device).eval()
     view = DecoderView(model.model.text_model, model.lm_head).eval()
     native = EmbeddedNativeLM(view)
     prepared, provenance = [], []
@@ -125,6 +135,7 @@ def run(output):
             messages = [{"role": "user", "content": [{"type": "video", "video": video}, {"type": "text", "text": QUESTION}]}]
             inputs = processor.apply_chat_template(messages, add_generation_prompt=True, tokenize=True,
                 return_dict=True, return_tensors="pt", do_sample_frames=False, video_metadata=[[meta]])
+            inputs={key:value.to(device) if isinstance(value,torch.Tensor) else value for key,value in inputs.items()}
             original = model(**inputs, use_cache=False)
             embeddings = model.model.inputs_merger(inputs["input_ids"], model.get_input_embeddings()(inputs["input_ids"]), original.image_hidden_states)
             bridge_logits = view(inputs_embeds=embeddings, use_cache=False).logits
@@ -133,7 +144,7 @@ def run(output):
                 raise AssertionError("Multimodal-to-decoder bridge mismatch")
             answer = reference_caption(native, embeddings, processor.tokenizer.eos_token_id)
             sample = {"clip": clip, "prompt_length": embeddings.shape[1], "answer_ids": answer,
-                      "embeddings": torch.cat([embeddings, model.get_input_embeddings()(torch.tensor([answer]))], 1)}
+                      "embeddings": torch.cat([embeddings, model.get_input_embeddings()(torch.tensor([answer],device=device))], 1)}
             logits = answer_logits(native, sample)
             sample["teacher_logp"] = logits.float().log_softmax(-1)
             sample["teacher_prob"] = sample["teacher_logp"].exp()
@@ -150,10 +161,21 @@ def run(output):
         text_ids = processor.apply_chat_template(text_messages, add_generation_prompt=True, tokenize=True, return_tensors="pt")
         if isinstance(text_ids, list):
             text_ids = torch.tensor([text_ids])
+        text_ids=text_ids.to(device)
         text_embeddings = model.get_input_embeddings()(text_ids)
         text_cal = {"clip": "text-only-calibration:"+cal["clip"], "prompt_length": text_embeddings.shape[1],
                     "answer_ids": cal["answer_ids"], "teacher_logp": cal["teacher_logp"], "teacher_prob": cal["teacher_prob"],
-                    "embeddings": torch.cat([text_embeddings, model.get_input_embeddings()(torch.tensor([cal["answer_ids"]]))], 1)}
+                    "embeddings": torch.cat([text_embeddings, model.get_input_embeddings()(torch.tensor([cal["answer_ids"]],device=device))], 1)}
+        if length_matched_text:
+            length=cal["prompt_length"]
+            repeated=text_ids.repeat(1,(length+text_ids.shape[1]-1)//text_ids.shape[1])[:,:length]
+            matched={**text_cal,"clip":"length-matched-text:"+cal["clip"],"prompt_length":length,
+                "embeddings":torch.cat([model.get_input_embeddings()(repeated),
+                    model.get_input_embeddings()(torch.tensor([cal["answer_ids"]],device=device))],1)}
+            write_json(out/"calibration_control.json",{"video_prompt_tokens":cal["prompt_length"],
+                "matched_text_prompt_tokens":matched["prompt_length"],"short_text_prompt_tokens":text_cal["prompt_length"],
+                "construction":"repeat text-only template token IDs and truncate to visual prompt length; same caption target",
+                "limitation":"length matched; semantics and information content are not matched"})
     write_json(out / "manifest.json", {"spec": spec, "environment": environment(), "clips": provenance,
         "preprocessing_note": "installed fast processor uses BICUBIC when LANCZOS tensor resizing is unavailable; same inputs reused across all conditions",
         "memory_note": "projected visual features/prepared embeddings and model weights are separate from decoder KV; only KV reduction is tested"})
@@ -162,7 +184,12 @@ def run(output):
     gc.collect()
     evaluation = prepared[1:]
     results = {"uncompressed": score(native, evaluation)}
-    factors, _ = factorize_model(view)
+    factors, factor_paths = factorize_model(view,Path("factors/research/gpu")/out.name if device.type=="cuda" else None)
+    if factor_paths:
+        from compression.svd import factor_hash
+        digest,hashes=factor_hash(factor_paths)
+        write_json(out/"factor_provenance.json",{"factor_hash":digest,"file_hashes":hashes,
+            "factor_directory":str(Path("factors/research/gpu")/out.name)})
     spectra = {f"L{i:02d}_{u}": t[1].tolist() for i, kv in factors.items() for u, t in kv.items()}
     candidates = {u: [int(len(s)*f) for f in spec["rank_fractions"]] for u, s in spectra.items()}
     write_json(out / "spectra.json", spectra)
@@ -182,7 +209,10 @@ def run(output):
             lm.set_ranks(ranks)
             results[name] = {**score(lm, evaluation), "ranks": ranks}
             write_json(out / "results_partial.json", results)
-        for mode, calibration in (("text_only", [text_cal]), ("video", [cal])):
+        modes=[("text_only",[text_cal]),("video",[cal])]
+        if length_matched_text:
+            modes.append(("text_length_matched",[matched]))
+        for mode, calibration in modes:
             path = out / f"sensitivity_{mode}.json"
             saved = json.loads(path.read_text()) if path.exists() else {"units": {}}
             if "baseline" not in saved:
@@ -220,4 +250,7 @@ def run(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="results/research/video-smolvlm2")
-    run(parser.parse_args().output)
+    parser.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    parser.add_argument("--length-matched-text",action="store_true")
+    args=parser.parse_args()
+    run(args.output,args.device,args.length_matched_text)

@@ -17,11 +17,8 @@ from runner.environment import load_hf_token
 from runner.llama import factorize_model, candidates_for
 
 
-PROFILES={
-    "qwen05":("Qwen/Qwen2.5-0.5B","060db6499f32faf8b98477b0a26969ef7d8b9987"),
-    "math15":("Qwen/Qwen2.5-Math-1.5B","4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2"),
-    "distill15":("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B","ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562"),
-}
+from research.gpu_specs import SOURCES
+PROFILES={name:pair for name,pair in SOURCES.items() if not name.startswith("llama")}
 
 
 @torch.inference_mode()
@@ -35,7 +32,7 @@ def run(profile):
     torch.backends.cuda.matmul.allow_tf32=False
     torch.backends.cudnn.allow_tf32=False
     model_id,revision=PROFILES[profile]
-    out=Path("results/research/brev-gpu")/profile
+    out=Path("results/research/gpu")/("pilot_"+profile)
     out.mkdir(parents=True,exist_ok=True)
     tok=AutoTokenizer.from_pretrained(model_id,revision=revision)
     docs=load.manifest("calibration_seed0")["documents"][:4]

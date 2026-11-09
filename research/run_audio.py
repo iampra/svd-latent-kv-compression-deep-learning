@@ -59,7 +59,7 @@ def greedy(lm, tokenizer, generation_config, max_tokens=64):
     return tokenizer.decode(generated, skip_special_tokens=True), True
 
 
-def score(lm, samples, processor, generation_config, generate=True):
+def score(lm, samples, processor, generation_config, generate=True, max_tokens=64):
     rows, total_loss, targets = [], 0.0, 0
     for sample in samples:
         lm.bind_audio(sample["encoded"])
@@ -71,7 +71,7 @@ def score(lm, samples, processor, generation_config, generate=True):
         row = {"id": sample["id"], "mean_nll": loss/lp.numel(), "nll_sum": loss,
                "n_tokens": lp.numel(), **parts}
         if generate:
-            text, truncated = greedy(lm, processor.tokenizer, generation_config)
+            text, truncated = greedy(lm, processor.tokenizer, generation_config,max_tokens)
             edits, words = word_edits(sample["text"], text)
             row.update(reference=sample["text"], hypothesis=text, word_edits=edits,
                        reference_words=words, generation_truncated=truncated)
@@ -86,7 +86,11 @@ def score(lm, samples, processor, generation_config, generate=True):
     return result
 
 
-def run(output):
+def run(output, device="cpu", data_config=None):
+    device=torch.device(device)
+    if device.type=="cuda":
+        from research.cuda_runtime import require_cuda
+        device=require_cuda()
     load_hf_token()
     torch.set_num_threads(2)
     torch.manual_seed(0)
@@ -97,6 +101,17 @@ def run(output):
         "budgets": [0.75, 0.5, 0.25], "rank_fractions": [0.25, 0.5, 0.75, 1.0], "generation_max_tokens": 64,
         "scope": "decoder self-attention KV only; cross-attention KV and audio encoder uncompressed",
         "evidence_limit": "real speech fixture, small same-corpus/speaker sample; not official LibriSpeech benchmark"}
+    dataset_file="clean/validation-00000-of-00001.parquet"
+    if device.type=="cuda":
+        spec["device"]=str(device)
+    if data_config:
+        supplied=json.loads(Path(data_config).read_text())
+        spec.update({key:supplied[key] for key in ("dataset","data_revision","calibration_indices","evaluation_indices")})
+        spec.update(data_config_sha256=file_hash(data_config),evidence_limit="fixed selected speech sample; report speaker coverage and scorer explicitly")
+        spec["generation_max_tokens"]=supplied.get("generation_max_tokens",128)
+        dataset_file=supplied["dataset_file"]
+        if set(spec["evaluation_indices"]) & {i for group in spec["calibration_indices"].values() for i in group}:
+            raise ValueError("Speech calibration/evaluation indices overlap")
     path = out / "spec.json"
     if path.exists() and json.loads(path.read_text()) != spec:
         raise ValueError("Run specification changed")
@@ -105,26 +120,37 @@ def run(output):
     processor = WhisperProcessor.from_pretrained(MODEL, revision=REVISION)
     processor.tokenizer.set_prefix_tokens(language="english", task="transcribe", predict_timestamps=False)
     model = WhisperForConditionalGeneration.from_pretrained(MODEL, revision=REVISION,
-        dtype=torch.float32, attn_implementation="eager").eval()
-    data_path = hf_hub_download(DATASET, "clean/validation-00000-of-00001.parquet", repo_type="dataset", revision=DATA_REVISION)
+        dtype=torch.float32, attn_implementation="eager").to(device).eval()
+    data_path = hf_hub_download(spec["dataset"], dataset_file, repo_type="dataset", revision=spec["data_revision"])
+    if data_config and file_hash(data_path)!=supplied["dataset_sha256"]:
+        raise ValueError("Speech data bytes differ from supplied manifest")
     table = pq.read_table(data_path).to_pylist()
     samples = {}
     with torch.inference_mode():
-        for i in range(16):
+        chosen=sorted(set(spec["evaluation_indices"]) | {i for group in spec["calibration_indices"].values() for i in group})
+        for i in chosen:
             item = table[i]
             audio, rate = sf.read(io.BytesIO(item["audio"]["bytes"]), dtype="float32")
             if rate != 16000:
                 raise ValueError("Expected actual 16 kHz recordings")
             features = processor.feature_extractor(audio, sampling_rate=rate, return_tensors="pt").input_features
-            encoded = model.model.encoder(features).last_hidden_state
+            audio_truncated=len(audio)>processor.feature_extractor.n_samples
+            if data_config and supplied.get("require_no_audio_truncation",False) and audio_truncated:
+                raise ValueError("Selected speech exceeds encoder input limit")
+            encoded = model.model.encoder(features.to(device)).last_hidden_state
             ids = torch.tensor(processor.tokenizer(item["text"]).input_ids)
             samples[i] = {"id": str(item["id"]), "text": item["text"], "ids": ids, "encoded": encoded,
-                          "duration_seconds": len(audio)/rate}
+                          "duration_seconds": len(audio)/rate,"audio_input_truncated":audio_truncated,
+                          "speaker":str(item.get("speaker_id",str(item["id"]).split("-")[0]))}
     calibration = {int(seed): [samples[i] for i in idx] for seed, idx in spec["calibration_indices"].items()}
     evaluation = [samples[i] for i in spec["evaluation_indices"]]
+    if data_config and supplied.get("require_disjoint_speakers",False):
+        if {s["speaker"] for group in calibration.values() for s in group} & {s["speaker"] for s in evaluation}:
+            raise ValueError("Speech calibration/evaluation speakers overlap")
     write_json(out / "manifest.json", {"spec": spec, "environment": environment(), "dataset_sha256": file_hash(data_path),
-        "sample_ids": {str(i): {k: s[k] for k in ("id", "duration_seconds")} for i, s in samples.items()},
-        "generation": "fixed English/transcribe/no-timestamps prefix; greedy; stock suppression lists; 64-token cap",
+        "sample_ids": {str(i): {k: s[k] for k in ("id", "duration_seconds", "speaker", "audio_input_truncated")} for i, s in samples.items()},
+        "cache_scope":"persistent cache after teacher transcript prefill; excludes weights/workspaces and generation peak",
+        "generation": f"fixed English/transcribe/no-timestamps prefix; greedy; stock suppression lists; {spec['generation_max_tokens']}-token cap",
         "wer_normalization": "lowercase alphanumeric/apostrophe words; corpus word-edit sum / reference-word sum"})
     def measure(name, lm, ranks=None):
         path = out / "metrics" / f"{name}.json"
@@ -132,7 +158,7 @@ def run(output):
             return json.loads(path.read_text())
         print("Audio evaluation: " + name, flush=True)
         start = time.perf_counter()
-        result = score(lm, evaluation, processor, model.generation_config)
+        result = score(lm, evaluation, processor, model.generation_config,max_tokens=spec["generation_max_tokens"])
         result.update(seconds=time.perf_counter()-start, ranks=ranks)
         if ranks:
             for row, sample in zip(result["per_example"], evaluation):
@@ -145,6 +171,18 @@ def run(output):
     results = {"uncompressed": measure("uncompressed", native)}
     factors = {i: {u: factorize(getattr(l.self_attn, u+"_proj").weight) for u in ("k", "v")}
                for i, l in enumerate(model.model.decoder.layers)}
+    if device.type=="cuda":
+        from compression.svd import factor_hash
+        factor_dir=Path("factors/research/gpu")/out.name
+        factor_dir.mkdir(parents=True,exist_ok=True)
+        paths=[]
+        for i,units in factors.items():
+            for unit,triple in units.items():
+                path=factor_dir/f"L{i:02d}_{unit}.pt"
+                torch.save(dict(zip(("U","S","Vh"),triple)),path)
+                paths.append(path)
+        digest,hashes=factor_hash(paths)
+        write_json(out/"factor_provenance.json",{"factor_directory":str(factor_dir),"factor_hash":digest,"file_hashes":hashes})
     candidates = {f"L{i:02d}_{u}": [int(len(t[1])*f) for f in spec["rank_fractions"]]
                   for i, kv in factors.items() for u, t in kv.items()}
     spectra = {f"L{i:02d}_{u}": t[1].tolist() for i, kv in factors.items() for u, t in kv.items()}
@@ -190,11 +228,14 @@ def run(output):
     finally:
         lm.close()
     write_json(out / "results.json", results)
-    write_json(out / "completion.json", {"status": "completed_cpu_speech_pilot", "full_protocol_complete": False})
+    write_json(out / "completion.json", {"status": f"completed_{device.type}_speech_study", "full_protocol_complete": False,"device":str(device)})
     print("Audio pilot complete", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="results/research/audio-whisper-tiny")
-    run(parser.parse_args().output)
+    parser.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    parser.add_argument("--data-config")
+    args=parser.parse_args()
+    run(args.output,args.device,args.data_config)

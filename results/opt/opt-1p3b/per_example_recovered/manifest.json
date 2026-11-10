@@ -1,0 +1,194 @@
+{
+  "tag": "opt-1p3b",
+  "source_directory": "/home/iec/users/yash/personal/svd-latent-kv-compression-deep-learning/results/opt/opt-1p3b/per_example",
+  "conditions": {
+    "energy_b25": {
+      "source_sha256": "9b8d7e42bfb89348c6c821ff9f1a91acc0fa924c190f396bdfc826a908a9d4db",
+      "gzip_sha256": "85d0b49bd44f01ef634b9d7029beae26ebcad0b0ac43ae648c3eb1db37e181de",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "energy_b50": {
+      "source_sha256": "05d41d692f0dbe3c8ab35f20e861882c0d83e4bc660257d3a62b0e801e758853",
+      "gzip_sha256": "d37c99d8cac464c5898b47e3552a6c96a67f9585682bc5fe868fc519b48225e0",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "energy_b75": {
+      "source_sha256": "072576327e730dffcb613df320f8503f0fd0e7b44b9df89ff6e3ce6e16fd97b2",
+      "gzip_sha256": "fa534c2e97cdb25f47f40d1504ce6fdecf77fee6ca05d76efe1b9efa89614735",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "full_rank": {
+      "source_sha256": "363cba96013e7f5078fb0e63c2b67afc826a39c852fe857ab67c351c6a9d8f82",
+      "gzip_sha256": "c16a0d2fb6d539cbf93d992ea0522300e2b0b15f7d1440c86c4a9d3c1a1ee45d",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b25_seed0": {
+      "source_sha256": "d41a06df51daea67c911b2f59bedd1c89589dfcf8950fa1660029b204600af45",
+      "gzip_sha256": "d28deeaf412775409727fa7230df340807e22ace978fb6e9a9f58ebfd9358fc5",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b25_seed1": {
+      "source_sha256": "5090a855d7f6b939231f3ca073ecfe57301afc1a37ea51848d8e5b7aacbc7e90",
+      "gzip_sha256": "294cb6c975d1ae462983b2fd8ee4188c727bba6ca985cf85fe98e5065fac5e04",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b25_seed2": {
+      "source_sha256": "10d48b80e0e7911d39510daaba3913ccf639e543bf15354637dffc70836f0ffe",
+      "gzip_sha256": "647ee2676e371e8da36dc97cb0b5e017221e70b306e495eaab29c4f95717b885",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b50_seed0": {
+      "source_sha256": "3c16bb3b7504f009e7718505b53bdf68a9ba4714e7a3cb21cf51828cacdf4f8f",
+      "gzip_sha256": "0fbb2d4d78f512f12fd9a44293663261b0c3970bc57145505894777bbf119383",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b50_seed1": {
+      "source_sha256": "ba052ec043f2e395d93c5c348cd6a54d82b92b43496b1f6742ecfdf6c44b375d",
+      "gzip_sha256": "bbf6b98d759446147e50d1bc62b5f9e6f4a7252a8cd70d219a45315942a2524e",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b50_seed2": {
+      "source_sha256": "95a0001e1fb34c90851f93e29df6175971222f0cc1e78915bbb6e5eefa0161de",
+      "gzip_sha256": "8ac6c574b4e4779760a7b9249d52a97990c596f8bc22c2e96039004db3af2da6",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b75_seed0": {
+      "source_sha256": "5dd816c36b5f81f02db6015c04744bc247130e82560c0f6064ef1b2826d6f952",
+      "gzip_sha256": "e995f02ced5507af24599406a7f5bea343fbee8c112723585f20157c92024287",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b75_seed1": {
+      "source_sha256": "3f36abe663904578490adc68c94e93decf5b6ce8b54928fcfc186fd92fef3fd7",
+      "gzip_sha256": "f30b6c4c712b2754b46d7b878cf7d7a4c01f380fae05d7b5a679ace471867692",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "loss_b75_seed2": {
+      "source_sha256": "5948f22654054e2a40d6237310630df51406c9e5f22badbbf923a2d104aad46a",
+      "gzip_sha256": "876f5d9e785b1ba6f07ca40ff32242c70ac7ca4329abc8bc319c10773e9ec7c5",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "uncompressed": {
+      "source_sha256": "1027d02d5d048b7223c65825d455a70b2526b9fb4f92f7ed284d2ae1cb8b24ed",
+      "gzip_sha256": "b860012aed07010d37cfae0690087961dfbaadfb4920b8b3caa4794af4e0b2ef",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "uniform_b25": {
+      "source_sha256": "3b64652c829401f46dfff1c91ec3b75943483d4a5ee38b2217d9cab4d4ac078d",
+      "gzip_sha256": "1844b392a243d7be4c828086ac6f50c993f0fc810cd442c5c013b7acc7bfd547",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "uniform_b50": {
+      "source_sha256": "397d7845b42dc7945d6053206f3f449e5e843a9a344dae67527531a89f7f562d",
+      "gzip_sha256": "cd741f212bcbd09cc32333107dc2f66a93c1b5860a9b8c0c583b405aeb996ee7",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    },
+    "uniform_b75": {
+      "source_sha256": "a2844a810a3db2d44c093fbdb2a5c71f77a8d86f24b47714ee3388e63a0f65bd",
+      "gzip_sha256": "68129cb7cebd6ce5077abd65b1a8ae8d40eb9a25ca02f29a27a1fea273fd1a48",
+      "rows": 4494,
+      "checks": {
+        "ppl_vs_summary": true,
+        "tokens_vs_metrics": true,
+        "piqa_vs_metrics": true,
+        "arc_vs_metrics": true
+      }
+    }
+  },
+  "provenance": "Original ignored per_example dumps from the teammate's GPU run on the same host; each reproduces tracked summary PPL and metrics accuracy exactly. Recovered, not rerun."
+}

@@ -144,6 +144,27 @@ activation/multimodal and base Qwen1.5 where feasible; reserve a bounded share f
 reasoning and reporting based on measured forecasts and the handoff's priorities.
 Record scheduling changes. Do not let one unsupported job block independent work.
 
+Maintain this complete pending-work checklist in `status.json`, assigning every
+item `complete`, `partial`, `blocked`, or `deferred`, with evidence or a reason:
+
+| Priority | Pending work | What the result would establish |
+|---|---|---|
+| Core | Complete Math-1.5B and DeepSeek-distill-1.5B full three-seed text studies | Whether pilot allocation effects survive full calibration, held-out loss and tasks |
+| Core | GPU memory probes for Qwen0.5B, Math and distill | Whether KV savings reduce actual allocated/reserved memory and affect latency |
+| High | Longer, three-draw Math and distill reasoning studies | Whether likelihood findings translate to capped exact-answer generation |
+| High | Activation-weighted comparisons for Math and distill | Whether changing the SVD basis matters beyond choosing ranks |
+| High | Multi-speaker Whisper and length-matched SmolVLM video control | Whether narrow fixture effects generalize; video remains teacher preservation |
+| Conditional | Held-out Qwen1.5B and capacity-compatible extended studies | Architecture/scale robustness; Qwen3 FP32 remains blocked on this 12 GB host |
+| Already satisfied | Full Qwen0.5B and imported OPT-2.7B | Audit and cite, but do not accidentally rerun as fresh evidence |
+| External | Matched published/quantized baseline; native DeepSeek MLA; labeled video QA | Needed for competitive, native-MLA or true video-QA claims; implement if feasible or give explicit dependency |
+| People | Independent person reproduces evidence; accountable human checks sources, claims and submission | Separate scientific validation; an automated agent cannot self-certify either |
+| Release | Final audit, whole-project story/tables, archive verification and push | A traceable submission package reflecting every completed and incomplete study |
+
+The complete IDs and dependencies live in `configs/research/gpu/suite.json` and
+the status ledger in `GPU_AGENT_HANDOFF.md`. Do not count the GPU benchmark as one
+of these scientific experiments. Report a task as deferred when the runtime
+window ends, with its exact dependency and how it affects the paper's claims.
+
 On 12 GB, explicitly exclude FP32 Qwen3 (already OOM); do not quantize it and call
 that the same experiment. Imported OPT-2.7B satisfies its historical study: avoid
 an accidental repeat. Skip already audited Qwen0.5 results. Gated Llama remains
@@ -177,6 +198,7 @@ Maintain these session artifacts as work proceeds, not only at the end:
 | `DECISIONS.md` | Hypothesis, options, acceptance/rejection evidence, chosen path, restart break-even, amendments and uncertainties |
 | `EXECUTION.md` | What the chosen path actually ran, per-job source/config/runtime, audits, actual runtimes, completed/partial/blocked reasons |
 | `SUMMARY.md` + `status.json` | Results, chosen backend, complete/partial/blocked job IDs, cutoff/stop reason, what remains, exact continuation commands |
+| `CONTRIBUTIONS.md` | Evidence-based role and artifact attribution by person/agent, unresolved authorship questions, source of each GPU result |
 
 Update the whole-project report, evidence index, snapshot, research story and
 experiment ledger as directed by the primary handoff. Explain scientific results
@@ -185,6 +207,10 @@ conditional benchmark gains from demonstrated end-to-end gains; do not multiply
 microbenchmark speedups into a completion claim. Plot measured throughput/VRAM
 and quality agreement where informative, retaining underlying data. State when
 an optimization hypothesis failed, and why the evidence supports that conclusion.
+Do not infer who personally wrote code from a Git author field or who ran an
+experiment from a shared branch. Mark AI-assisted code/reports and imported
+teammate evidence distinctly; ask human contributors to confirm any manuscript
+author-contribution statement before submission.
 
 Audit each completed job. Preserve partial checkpoints separately and label them;
 never generate a completion marker merely to satisfy the queue. Commit source,

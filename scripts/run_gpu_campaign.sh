@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# OPTIONAL, LOCAL-HOST ONLY. The intended host is the Brev L40S instance, which uses the
+# original command: bash scripts/run_pending_gpu.sh --run --groups all --max-hours <approved>
+# (see GPU_AGENT_HANDOFF.md). Nothing in configs/ or the original scripts depends on this file.
+#
 # Local 12 GB RTX 3080 Ti campaign (November 9 handoff): run the frozen GPU suite in
 # phases so one failed or over-long group does not block the rest. Each phase is a
 # separate run_pending_gpu.sh invocation bounded by its own cap and by an absolute

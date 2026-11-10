@@ -6,32 +6,75 @@ The submission deadline supplied by the user is **November 20, 2026**.
 
 ## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
 
-A first GPU session ran on the user's local Linux host (not the L40S described
-below): **NVIDIA RTX 3080 Ti, 12 GB (11.64 GiB usable), 62 GB RAM, driver
-570.211.01, Torch 2.10.0+cu128, Python 3.12.7**. Only fully completed and audited
-work was committed. Everything below "Pending" still has to be run or written.
+### Target environment is unchanged: the Brev L40S instance
+
+The intended execution host is still the one this handoff was written for: a
+**Brev (MassedCompute) instance with one L40S 48 GB GPU, ~72 GB RAM, 12 CPUs,
+625 GB SSD**, selected at the historical $1.06/hour no-stop/start offer (see
+`research/BREV_GPU_PLAN.md`; confirm current price/terms, credits and an
+operator-approved budget before provisioning; never change billing or provision
+extra machines). **No configuration or existing script was changed for the
+local session:** `configs/research/gpu/*.json`, `suite.json`,
+`scripts/setup_brev_gpu.sh`, `scripts/pilot_brev_gpu.sh`,
+`scripts/run_pending_gpu.sh` and all pre-existing Python are byte-identical to
+the November 9 handoff commit (`20296eb`). The only additions are two reporting
+modules (`research/opt_paired.py`, `research/report_supplement.py`) and an
+optional local helper (`scripts/run_gpu_campaign.sh`).
+
+Original commands for the Brev instance (unchanged; details in the sections
+below this ledger):
+
+```bash
+git clone --branch research/kv-compression-reasoning-multimodal \
+  https://github.com/iampra/svd-latent-kv-compression-deep-learning.git
+cd svd-latent-kv-compression-deep-learning
+git fetch origin && git status --short && git rev-parse HEAD
+nvidia-smi
+bash scripts/setup_brev_gpu.sh            # GPU_PYTHON=python3.12 ... if python3 is unsupported
+bash scripts/run_pending_gpu.sh --groups all                     # plan only
+tmux new -s kv-gpu
+bash scripts/run_pending_gpu.sh --run --groups all --max-hours <approved hours>
+# (optional single pilot: bash scripts/pilot_brev_gpu.sh qwen05)
+.venv-brev/bin/python -m research.project_report
+.venv-brev/bin/python -m research.gpu_archive --output /home/ubuntu/workspace/kv-gpu-results.tar.gz
+# copy archive + .sha256 back, verify with research.gpu_archive --verify, then delete the instance
+```
+
+On the L40S, the committed GPU outputs below are recognised by the queue's
+artifact audit and skipped; everything else runs. `pilot_qwen3`/`full_qwen3`
+should fit there (FP32 Qwen2.5-3B needs ~12.4 GB of weights). Profile actual
+throughput with the pilots rather than reusing the 3080 Ti timings.
+
+### What actually ran instead (one-off local session)
+
+No Brev instance was provisioned. On November 9-10 the user ran a first GPU
+session on their own Linux host (`Fumetsu`): **NVIDIA RTX 3080 Ti, 12 GB
+(11.64 GiB usable), 62 GB RAM, driver 570.211.01, Torch 2.10.0+cu128, Python
+3.12.7**. Outputs record that hardware in `pilot.json`/`execution.json`/
+`manifest.json`; label them as RTX 3080 Ti evidence, not L40S evidence. Only
+fully completed and audited work was committed.
 
 ### Done and committed on this branch
 
 | Item | Evidence | Notes |
 |---|---|---|
-| Teammate's **completed OPT-2.7B** FP16 GPU run (3 seeds, 17 conditions, WT2/PIQA/ARC) | `results/opt/opt-2p7b/`, merge commit `ec47c41` | The branch previously held only a mid-run snapshot (`52e3e5a`). Imported from the `yash` branch (`1e0d1b4`), same protocol as `configs/research/gpu/opt27.json`; **not rerun here**. Treat the suite's `opt27` job as satisfied by imported evidence, and say so; do not describe it as an independent rerun. |
+| Teammate's **completed OPT-2.7B** FP16 GPU run (3 seeds, 17 conditions, WT2/PIQA/ARC) | `results/opt/opt-2p7b/`, merge commit `ec47c41` | The branch previously held only a mid-run snapshot (`52e3e5a`). Imported from the `yash` branch (`1e0d1b4`), same protocol as `configs/research/gpu/opt27.json`; **not rerun here**. Treat the suite's `opt27` job as satisfied by imported evidence and say so; it is not an independent rerun. (The queue will still try `opt27` on a new host because its output directory differs; skip it or label any rerun as a repeat.) |
 | **Recovered OPT-1.3B/2.7B per-example evidence** | `results/opt/opt-{1p3b,2p7b}/per_example_recovered/` (+ `manifest.json`) | The ignored `per_example/` dumps still existed on the teammate's host. All 34 conditions reproduce tracked summary PPL and metrics accuracy exactly before import. Earlier docs calling these "missing" are now out of date. |
 | Paired OPT contrasts and OPT report supplement | `research/opt_paired.py`, `research/report_supplement.py`, `results/research/analysis/opt_paired_contrasts.{csv,json}`, `results/research/project-report/OPT_SUPPLEMENT.md`, `.../figures/opt_*.png`, `.../opt_*.csv` | Conditional descriptive paired bootstrap (`research.common.paired_interval`). Key: OPT-1.3B loss beats energy at 50% on WT2/PIQA/ARC in every seed; OPT-2.7B loss loses to energy at 25% on every task and seed (additive surrogate under-predicts joint damage ~7-10x). |
-| CUDA setup + tests | `results/research/gpu/setup-tests.log`, `environment-packages.txt` | **99 passed, 0 skipped** on CUDA. |
-| Pilots `pilot_qwen05`, `pilot_math15`, `pilot_distill15`, `pilot_qwen15` | `results/research/gpu/pilot_*/` | All numerical gates passed. Forecast full three-seed calibration: qwen05 3.0 h; math15/distill15/qwen15 ~8.1 h each (unthrottled). Peak allocated ~3.1 GB (0.5B) and ~7.1-8.0 GB (1.5B). |
-| `pilot_qwen3` (**failed, final**) | `results/research/gpu/pilot_qwen3/`, `session/pilot_qwen3.log` | CUDA OOM loading FP32 Qwen2.5-3B (11.25 of 11.64 GiB). Hardware limit on a 12 GB GPU; do not quantize or substitute. Needs a >=24 GB GPU. `full_qwen3` is therefore not run. |
-| **`full_qwen05` complete**, passes `research.gpu_audit.audit_job` | `results/research/gpu/full_qwen05/`, commit `a509af4` | 128 C4 docs x seeds 0/1/2, eighth-step grid, 18 conditions, all 292 WT2 windows, 1838 PIQA, 2376 ARC. PPL/native: loss 1.23-1.25x vs energy 2.67x (75%), 4.1-4.4x vs 211x (50%), 82-93x vs 290x (25%); loss beats energy at every budget/seed but does not preserve native quality; FP16 storage ~lossless. |
-| Phased launcher | `scripts/run_gpu_campaign.sh` | Runs the frozen suite in phases (core+systems, activation+multimodal, text_extended, reasoning), each bounded by a cap and an absolute stop time (`GPU_STOP_AT`, default 2026-11-18T23:00Z). |
+| CUDA setup + tests (3080 Ti) | `results/research/gpu/setup-tests.log`, `environment-packages.txt` | **99 passed, 0 skipped** on CUDA. A new host must rerun and record its own. |
+| Pilots `pilot_qwen05`, `pilot_math15`, `pilot_distill15`, `pilot_qwen15` (3080 Ti) | `results/research/gpu/pilot_*/` | All numerical gates passed. Forecast three-seed calibration on the 3080 Ti: qwen05 3.0 h; math15/distill15/qwen15 ~8.1 h each (unthrottled). Peak allocated ~3.1 GB (0.5B), ~7.1-8.0 GB (1.5B). |
+| `pilot_qwen3` (**failed on 12 GB**) | `results/research/gpu/pilot_qwen3/` (no `pilot.json`), `session/pilot_qwen3.log` | CUDA OOM loading FP32 Qwen2.5-3B (11.25 of 11.64 GiB). Hardware limit of the 3080 Ti, not a code failure; do not quantize or substitute. Rerun on the L40S. |
+| **`full_qwen05` complete** (3080 Ti), passes `research.gpu_audit.audit_job` | `results/research/gpu/full_qwen05/`, commit `a509af4` | 128 C4 docs x seeds 0/1/2, eighth-step grid, 18 conditions, all 292 WT2 windows, 1838 PIQA, 2376 ARC. PPL/native: loss 1.23-1.25x vs energy 2.67x (75%), 4.1-4.4x vs 211x (50%), 82-93x vs 290x (25%); loss beats energy at every budget/seed but does not preserve native quality; FP16 storage ~lossless. |
+| Optional local phased launcher | `scripts/run_gpu_campaign.sh` | Written for the 12 GB local host only: runs the suite in phases (core+systems, activation+multimodal, text_extended, reasoning) with per-phase caps and an absolute stop time (`GPU_STOP_AT`, default 2026-11-18T23:00Z). Not needed on the L40S; the original `run_pending_gpu.sh --groups all` remains the primary command. |
 
-### Stopped at handoff (NOT committed; partial evidence)
+### Stopped at handoff (NOT committed; partial evidence, local host only)
 
 **Nothing is running.** All GPU work was stopped on November 10, 2026 at about
-19:35 UTC at the user's request, to hand off and so the overheating GPU (see
-"Host lessons") can be checked.
+19:35 UTC at the user's request, to hand off and so the overheating local GPU
+(see "Local host lessons") can be checked.
 
-* `full_math15` is **partial**, stopped mid-calibration. On disk (untracked, on
-  host `Fumetsu` only), under `results/research/gpu/full_math15/`:
+* `full_math15` is **partial** on the local host `Fumetsu` only (untracked),
+  under `results/research/gpu/full_math15/`:
   - done: SVD factors (`factors/research/gpu/full_math15/`, ignored), numerical
     gate (`verification.json`), runtime forecast (`gpu_forecast.json`, passed),
     and metrics for uncompressed, half_storage, full_rank, uniform_b75/50/25 and
@@ -39,58 +82,54 @@ work was committed. Everything below "Pending" still has to be run or written.
   - partial: seed-0 sensitivity sweep, 412 checkpointed trial rows over 52 units
     (`sensitivity_seed0.json`, rewritten after every trial);
   - not started: seeds 1 and 2, the nine loss-aware conditions, `results.json`,
-    `completion.json`.
-  - log: `results/research/gpu/session/full_math15.log` (untracked).
-* **To continue on the same host** (fix the cooling first): run the launcher
-  unchanged. The queue skips audited jobs, validates the `execution.json`
-  resume receipt and continues seed 0 from its checkpoint, then the rest of
-  the campaign:
+    `completion.json`; log `results/research/gpu/session/full_math15.log`.
+* **On the Brev instance (or any other host):** `full_math15` starts fresh from
+  the same config. Never copy a partial directory between hosts or source versions.
+* **Only if continuing on the same local host** (fix the cooling first): run the
+  local launcher unchanged; the queue skips audited jobs, validates the
+  `execution.json` resume receipt and continues seed 0 from its checkpoint:
   ```bash
-  cd ~/users/yash/personal/kv-research   # this worktree
+  cd ~/users/yash/personal/kv-research   # local worktree on Fumetsu
   nvidia-smi --query-gpu=temperature.gpu,clocks.sm,fan.speed --format=csv
   nohup setsid bash scripts/run_gpu_campaign.sh >> logs/gpu_campaign.log 2>&1 &
   ```
-  Measured remaining time for `full_math15`: ~12 h calibration + ~2 h loss
-  evaluations at the throttled ~56 s/trial; roughly half that if cooling is fixed.
-  The resume receipt hashes every tracked `*.py`: do not edit tracked Python
-  before `full_math15` (and any later partial job) completes, or it will refuse
-  to resume. If code must change, preserve the partial directory, document an
-  amendment and use a new output/config.
-* **On a different host:** start `full_math15` fresh from the same config. Never
-  copy a partial directory between hosts or source versions.
-* **Stopping the queue correctly:** send SIGINT to the queue process
-  (`kill -INT <queue pid>`); its handler terminates the job's process group,
-  writes `state.json` and removes `queue.lock`. A plain SIGTERM/`pkill` kills
-  the queue without cleanup: that happened in this session, leaving an orphaned
-  `research.run_text` worker, a stale `queue.lock` and a stale "running" state.
-  These were resolved by stopping the worker's process group and removing the lock
-  only after confirming its recorded PID was dead. Stop the wrapper
-  (`scripts/run_gpu_campaign.sh`) first so it does not start the next phase.
+  Measured remaining time there: ~12 h calibration + ~2 h loss evaluations at the
+  throttled ~56 s/trial; roughly half if cooling is fixed. The resume receipt
+  hashes every tracked `*.py`: do not edit tracked Python before a partial job
+  completes, or it will refuse to resume. If code must change, preserve the
+  partial directory, document an amendment and use a new output/config.
+* **Stopping the queue correctly (any host):** stop the wrapper first if one is
+  used, then send SIGINT to the queue (`kill -INT <queue pid>`); its handler
+  terminates the job's process group, writes `state.json` and removes
+  `queue.lock`. A plain SIGTERM/`pkill` kills the queue without cleanup: that
+  happened in this session, leaving an orphaned `research.run_text` worker, a
+  stale `queue.lock` and a stale "running" state, resolved by stopping the
+  worker's process group and removing the lock only after confirming its
+  recorded PID was dead.
 * Before starting work, check: `cat results/research/gpu/session/state.json;
-  tail logs/gpu_campaign.log; ps -ef | grep -E "gpu_queue|run_gpu_campaign|research.run_"`.
-  Never run two queues against one output tree, and never delete `queue.lock`
-  while its PID is alive.
+  ps -ef | grep -E "gpu_queue|run_gpu_campaign|research.run_"`. Never run two
+  queues against one output tree, and never delete `queue.lock` while its PID is alive.
 * `results/research/project-report/{REPORT.md,evidence_index.json,status.json}`
   are rewritten by the queue at the end of every invocation. The committed copies
   predate the GPU work; regenerate them only after the final runs finish.
 
 ### Pending: executable jobs not yet completed
 
-| Job(s) | Depends on | Estimate on the 12 GB host |
-|---|---|---|
-| `full_math15` (partial, resumable on same host) | `pilot_math15` (done) | ~14 h remaining throttled; ~7 h unthrottled |
-| `full_distill15` | `pilot_distill15` (done) | ~24 h throttled; ~11-13 h unthrottled |
-| `memory_qwen05`, `memory_math15`, `memory_distill15` | matching `full_*` | ~2 h total |
-| `activation_math15`, `activation_distill15` | `full_math15`, `full_distill15` | ~6 h each (estimate, not measured) |
-| `audio_manifest`, `audio_multispeaker`, `video_length_control` | none | ~3-4 h (estimate) |
-| `full_qwen15` | `pilot_qwen15` (done) | ~28 h throttled, ~13 h unthrottled |
-| `reasoning_math15`, `reasoning_distill15` | `full_math15`, `full_distill15` | 1,800 generations each, up to 2,048 tokens; very roughly 30-160 h total. Checkpointed per sample: report a budget stop as partial, never as accuracy. |
-| `full_qwen3` | `pilot_qwen3` | **Not runnable on 12 GB.** Needs a larger GPU. |
-| `opt27` | none | Satisfied by imported evidence (see Done). Rerun only on a different, independent setup and label it as such. |
-| `full_llama1`, `full_llama3` (gated, optional) | approved access | Not attempted. |
+Estimates are from the local RTX 3080 Ti (pilot-measured where stated, otherwise
+rough). On the L40S, measure with the pilots first; do not assume these numbers.
 
-Command: `nohup setsid bash scripts/run_gpu_campaign.sh >> logs/gpu_campaign.log 2>&1 &`
-(or `bash scripts/run_pending_gpu.sh --run --groups <groups> --max-hours <h>`).
+| Job(s) | Depends on | Status / estimate (3080 Ti) |
+|---|---|---|
+| `full_math15` | `pilot_math15` (done) | Partial on local host only; ~14 h remaining throttled, ~7 h unthrottled. Fresh on a new host: ~11-13 h unthrottled. |
+| `full_distill15` | `pilot_distill15` (done) | Not started. ~24 h throttled; ~11-13 h unthrottled. |
+| `memory_qwen05`, `memory_math15`, `memory_distill15` | matching `full_*` | Not started. ~2 h total. |
+| `activation_math15`, `activation_distill15` | `full_math15`, `full_distill15` | Not started. ~6 h each (rough). |
+| `audio_manifest`, `audio_multispeaker`, `video_length_control` | none | Not started. ~3-4 h (rough). |
+| `full_qwen15` | `pilot_qwen15` (done) | Not started. ~28 h throttled, ~13 h unthrottled. |
+| `pilot_qwen3`, `full_qwen3` | - | **Needs the L40S (or another >=24 GB GPU).** Failed on 12 GB by design. |
+| `reasoning_math15`, `reasoning_distill15` | `full_math15`, `full_distill15` | Not started. 1,800 generations each, up to 2,048 tokens; very roughly 30-160 h total on the 3080 Ti. Checkpointed per sample: report a budget stop as partial, never as accuracy. |
+| `opt27` | none | Satisfied by imported evidence (see Done). |
+| `full_llama1`, `full_llama3` (gated, optional) | approved access | Not attempted. |
 
 ### Pending: agent and human tasks (unchanged, none started)
 
@@ -111,53 +150,55 @@ open. Report them as open; do not mark them complete.
 4. Write the final hypothesis-first narrative (section "Build and finish the
    report" below) and update `research/RESULTS_SNAPSHOT.md`,
    `research/RESEARCH_STORY.md` and `research/EXPERIMENTS.md`, which still say
-   OPT-2.7B is partial and per-example OPT evidence is missing.
-5. Push this branch. The first session had no GitHub credentials on the host;
-   the user pushes, or runs `gh auth login` first.
+   OPT-2.7B is partial and per-example OPT evidence is missing. Keep RTX 3080 Ti
+   and L40S results labeled by hardware; do not pool their timings.
+5. On the Brev instance: archive with `research.gpu_archive`, copy the archive
+   and `.sha256` back, verify, integrate without overwriting existing evidence,
+   push, and only then delete the instance (section "Export, verify, push, then
+   delete" below). The local session had no GitHub credentials; push from a
+   machine that has them (or `gh auth login` first).
 
 ### Next agent: step-by-step
 
-1. **Check the hardware.** On the local host, confirm the GPU fan works
-   (it read 0% at 92-93 C under load). Do not run multi-day jobs at the thermal
-   limit unattended. Record the post-fix temperature/clock in the report.
-2. **Check state.** Nothing should be running; verify with the commands above.
-   `git status` should show only the untracked partial `full_math15` outputs.
-3. **Re-run the setup tests** (`.venv-brev/bin/python -m pytest tests -q`) if the
-   environment or driver changed; CUDA tests must run, not skip.
-4. **Resume the campaign** with `scripts/run_gpu_campaign.sh`. Adjust
-   `GPU_STOP_AT` (default 2026-11-18T23:00Z) so reporting time remains before
-   November 20. Phase order: core+systems, activation+multimodal,
-   text_extended (qwen15; qwen3 will fail its pilot on 12 GB by design),
-   reasoning.
-5. **After each job finishes**, run `research.gpu_audit.audit_job` on it and
-   commit only audited, complete job directories plus their session logs.
-   Inspect `verification.json`, forecasts and any failure log; stop and diagnose
-   a failed gate rather than raising tolerances.
-6. **If the deadline approaches**, stop the queue with SIGINT, keep partial
-   outputs uncommitted (or clearly labeled partial in the report, never as final
-   accuracy), and move to reporting.
-7. **Report and release**: follow "Pending: reporting and release" above, then
-   the full instructions under "Build and finish the report" below.
+**Default path: Brev L40S instance**
 
-### Host-specific lessons from the first session
+1. Confirm credits, current price/terms and an operator-approved hour budget;
+   provision only the approved instance (see `research/BREV_GPU_PLAN.md`).
+2. Clone the branch and run `bash scripts/setup_brev_gpu.sh`; CUDA tests must run,
+   not skip. Review `setup-tests.log` and `nvidia-smi`.
+3. `bash scripts/run_pending_gpu.sh --groups all` (plan), then run with
+   `--max-hours <approved>` inside tmux. Committed `pilot_*` and `full_qwen05`
+   outputs are skipped by the audit; `pilot_qwen3`, `full_math15`, etc. run fresh.
+   Skip or relabel `opt27` (already satisfied by imported evidence).
+4. Audit and commit each completed job; then report, archive, verify, push and
+   delete the instance as listed above.
+
+**Alternative path: the user's local RTX 3080 Ti host (`Fumetsu`)**
+
+1. Fix and verify the GPU cooling first (fan read 0% at 92-93 C under load).
+2. Check that nothing is running; `git status` should show only the untracked
+   partial `full_math15` outputs.
+3. Resume with `scripts/run_gpu_campaign.sh` (adjust `GPU_STOP_AT` so reporting
+   time remains before November 20). `qwen3` cannot run here.
+4. Audit/commit completed jobs; if the deadline approaches, stop with SIGINT,
+   keep partial outputs uncommitted (or clearly labeled partial in the report),
+   and move to reporting.
+
+### Local host lessons (RTX 3080 Ti session only; not needed on Brev)
 
 * **Thermal slowdown:** the 3080 Ti ran at 92-93 C with the SM clock pinned at
-  600 MHz (`SW Thermal Slowdown: Active`) and `fan.speed` reporting 0%. That
-  roughly halved throughput (e.g. ~60 s per Math calibration trial vs ~25 s
-  forecast). Check `nvidia-smi --query-gpu=temperature.gpu,clocks.sm,fan.speed
-  --format=csv` before long runs; the cooling must be fixed physically. Timing
-  numbers from throttled runs are not representative latency measurements.
+  600 MHz (`SW Thermal Slowdown: Active`) and `fan.speed` reporting 0%, roughly
+  halving throughput (~56-60 s per Math calibration trial vs ~25 s forecast).
+  The cooling must be fixed physically. Timings from throttled runs are not
+  representative latency measurements.
 * **Python:** the default `python3` was 3.14 and `/usr/bin/python3.12` lacked
-  `ensurepip`. Use `GPU_PYTHON=/home/iec/anaconda3/bin/python3.12 bash scripts/setup_brev_gpu.sh`.
-* **Network:** IPv6 is broken and some CDN edges stall. pip can hang on
-  `av==19.0.2`; download the wheel with `curl -4` (verify its PyPI SHA256) and
-  install it into `.venv-brev` first. Set `HF_HUB_DISABLE_XET=1` (the launcher
-  does) because the Xet downloader stalled; plain HTTP works over IPv4.
-* **Resume receipts hash every tracked `*.py`.** Editing any tracked Python file
-  while a job is partial makes that job refuse to resume. Add new modules or wait
-  until jobs finish before editing existing ones.
-* No tmux on this host; the launcher runs under `nohup setsid`, which survives
-  SSH/VS Code disconnects.
+  `ensurepip`; used `GPU_PYTHON=/home/iec/anaconda3/bin/python3.12 bash scripts/setup_brev_gpu.sh`.
+* **Network:** IPv6 was broken and some CDN edges stalled. pip hung on
+  `av==19.0.2`; the wheel was downloaded with `curl -4` (PyPI SHA256 verified) and
+  installed into `.venv-brev` first. `HF_HUB_DISABLE_XET=1` was needed (the local
+  launcher sets it) because the Xet downloader stalled.
+* **Resume receipts hash every tracked `*.py`** (true on any host).
+* No tmux on this host; the local launcher runs under `nohup setsid`.
 
 ## Objective and operating constraints
 

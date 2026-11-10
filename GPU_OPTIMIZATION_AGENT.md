@@ -15,6 +15,18 @@ do not provision hardware, change billing, change hardware settings, or require
 a hardware diagnosis as the task's objective. Software cannot guarantee a
 temperature reduction. Use telemetry to explain throughput and stop conditions.
 
+All GPU commands, including benchmarks and resumed Math, must be launched
+through `scripts/gpu_guard.py` from this branch, using a fresh telemetry log.
+The wrapper refuses a hot start, interrupts its own managed process at 90 C
+immediately or at 85 C on two consecutive 10-second samples, and fails closed
+when temperature readings fail. It never restarts automatically. The 85 C
+threshold is a conservative project stop setting below NVIDIA's 93 C reference
+maximum; it is not an assurance that every GPU component is cool. Do not raise
+the threshold to obtain more throughput. If a trip occurs, preserve checkpoints,
+inspect for remaining queue/worker processes, report the stop and hand control
+back to the GPU owner before any further sustained run. Do not ignore the stop
+or loop until a run finally completes.
+
 Use the existing operator-approved runtime window. Read it from the operator's
 instructions or recorded session configuration. If none exists, obtain only that
 missing bound before long GPU work; do not invent unlimited access or a paid
@@ -67,6 +79,24 @@ Pin decisions before inspecting scientific outcomes. Preserve raw failed attempt
 ## 2. Profile and benchmark
 
 Run the relevant tests on CUDA; CPU-only skips do not validate this GPU path.
+First run `tests/llama/test_gpu_guard.py` and a guarded, short test command. For
+example, from the chosen worktree with `KV_GPU_PYTHON` pointing to its CUDA venv:
+
+```bash
+"$KV_GPU_PYTHON" scripts/gpu_guard.py \
+  --log results/research/throughput/guard-math-benchmark.csv -- \
+  "$KV_GPU_PYTHON" -m research.benchmark_calibration \
+  --config configs/research/gpu/full_math15.json \
+  --factors "$KV_MATH_FACTORS" --documents 8 --repeats 5 \
+  --batch-sizes 1 2 --output results/research/throughput/math15-batch-pilot
+```
+
+Use a new log and output directory for each attempt. For a production queue,
+wrap the queue's Python process directly (`... -m research.gpu_queue --run ...`)
+so its SIGINT handler can terminate the active job group and checkpoint. To
+resume Math in the original checkout, run the guard by absolute path from the
+new worktree while keeping the working directory and Python of the original
+checkout; its source receipt stays unchanged. Never run two GPU workers at once.
 Run the existing Math benchmark with batch sizes 1 and 2. Repeat with the order
 reversed in a fresh output directory. Use the same documents, factors, ranks,
 FP32/TF32-off setting, chunk size and scoring semantics for each comparison.

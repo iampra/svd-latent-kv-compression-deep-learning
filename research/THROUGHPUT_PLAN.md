@@ -42,13 +42,21 @@ export KV_MATH_FACTORS=/absolute/path/to/original/factors/research/gpu/full_math
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
 export HF_HUB_DISABLE_XET=1  # original host needed this network workaround
 
-"$KV_GPU_PYTHON" -m pytest -q tests/evaluation/test_batched_nll.py
-"$KV_GPU_PYTHON" -m research.benchmark_calibration \
+"$KV_GPU_PYTHON" -m pytest -q tests/evaluation/test_batched_nll.py tests/llama/test_gpu_guard.py
+"$KV_GPU_PYTHON" scripts/gpu_guard.py \
+  --log results/research/throughput/guard-math-batch-pilot.csv -- \
+  "$KV_GPU_PYTHON" -m research.benchmark_calibration \
   --config configs/research/gpu/full_math15.json \
   --factors "$KV_MATH_FACTORS" \
   --documents 8 --repeats 5 --batch-sizes 1 2 \
   --output results/research/throughput/math15-batch-pilot
 ```
+
+The temperature guard checks before launch, samples every 10 seconds, and stops
+its own job at 90 C immediately or after two readings at/above 85 C. A failed
+temperature query also stops it. It does not auto-restart. If it trips, inspect
+queue and worker PIDs and report the stop; do not keep trying the same long run.
+This is a conservative software stop and does not measure every GPU component.
 
 The benchmark uses existing pinned data manifests and model revisions. Run from
 the new worktree; cached HF downloads can be reused. It requires CUDA and the

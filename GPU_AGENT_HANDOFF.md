@@ -14,6 +14,8 @@ benchmark is described in `research/THROUGHPUT_PLAN.md`; a production optimizati
 is not enabled yet. Use a separate worktree to preserve the partial Math job's
 source receipt. The Brev instructions below are historical fallback context,
 not the active execution plan.
+The active 3080 Ti path uses `scripts/gpu_guard.py` for every GPU command;
+read its stop behavior in `GPU_OPTIMIZATION_AGENT.md` before launching work.
 
 ## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
 

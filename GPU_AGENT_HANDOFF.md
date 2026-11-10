@@ -4,10 +4,14 @@ You are taking over the KV-compression research project on branch
 `research/kv-compression-reasoning-multimodal`. Read this file before running it.
 The submission deadline supplied by the user is **November 20, 2026**.
 
-Optional RTX 3080 Ti throughput work is described in
-`research/THROUGHPUT_PLAN.md` on branch `research/gpu-throughput-3080ti`.
-It is benchmark-only, does not enable a new production backend, and must run
-in a separate worktree so the partial Math job's source receipt is preserved.
+For autonomous optimization and continuation on the friend's RTX 3080 Ti, use
+`GPU_OPTIMIZATION_AGENT.md` on branch `research/gpu-throughput-3080ti`.
+It defines profiling, evidence-based decisions, validated implementation,
+continuation of feasible pending experiments, and final reporting. Its initial
+benchmark is described in `research/THROUGHPUT_PLAN.md`; a production optimization
+is not enabled yet. Use a separate worktree to preserve the partial Math job's
+source receipt. The local 3080 Ti agent brief supersedes this document's Brev
+default for that execution; it does not authorize provisioning paid compute.
 
 ## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
 

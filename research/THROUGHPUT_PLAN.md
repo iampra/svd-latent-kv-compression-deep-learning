@@ -1,5 +1,8 @@
 # RTX 3080 Ti: measure before changing pending experiments
 
+For the autonomous agent's full decision-and-execution workflow, start at
+`GPU_OPTIMIZATION_AGENT.md`. This document specifies the initial benchmark only.
+
 November 10, 2026. This is a benchmark-only extension. The frozen GPU suite,
 legacy scorer, pending-job outputs, arithmetic settings and scientific protocol
 are unchanged. No speedup has been established on the local CPU-only machine.

@@ -1,0 +1,11 @@
+{
+  "status": "completed_full_small_model_cuda_protocol",
+  "metrics": 18,
+  "full_protocol_complete": true,
+  "device": "cuda:0",
+  "limitations": [
+    "one checkpoint",
+    "cuda FP32",
+    "independent reproduction pending"
+  ]
+}

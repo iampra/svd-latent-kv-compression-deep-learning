@@ -1,0 +1,1224 @@
+[19:48:13] Loading Qwen/Qwen2.5-0.5B@060db6499f32faf8b98477b0a26969ef7d8b9987 as FP32 on cuda:0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:00, 17403.75it/s, Materializing param=model.embed_tokens.weight]Loading weights:   0%|          | 1/290 [00:00<00:00, 6141.00it/s, Materializing param=model.embed_tokens.weight] Loading weights:   1%|          | 2/290 [00:00<00:23, 12.43it/s, Materializing param=model.embed_tokens.weight]  Loading weights:   1%|          | 2/290 [00:00<00:23, 12.43it/s, Materializing param=model.layers.0.input_layernorm.weight]Loading weights:   1%|          | 2/290 [00:00<00:23, 12.43it/s, Materializing param=model.layers.0.input_layernorm.weight]Loading weights:   1%|          | 3/290 [00:00<00:23, 12.43it/s, Materializing param=model.layers.0.mlp.down_proj.weight]  Loading weights:   1%|          | 3/290 [00:00<00:23, 12.43it/s, Materializing param=model.layers.0.mlp.down_proj.weight]Loading weights:   1%|▏         | 4/290 [00:00<00:23, 12.43it/s, Materializing param=model.layers.0.mlp.gate_proj.weight]Loading weights:   1%|▏         | 4/290 [00:00<00:23, 12.43it/s, Materializing param=model.layers.0.mlp.gate_proj.weight]Loading weights:   2%|▏         | 5/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.mlp.up_proj.weight]  Loading weights:   2%|▏         | 5/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.mlp.up_proj.weight]Loading weights:   2%|▏         | 6/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.post_attention_layernorm.weight]Loading weights:   2%|▏         | 6/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.post_attention_layernorm.weight]Loading weights:   2%|▏         | 7/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.k_proj.bias]          Loading weights:   2%|▏         | 7/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.k_proj.bias]Loading weights:   3%|▎         | 8/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.k_proj.weight]Loading weights:   3%|▎         | 8/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.k_proj.weight]Loading weights:   3%|▎         | 9/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.o_proj.weight]Loading weights:   3%|▎         | 9/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.o_proj.weight]Loading weights:   3%|▎         | 10/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.q_proj.bias] Loading weights:   3%|▎         | 10/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.q_proj.bias]Loading weights:   4%|▍         | 11/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.q_proj.weight]Loading weights:   4%|▍         | 11/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.q_proj.weight]Loading weights:   4%|▍         | 12/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.v_proj.bias]  Loading weights:   4%|▍         | 12/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.v_proj.bias]Loading weights:   4%|▍         | 13/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.v_proj.weight]Loading weights:   4%|▍         | 13/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.0.self_attn.v_proj.weight]Loading weights:   5%|▍         | 14/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.1.input_layernorm.weight] Loading weights:   5%|▍         | 14/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.1.input_layernorm.weight]Loading weights:   5%|▌         | 15/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.1.mlp.down_proj.weight]  Loading weights:   5%|▌         | 15/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.1.mlp.down_proj.weight]Loading weights:   6%|▌         | 16/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.1.mlp.gate_proj.weight]Loading weights:   6%|▌         | 16/290 [00:00<00:22, 12.43it/s, Materializing param=model.layers.1.mlp.gate_proj.weight]Loading weights:   6%|▌         | 17/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.mlp.up_proj.weight]  Loading weights:   6%|▌         | 17/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.mlp.up_proj.weight]Loading weights:   6%|▌         | 18/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.post_attention_layernorm.weight]Loading weights:   6%|▌         | 18/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.post_attention_layernorm.weight]Loading weights:   7%|▋         | 19/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.k_proj.bias]          Loading weights:   7%|▋         | 19/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.k_proj.bias]Loading weights:   7%|▋         | 20/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.k_proj.weight]Loading weights:   7%|▋         | 20/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.k_proj.weight]Loading weights:   7%|▋         | 21/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.o_proj.weight]Loading weights:   7%|▋         | 21/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.o_proj.weight]Loading weights:   8%|▊         | 22/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.q_proj.bias]  Loading weights:   8%|▊         | 22/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.q_proj.bias]Loading weights:   8%|▊         | 23/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.q_proj.weight]Loading weights:   8%|▊         | 23/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.q_proj.weight]Loading weights:   8%|▊         | 24/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.v_proj.bias]  Loading weights:   8%|▊         | 24/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.v_proj.bias]Loading weights:   9%|▊         | 25/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.v_proj.weight]Loading weights:   9%|▊         | 25/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.1.self_attn.v_proj.weight]Loading weights:   9%|▉         | 26/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.2.input_layernorm.weight] Loading weights:   9%|▉         | 26/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.2.input_layernorm.weight]Loading weights:   9%|▉         | 27/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.2.mlp.down_proj.weight]  Loading weights:   9%|▉         | 27/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.2.mlp.down_proj.weight]Loading weights:  10%|▉         | 28/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.2.mlp.gate_proj.weight]Loading weights:  10%|▉         | 28/290 [00:00<00:21, 12.43it/s, Materializing param=model.layers.2.mlp.gate_proj.weight]Loading weights:  10%|█         | 29/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.mlp.up_proj.weight]  Loading weights:  10%|█         | 29/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.mlp.up_proj.weight]Loading weights:  10%|█         | 30/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.post_attention_layernorm.weight]Loading weights:  10%|█         | 30/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.post_attention_layernorm.weight]Loading weights:  11%|█         | 31/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.k_proj.bias]          Loading weights:  11%|█         | 31/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.k_proj.bias]Loading weights:  11%|█         | 32/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.k_proj.weight]Loading weights:  11%|█         | 32/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.k_proj.weight]Loading weights:  11%|█▏        | 33/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.o_proj.weight]Loading weights:  11%|█▏        | 33/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.o_proj.weight]Loading weights:  12%|█▏        | 34/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.q_proj.bias]  Loading weights:  12%|█▏        | 34/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.q_proj.bias]Loading weights:  12%|█▏        | 35/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.q_proj.weight]Loading weights:  12%|█▏        | 35/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.q_proj.weight]Loading weights:  12%|█▏        | 36/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.v_proj.bias]  Loading weights:  12%|█▏        | 36/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.v_proj.bias]Loading weights:  13%|█▎        | 37/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.v_proj.weight]Loading weights:  13%|█▎        | 37/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.2.self_attn.v_proj.weight]Loading weights:  13%|█▎        | 38/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.input_layernorm.weight] Loading weights:  13%|█▎        | 38/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.input_layernorm.weight]Loading weights:  13%|█▎        | 39/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.mlp.down_proj.weight]  Loading weights:  13%|█▎        | 39/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.mlp.down_proj.weight]Loading weights:  14%|█▍        | 40/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.mlp.gate_proj.weight]Loading weights:  14%|█▍        | 40/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.mlp.gate_proj.weight]Loading weights:  14%|█▍        | 41/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.mlp.up_proj.weight]  Loading weights:  14%|█▍        | 41/290 [00:00<00:20, 12.43it/s, Materializing param=model.layers.3.mlp.up_proj.weight]Loading weights:  14%|█▍        | 42/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.post_attention_layernorm.weight]Loading weights:  14%|█▍        | 42/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.post_attention_layernorm.weight]Loading weights:  15%|█▍        | 43/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.k_proj.bias]          Loading weights:  15%|█▍        | 43/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.k_proj.bias]Loading weights:  15%|█▌        | 44/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.k_proj.weight]Loading weights:  15%|█▌        | 44/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.k_proj.weight]Loading weights:  16%|█▌        | 45/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.o_proj.weight]Loading weights:  16%|█▌        | 45/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.o_proj.weight]Loading weights:  16%|█▌        | 46/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.q_proj.bias]  Loading weights:  16%|█▌        | 46/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.q_proj.bias]Loading weights:  16%|█▌        | 47/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.q_proj.weight]Loading weights:  16%|█▌        | 47/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.q_proj.weight]Loading weights:  17%|█▋        | 48/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.v_proj.bias]  Loading weights:  17%|█▋        | 48/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.v_proj.bias]Loading weights:  17%|█▋        | 49/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.v_proj.weight]Loading weights:  17%|█▋        | 49/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.3.self_attn.v_proj.weight]Loading weights:  17%|█▋        | 50/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.input_layernorm.weight] Loading weights:  17%|█▋        | 50/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.input_layernorm.weight]Loading weights:  18%|█▊        | 51/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.mlp.down_proj.weight]  Loading weights:  18%|█▊        | 51/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.mlp.down_proj.weight]Loading weights:  18%|█▊        | 52/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.mlp.gate_proj.weight]Loading weights:  18%|█▊        | 52/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.mlp.gate_proj.weight]Loading weights:  18%|█▊        | 53/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.mlp.up_proj.weight]  Loading weights:  18%|█▊        | 53/290 [00:00<00:19, 12.43it/s, Materializing param=model.layers.4.mlp.up_proj.weight]Loading weights:  19%|█▊        | 54/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.post_attention_layernorm.weight]Loading weights:  19%|█▊        | 54/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.post_attention_layernorm.weight]Loading weights:  19%|█▉        | 55/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.k_proj.bias]          Loading weights:  19%|█▉        | 55/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.k_proj.bias]Loading weights:  19%|█▉        | 56/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.k_proj.weight]Loading weights:  19%|█▉        | 56/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.k_proj.weight]Loading weights:  20%|█▉        | 57/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.o_proj.weight]Loading weights:  20%|█▉        | 57/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.o_proj.weight]Loading weights:  20%|██        | 58/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.q_proj.bias]  Loading weights:  20%|██        | 58/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.q_proj.bias]Loading weights:  20%|██        | 59/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.q_proj.weight]Loading weights:  20%|██        | 59/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.q_proj.weight]Loading weights:  21%|██        | 60/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.v_proj.bias]  Loading weights:  21%|██        | 60/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.v_proj.bias]Loading weights:  21%|██        | 61/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.v_proj.weight]Loading weights:  21%|██        | 61/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.4.self_attn.v_proj.weight]Loading weights:  21%|██▏       | 62/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.input_layernorm.weight] Loading weights:  21%|██▏       | 62/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.input_layernorm.weight]Loading weights:  22%|██▏       | 63/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.mlp.down_proj.weight]  Loading weights:  22%|██▏       | 63/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.mlp.down_proj.weight]Loading weights:  22%|██▏       | 64/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.mlp.gate_proj.weight]Loading weights:  22%|██▏       | 64/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.mlp.gate_proj.weight]Loading weights:  22%|██▏       | 65/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.mlp.up_proj.weight]  Loading weights:  22%|██▏       | 65/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.mlp.up_proj.weight]Loading weights:  23%|██▎       | 66/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.post_attention_layernorm.weight]Loading weights:  23%|██▎       | 66/290 [00:00<00:18, 12.43it/s, Materializing param=model.layers.5.post_attention_layernorm.weight]Loading weights:  23%|██▎       | 67/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.k_proj.bias]          Loading weights:  23%|██▎       | 67/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.k_proj.bias]Loading weights:  23%|██▎       | 68/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.k_proj.weight]Loading weights:  23%|██▎       | 68/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.k_proj.weight]Loading weights:  24%|██▍       | 69/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.o_proj.weight]Loading weights:  24%|██▍       | 69/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.o_proj.weight]Loading weights:  24%|██▍       | 70/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.q_proj.bias]  Loading weights:  24%|██▍       | 70/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.q_proj.bias]Loading weights:  24%|██▍       | 71/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.q_proj.weight]Loading weights:  24%|██▍       | 71/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.q_proj.weight]Loading weights:  25%|██▍       | 72/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.v_proj.bias]  Loading weights:  25%|██▍       | 72/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.v_proj.bias]Loading weights:  25%|██▌       | 73/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.v_proj.weight]Loading weights:  25%|██▌       | 73/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.5.self_attn.v_proj.weight]Loading weights:  26%|██▌       | 74/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.input_layernorm.weight] Loading weights:  26%|██▌       | 74/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.input_layernorm.weight]Loading weights:  26%|██▌       | 75/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.mlp.down_proj.weight]  Loading weights:  26%|██▌       | 75/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.mlp.down_proj.weight]Loading weights:  26%|██▌       | 76/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.mlp.gate_proj.weight]Loading weights:  26%|██▌       | 76/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.mlp.gate_proj.weight]Loading weights:  27%|██▋       | 77/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.mlp.up_proj.weight]  Loading weights:  27%|██▋       | 77/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.mlp.up_proj.weight]Loading weights:  27%|██▋       | 78/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.post_attention_layernorm.weight]Loading weights:  27%|██▋       | 78/290 [00:00<00:17, 12.43it/s, Materializing param=model.layers.6.post_attention_layernorm.weight]Loading weights:  27%|██▋       | 79/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.k_proj.bias]          Loading weights:  27%|██▋       | 79/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.k_proj.bias]Loading weights:  28%|██▊       | 80/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.k_proj.weight]Loading weights:  28%|██▊       | 80/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.k_proj.weight]Loading weights:  28%|██▊       | 81/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.o_proj.weight]Loading weights:  28%|██▊       | 81/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.o_proj.weight]Loading weights:  28%|██▊       | 82/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.q_proj.bias]  Loading weights:  28%|██▊       | 82/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.q_proj.bias]Loading weights:  29%|██▊       | 83/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.q_proj.weight]Loading weights:  29%|██▊       | 83/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.q_proj.weight]Loading weights:  29%|██▉       | 84/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.v_proj.bias]  Loading weights:  29%|██▉       | 84/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.v_proj.bias]Loading weights:  29%|██▉       | 85/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.v_proj.weight]Loading weights:  29%|██▉       | 85/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.6.self_attn.v_proj.weight]Loading weights:  30%|██▉       | 86/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.input_layernorm.weight] Loading weights:  30%|██▉       | 86/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.input_layernorm.weight]Loading weights:  30%|███       | 87/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.mlp.down_proj.weight]  Loading weights:  30%|███       | 87/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.mlp.down_proj.weight]Loading weights:  30%|███       | 88/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.mlp.gate_proj.weight]Loading weights:  30%|███       | 88/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.mlp.gate_proj.weight]Loading weights:  31%|███       | 89/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.mlp.up_proj.weight]  Loading weights:  31%|███       | 89/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.mlp.up_proj.weight]Loading weights:  31%|███       | 90/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.post_attention_layernorm.weight]Loading weights:  31%|███       | 90/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.post_attention_layernorm.weight]Loading weights:  31%|███▏      | 91/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.self_attn.k_proj.bias]          Loading weights:  31%|███▏      | 91/290 [00:00<00:16, 12.43it/s, Materializing param=model.layers.7.self_attn.k_proj.bias]Loading weights:  32%|███▏      | 92/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.k_proj.weight]Loading weights:  32%|███▏      | 92/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.k_proj.weight]Loading weights:  32%|███▏      | 93/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.o_proj.weight]Loading weights:  32%|███▏      | 93/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.o_proj.weight]Loading weights:  32%|███▏      | 94/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.q_proj.bias]  Loading weights:  32%|███▏      | 94/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.q_proj.bias]Loading weights:  33%|███▎      | 95/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.q_proj.weight]Loading weights:  33%|███▎      | 95/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.q_proj.weight]Loading weights:  33%|███▎      | 96/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.v_proj.bias]  Loading weights:  33%|███▎      | 96/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.v_proj.bias]Loading weights:  33%|███▎      | 97/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.v_proj.weight]Loading weights:  33%|███▎      | 97/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.7.self_attn.v_proj.weight]Loading weights:  34%|███▍      | 98/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.input_layernorm.weight] Loading weights:  34%|███▍      | 98/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.input_layernorm.weight]Loading weights:  34%|███▍      | 99/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.mlp.down_proj.weight]  Loading weights:  34%|███▍      | 99/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.mlp.down_proj.weight]Loading weights:  34%|███▍      | 100/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.mlp.gate_proj.weight]Loading weights:  34%|███▍      | 100/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.mlp.gate_proj.weight]Loading weights:  35%|███▍      | 101/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.mlp.up_proj.weight]  Loading weights:  35%|███▍      | 101/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.mlp.up_proj.weight]Loading weights:  35%|███▌      | 102/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.post_attention_layernorm.weight]Loading weights:  35%|███▌      | 102/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.post_attention_layernorm.weight]Loading weights:  36%|███▌      | 103/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.self_attn.k_proj.bias]          Loading weights:  36%|███▌      | 103/290 [00:00<00:15, 12.43it/s, Materializing param=model.layers.8.self_attn.k_proj.bias]Loading weights:  36%|███▌      | 104/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.k_proj.weight]Loading weights:  36%|███▌      | 104/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.k_proj.weight]Loading weights:  36%|███▌      | 105/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.o_proj.weight]Loading weights:  36%|███▌      | 105/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.o_proj.weight]Loading weights:  37%|███▋      | 106/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.q_proj.bias]  Loading weights:  37%|███▋      | 106/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.q_proj.bias]Loading weights:  37%|███▋      | 107/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.q_proj.weight]Loading weights:  37%|███▋      | 107/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.q_proj.weight]Loading weights:  37%|███▋      | 108/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.v_proj.bias]  Loading weights:  37%|███▋      | 108/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.v_proj.bias]Loading weights:  38%|███▊      | 109/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.v_proj.weight]Loading weights:  38%|███▊      | 109/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.8.self_attn.v_proj.weight]Loading weights:  38%|███▊      | 110/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.input_layernorm.weight] Loading weights:  38%|███▊      | 110/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.input_layernorm.weight]Loading weights:  38%|███▊      | 111/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.mlp.down_proj.weight]  Loading weights:  38%|███▊      | 111/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.mlp.down_proj.weight]Loading weights:  39%|███▊      | 112/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.mlp.gate_proj.weight]Loading weights:  39%|███▊      | 112/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.mlp.gate_proj.weight]Loading weights:  39%|███▉      | 113/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.mlp.up_proj.weight]  Loading weights:  39%|███▉      | 113/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.mlp.up_proj.weight]Loading weights:  39%|███▉      | 114/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.post_attention_layernorm.weight]Loading weights:  39%|███▉      | 114/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.post_attention_layernorm.weight]Loading weights:  40%|███▉      | 115/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.self_attn.k_proj.bias]          Loading weights:  40%|███▉      | 115/290 [00:00<00:14, 12.43it/s, Materializing param=model.layers.9.self_attn.k_proj.bias]Loading weights:  40%|████      | 116/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.k_proj.weight]Loading weights:  40%|████      | 116/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.k_proj.weight]Loading weights:  40%|████      | 117/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.o_proj.weight]Loading weights:  40%|████      | 117/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.o_proj.weight]Loading weights:  41%|████      | 118/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.q_proj.bias]  Loading weights:  41%|████      | 118/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.q_proj.bias]Loading weights:  41%|████      | 119/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.q_proj.weight]Loading weights:  41%|████      | 119/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.q_proj.weight]Loading weights:  41%|████▏     | 120/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.v_proj.bias]  Loading weights:  41%|████▏     | 120/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.v_proj.bias]Loading weights:  42%|████▏     | 121/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.v_proj.weight]Loading weights:  42%|████▏     | 121/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.9.self_attn.v_proj.weight]Loading weights:  42%|████▏     | 122/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.input_layernorm.weight]Loading weights:  42%|████▏     | 122/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.input_layernorm.weight]Loading weights:  42%|████▏     | 123/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.mlp.down_proj.weight]  Loading weights:  42%|████▏     | 123/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.mlp.down_proj.weight]Loading weights:  43%|████▎     | 124/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.mlp.gate_proj.weight]Loading weights:  43%|████▎     | 124/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.mlp.gate_proj.weight]Loading weights:  43%|████▎     | 125/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.mlp.up_proj.weight]  Loading weights:  43%|████▎     | 125/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.mlp.up_proj.weight]Loading weights:  43%|████▎     | 126/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.post_attention_layernorm.weight]Loading weights:  43%|████▎     | 126/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.post_attention_layernorm.weight]Loading weights:  44%|████▍     | 127/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.self_attn.k_proj.bias]          Loading weights:  44%|████▍     | 127/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.self_attn.k_proj.bias]Loading weights:  44%|████▍     | 128/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.self_attn.k_proj.weight]Loading weights:  44%|████▍     | 128/290 [00:00<00:13, 12.43it/s, Materializing param=model.layers.10.self_attn.k_proj.weight]Loading weights:  44%|████▍     | 129/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.o_proj.weight]Loading weights:  44%|████▍     | 129/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.o_proj.weight]Loading weights:  45%|████▍     | 130/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.q_proj.bias]  Loading weights:  45%|████▍     | 130/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.q_proj.bias]Loading weights:  45%|████▌     | 131/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.q_proj.weight]Loading weights:  45%|████▌     | 131/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.q_proj.weight]Loading weights:  46%|████▌     | 132/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.v_proj.bias]  Loading weights:  46%|████▌     | 132/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.v_proj.bias]Loading weights:  46%|████▌     | 133/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.v_proj.weight]Loading weights:  46%|████▌     | 133/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.10.self_attn.v_proj.weight]Loading weights:  46%|████▌     | 134/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.input_layernorm.weight] Loading weights:  46%|████▌     | 134/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.input_layernorm.weight]Loading weights:  47%|████▋     | 135/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.mlp.down_proj.weight]  Loading weights:  47%|████▋     | 135/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.mlp.down_proj.weight]Loading weights:  47%|████▋     | 136/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.mlp.gate_proj.weight]Loading weights:  47%|████▋     | 136/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.mlp.gate_proj.weight]Loading weights:  47%|████▋     | 137/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.mlp.up_proj.weight]  Loading weights:  47%|████▋     | 137/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.mlp.up_proj.weight]Loading weights:  48%|████▊     | 138/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.post_attention_layernorm.weight]Loading weights:  48%|████▊     | 138/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.post_attention_layernorm.weight]Loading weights:  48%|████▊     | 139/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.self_attn.k_proj.bias]          Loading weights:  48%|████▊     | 139/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.self_attn.k_proj.bias]Loading weights:  48%|████▊     | 140/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.self_attn.k_proj.weight]Loading weights:  48%|████▊     | 140/290 [00:00<00:12, 12.43it/s, Materializing param=model.layers.11.self_attn.k_proj.weight]Loading weights:  49%|████▊     | 141/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.o_proj.weight]Loading weights:  49%|████▊     | 141/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.o_proj.weight]Loading weights:  49%|████▉     | 142/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.q_proj.bias]  Loading weights:  49%|████▉     | 142/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.q_proj.bias]Loading weights:  49%|████▉     | 143/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.q_proj.weight]Loading weights:  49%|████▉     | 143/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.q_proj.weight]Loading weights:  50%|████▉     | 144/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.v_proj.bias]  Loading weights:  50%|████▉     | 144/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.v_proj.bias]Loading weights:  50%|█████     | 145/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.v_proj.weight]Loading weights:  50%|█████     | 145/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.11.self_attn.v_proj.weight]Loading weights:  50%|█████     | 146/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.input_layernorm.weight] Loading weights:  50%|█████     | 146/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.input_layernorm.weight]Loading weights:  51%|█████     | 147/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.mlp.down_proj.weight]  Loading weights:  51%|█████     | 147/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.mlp.down_proj.weight]Loading weights:  51%|█████     | 148/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.mlp.gate_proj.weight]Loading weights:  51%|█████     | 148/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.mlp.gate_proj.weight]Loading weights:  51%|█████▏    | 149/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.mlp.up_proj.weight]  Loading weights:  51%|█████▏    | 149/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.mlp.up_proj.weight]Loading weights:  52%|█████▏    | 150/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.post_attention_layernorm.weight]Loading weights:  52%|█████▏    | 150/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.post_attention_layernorm.weight]Loading weights:  52%|█████▏    | 151/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.self_attn.k_proj.bias]          Loading weights:  52%|█████▏    | 151/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.self_attn.k_proj.bias]Loading weights:  52%|█████▏    | 152/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.self_attn.k_proj.weight]Loading weights:  52%|█████▏    | 152/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.self_attn.k_proj.weight]Loading weights:  53%|█████▎    | 153/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.self_attn.o_proj.weight]Loading weights:  53%|█████▎    | 153/290 [00:00<00:11, 12.43it/s, Materializing param=model.layers.12.self_attn.o_proj.weight]Loading weights:  53%|█████▎    | 154/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.q_proj.bias]  Loading weights:  53%|█████▎    | 154/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.q_proj.bias]Loading weights:  53%|█████▎    | 155/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.q_proj.weight]Loading weights:  53%|█████▎    | 155/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.q_proj.weight]Loading weights:  54%|█████▍    | 156/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.v_proj.bias]  Loading weights:  54%|█████▍    | 156/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.v_proj.bias]Loading weights:  54%|█████▍    | 157/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.v_proj.weight]Loading weights:  54%|█████▍    | 157/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.12.self_attn.v_proj.weight]Loading weights:  54%|█████▍    | 158/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.input_layernorm.weight] Loading weights:  54%|█████▍    | 158/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.input_layernorm.weight]Loading weights:  55%|█████▍    | 159/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.mlp.down_proj.weight]  Loading weights:  55%|█████▍    | 159/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.mlp.down_proj.weight]Loading weights:  55%|█████▌    | 160/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.mlp.gate_proj.weight]Loading weights:  55%|█████▌    | 160/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.mlp.gate_proj.weight]Loading weights:  56%|█████▌    | 161/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.mlp.up_proj.weight]  Loading weights:  56%|█████▌    | 161/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.mlp.up_proj.weight]Loading weights:  56%|█████▌    | 162/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.post_attention_layernorm.weight]Loading weights:  56%|█████▌    | 162/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.post_attention_layernorm.weight]Loading weights:  56%|█████▌    | 163/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.self_attn.k_proj.bias]          Loading weights:  56%|█████▌    | 163/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.self_attn.k_proj.bias]Loading weights:  57%|█████▋    | 164/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.self_attn.k_proj.weight]Loading weights:  57%|█████▋    | 164/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.self_attn.k_proj.weight]Loading weights:  57%|█████▋    | 165/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.self_attn.o_proj.weight]Loading weights:  57%|█████▋    | 165/290 [00:00<00:10, 12.43it/s, Materializing param=model.layers.13.self_attn.o_proj.weight]Loading weights:  57%|█████▋    | 166/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.q_proj.bias]  Loading weights:  57%|█████▋    | 166/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.q_proj.bias]Loading weights:  58%|█████▊    | 167/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.q_proj.weight]Loading weights:  58%|█████▊    | 167/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.q_proj.weight]Loading weights:  58%|█████▊    | 168/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.v_proj.bias]  Loading weights:  58%|█████▊    | 168/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.v_proj.bias]Loading weights:  58%|█████▊    | 169/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.v_proj.weight]Loading weights:  58%|█████▊    | 169/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.13.self_attn.v_proj.weight]Loading weights:  59%|█████▊    | 170/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.input_layernorm.weight] Loading weights:  59%|█████▊    | 170/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.input_layernorm.weight]Loading weights:  59%|█████▉    | 171/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.mlp.down_proj.weight]  Loading weights:  59%|█████▉    | 171/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.mlp.down_proj.weight]Loading weights:  59%|█████▉    | 172/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.mlp.gate_proj.weight]Loading weights:  59%|█████▉    | 172/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.mlp.gate_proj.weight]Loading weights:  60%|█████▉    | 173/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.mlp.up_proj.weight]  Loading weights:  60%|█████▉    | 173/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.mlp.up_proj.weight]Loading weights:  60%|██████    | 174/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.post_attention_layernorm.weight]Loading weights:  60%|██████    | 174/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.post_attention_layernorm.weight]Loading weights:  60%|██████    | 175/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.k_proj.bias]          Loading weights:  60%|██████    | 175/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.k_proj.bias]Loading weights:  61%|██████    | 176/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.k_proj.weight]Loading weights:  61%|██████    | 176/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.k_proj.weight]Loading weights:  61%|██████    | 177/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.o_proj.weight]Loading weights:  61%|██████    | 177/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.o_proj.weight]Loading weights:  61%|██████▏   | 178/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.q_proj.bias]  Loading weights:  61%|██████▏   | 178/290 [00:00<00:09, 12.43it/s, Materializing param=model.layers.14.self_attn.q_proj.bias]Loading weights:  62%|██████▏   | 179/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.14.self_attn.q_proj.weight]Loading weights:  62%|██████▏   | 179/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.14.self_attn.q_proj.weight]Loading weights:  62%|██████▏   | 180/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.14.self_attn.v_proj.bias]  Loading weights:  62%|██████▏   | 180/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.14.self_attn.v_proj.bias]Loading weights:  62%|██████▏   | 181/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.14.self_attn.v_proj.weight]Loading weights:  62%|██████▏   | 181/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.14.self_attn.v_proj.weight]Loading weights:  63%|██████▎   | 182/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.input_layernorm.weight] Loading weights:  63%|██████▎   | 182/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.input_layernorm.weight]Loading weights:  63%|██████▎   | 183/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.mlp.down_proj.weight]  Loading weights:  63%|██████▎   | 183/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.mlp.down_proj.weight]Loading weights:  63%|██████▎   | 184/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.mlp.gate_proj.weight]Loading weights:  63%|██████▎   | 184/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.mlp.gate_proj.weight]Loading weights:  64%|██████▍   | 185/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.mlp.up_proj.weight]  Loading weights:  64%|██████▍   | 185/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.mlp.up_proj.weight]Loading weights:  64%|██████▍   | 186/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.post_attention_layernorm.weight]Loading weights:  64%|██████▍   | 186/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.post_attention_layernorm.weight]Loading weights:  64%|██████▍   | 187/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.k_proj.bias]          Loading weights:  64%|██████▍   | 187/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.k_proj.bias]Loading weights:  65%|██████▍   | 188/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.k_proj.weight]Loading weights:  65%|██████▍   | 188/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.k_proj.weight]Loading weights:  65%|██████▌   | 189/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.o_proj.weight]Loading weights:  65%|██████▌   | 189/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.o_proj.weight]Loading weights:  66%|██████▌   | 190/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.q_proj.bias]  Loading weights:  66%|██████▌   | 190/290 [00:00<00:08, 12.43it/s, Materializing param=model.layers.15.self_attn.q_proj.bias]Loading weights:  66%|██████▌   | 191/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.15.self_attn.q_proj.weight]Loading weights:  66%|██████▌   | 191/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.15.self_attn.q_proj.weight]Loading weights:  66%|██████▌   | 192/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.15.self_attn.v_proj.bias]  Loading weights:  66%|██████▌   | 192/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.15.self_attn.v_proj.bias]Loading weights:  67%|██████▋   | 193/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.15.self_attn.v_proj.weight]Loading weights:  67%|██████▋   | 193/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.15.self_attn.v_proj.weight]Loading weights:  67%|██████▋   | 194/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.input_layernorm.weight] Loading weights:  67%|██████▋   | 194/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.input_layernorm.weight]Loading weights:  67%|██████▋   | 195/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.mlp.down_proj.weight]  Loading weights:  67%|██████▋   | 195/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.mlp.down_proj.weight]Loading weights:  68%|██████▊   | 196/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.mlp.gate_proj.weight]Loading weights:  68%|██████▊   | 196/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.mlp.gate_proj.weight]Loading weights:  68%|██████▊   | 197/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.mlp.up_proj.weight]  Loading weights:  68%|██████▊   | 197/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.mlp.up_proj.weight]Loading weights:  68%|██████▊   | 198/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.post_attention_layernorm.weight]Loading weights:  68%|██████▊   | 198/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.post_attention_layernorm.weight]Loading weights:  69%|██████▊   | 199/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.k_proj.bias]          Loading weights:  69%|██████▊   | 199/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.k_proj.bias]Loading weights:  69%|██████▉   | 200/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.k_proj.weight]Loading weights:  69%|██████▉   | 200/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.k_proj.weight]Loading weights:  69%|██████▉   | 201/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.o_proj.weight]Loading weights:  69%|██████▉   | 201/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.o_proj.weight]Loading weights:  70%|██████▉   | 202/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.q_proj.bias]  Loading weights:  70%|██████▉   | 202/290 [00:00<00:07, 12.43it/s, Materializing param=model.layers.16.self_attn.q_proj.bias]Loading weights:  70%|███████   | 203/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.16.self_attn.q_proj.weight]Loading weights:  70%|███████   | 203/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.16.self_attn.q_proj.weight]Loading weights:  70%|███████   | 204/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.16.self_attn.v_proj.bias]  Loading weights:  70%|███████   | 204/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.16.self_attn.v_proj.bias]Loading weights:  71%|███████   | 205/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.16.self_attn.v_proj.weight]Loading weights:  71%|███████   | 205/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.16.self_attn.v_proj.weight]Loading weights:  71%|███████   | 206/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.input_layernorm.weight] Loading weights:  71%|███████   | 206/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.input_layernorm.weight]Loading weights:  71%|███████▏  | 207/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.mlp.down_proj.weight]  Loading weights:  71%|███████▏  | 207/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.mlp.down_proj.weight]Loading weights:  72%|███████▏  | 208/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.mlp.gate_proj.weight]Loading weights:  72%|███████▏  | 208/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.mlp.gate_proj.weight]Loading weights:  72%|███████▏  | 209/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.mlp.up_proj.weight]  Loading weights:  72%|███████▏  | 209/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.mlp.up_proj.weight]Loading weights:  72%|███████▏  | 210/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.post_attention_layernorm.weight]Loading weights:  72%|███████▏  | 210/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.post_attention_layernorm.weight]Loading weights:  73%|███████▎  | 211/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.k_proj.bias]          Loading weights:  73%|███████▎  | 211/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.k_proj.bias]Loading weights:  73%|███████▎  | 212/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.k_proj.weight]Loading weights:  73%|███████▎  | 212/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.k_proj.weight]Loading weights:  73%|███████▎  | 213/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.o_proj.weight]Loading weights:  73%|███████▎  | 213/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.o_proj.weight]Loading weights:  74%|███████▍  | 214/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.q_proj.bias]  Loading weights:  74%|███████▍  | 214/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.q_proj.bias]Loading weights:  74%|███████▍  | 215/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.q_proj.weight]Loading weights:  74%|███████▍  | 215/290 [00:00<00:06, 12.43it/s, Materializing param=model.layers.17.self_attn.q_proj.weight]Loading weights:  74%|███████▍  | 216/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.17.self_attn.v_proj.bias]  Loading weights:  74%|███████▍  | 216/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.17.self_attn.v_proj.bias]Loading weights:  75%|███████▍  | 217/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.17.self_attn.v_proj.weight]Loading weights:  75%|███████▍  | 217/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.17.self_attn.v_proj.weight]Loading weights:  75%|███████▌  | 218/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.input_layernorm.weight] Loading weights:  75%|███████▌  | 218/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.input_layernorm.weight]Loading weights:  76%|███████▌  | 219/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.mlp.down_proj.weight]  Loading weights:  76%|███████▌  | 219/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.mlp.down_proj.weight]Loading weights:  76%|███████▌  | 220/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.mlp.gate_proj.weight]Loading weights:  76%|███████▌  | 220/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.mlp.gate_proj.weight]Loading weights:  76%|███████▌  | 221/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.mlp.up_proj.weight]  Loading weights:  76%|███████▌  | 221/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.mlp.up_proj.weight]Loading weights:  77%|███████▋  | 222/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.post_attention_layernorm.weight]Loading weights:  77%|███████▋  | 222/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.post_attention_layernorm.weight]Loading weights:  77%|███████▋  | 223/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.self_attn.k_proj.bias]          Loading weights:  77%|███████▋  | 223/290 [00:00<00:05, 12.43it/s, Materializing param=model.layers.18.self_attn.k_proj.bias]Loading weights:  77%|███████▋  | 224/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.k_proj.bias]Loading weights:  77%|███████▋  | 224/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.k_proj.weight]Loading weights:  77%|███████▋  | 224/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.k_proj.weight]Loading weights:  78%|███████▊  | 225/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.o_proj.weight]Loading weights:  78%|███████▊  | 225/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.o_proj.weight]Loading weights:  78%|███████▊  | 226/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.q_proj.bias]  Loading weights:  78%|███████▊  | 226/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.q_proj.bias]Loading weights:  78%|███████▊  | 227/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.q_proj.weight]Loading weights:  78%|███████▊  | 227/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.q_proj.weight]Loading weights:  79%|███████▊  | 228/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.v_proj.bias]  Loading weights:  79%|███████▊  | 228/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.v_proj.bias]Loading weights:  79%|███████▉  | 229/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.v_proj.weight]Loading weights:  79%|███████▉  | 229/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.18.self_attn.v_proj.weight]Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.input_layernorm.weight] Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.input_layernorm.weight]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.mlp.down_proj.weight]  Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.mlp.down_proj.weight]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.mlp.gate_proj.weight]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.mlp.gate_proj.weight]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.mlp.up_proj.weight]  Loading weights:  80%|████████  | 233/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.mlp.up_proj.weight]Loading weights:  81%|████████  | 234/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.post_attention_layernorm.weight]Loading weights:  81%|████████  | 234/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.post_attention_layernorm.weight]Loading weights:  81%|████████  | 235/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.k_proj.bias]          Loading weights:  81%|████████  | 235/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.k_proj.bias]Loading weights:  81%|████████▏ | 236/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.k_proj.weight]Loading weights:  81%|████████▏ | 236/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.k_proj.weight]Loading weights:  82%|████████▏ | 237/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.o_proj.weight]Loading weights:  82%|████████▏ | 237/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.o_proj.weight]Loading weights:  82%|████████▏ | 238/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.q_proj.bias]  Loading weights:  82%|████████▏ | 238/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.q_proj.bias]Loading weights:  82%|████████▏ | 239/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.q_proj.weight]Loading weights:  82%|████████▏ | 239/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.q_proj.weight]Loading weights:  83%|████████▎ | 240/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.v_proj.bias]  Loading weights:  83%|████████▎ | 240/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.v_proj.bias]Loading weights:  83%|████████▎ | 241/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.v_proj.weight]Loading weights:  83%|████████▎ | 241/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.19.self_attn.v_proj.weight]Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.input_layernorm.weight] Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.input_layernorm.weight]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.mlp.down_proj.weight]  Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.mlp.down_proj.weight]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.mlp.gate_proj.weight]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.mlp.gate_proj.weight]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.mlp.up_proj.weight]  Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.mlp.up_proj.weight]Loading weights:  85%|████████▍ | 246/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.post_attention_layernorm.weight]Loading weights:  85%|████████▍ | 246/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.post_attention_layernorm.weight]Loading weights:  85%|████████▌ | 247/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.k_proj.bias]          Loading weights:  85%|████████▌ | 247/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.k_proj.bias]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.k_proj.weight]Loading weights:  86%|████████▌ | 248/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.k_proj.weight]Loading weights:  86%|████████▌ | 249/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.o_proj.weight]Loading weights:  86%|████████▌ | 249/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.o_proj.weight]Loading weights:  86%|████████▌ | 250/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.q_proj.bias]  Loading weights:  86%|████████▌ | 250/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.q_proj.bias]Loading weights:  87%|████████▋ | 251/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.q_proj.weight]Loading weights:  87%|████████▋ | 251/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.q_proj.weight]Loading weights:  87%|████████▋ | 252/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.v_proj.bias]  Loading weights:  87%|████████▋ | 252/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.v_proj.bias]Loading weights:  87%|████████▋ | 253/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.v_proj.weight]Loading weights:  87%|████████▋ | 253/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.20.self_attn.v_proj.weight]Loading weights:  88%|████████▊ | 254/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.input_layernorm.weight] Loading weights:  88%|████████▊ | 254/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.input_layernorm.weight]Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.mlp.down_proj.weight]  Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.mlp.down_proj.weight]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.mlp.gate_proj.weight]Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.mlp.gate_proj.weight]Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.mlp.up_proj.weight]  Loading weights:  89%|████████▊ | 257/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.mlp.up_proj.weight]Loading weights:  89%|████████▉ | 258/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.post_attention_layernorm.weight]Loading weights:  89%|████████▉ | 258/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.post_attention_layernorm.weight]Loading weights:  89%|████████▉ | 259/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.k_proj.bias]          Loading weights:  89%|████████▉ | 259/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.k_proj.bias]Loading weights:  90%|████████▉ | 260/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.k_proj.weight]Loading weights:  90%|████████▉ | 260/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.k_proj.weight]Loading weights:  90%|█████████ | 261/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.o_proj.weight]Loading weights:  90%|█████████ | 261/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.o_proj.weight]Loading weights:  90%|█████████ | 262/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.q_proj.bias]  Loading weights:  90%|█████████ | 262/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.q_proj.bias]Loading weights:  91%|█████████ | 263/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.q_proj.weight]Loading weights:  91%|█████████ | 263/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.q_proj.weight]Loading weights:  91%|█████████ | 264/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.v_proj.bias]  Loading weights:  91%|█████████ | 264/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.v_proj.bias]Loading weights:  91%|█████████▏| 265/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.v_proj.weight]Loading weights:  91%|█████████▏| 265/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.21.self_attn.v_proj.weight]Loading weights:  92%|█████████▏| 266/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.input_layernorm.weight] Loading weights:  92%|█████████▏| 266/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.input_layernorm.weight]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.mlp.down_proj.weight]  Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.mlp.down_proj.weight]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.mlp.gate_proj.weight]Loading weights:  92%|█████████▏| 268/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.mlp.gate_proj.weight]Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.mlp.up_proj.weight]  Loading weights:  93%|█████████▎| 269/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.mlp.up_proj.weight]Loading weights:  93%|█████████▎| 270/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.post_attention_layernorm.weight]Loading weights:  93%|█████████▎| 270/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.post_attention_layernorm.weight]Loading weights:  93%|█████████▎| 271/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.k_proj.bias]          Loading weights:  93%|█████████▎| 271/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.k_proj.bias]Loading weights:  94%|█████████▍| 272/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.k_proj.weight]Loading weights:  94%|█████████▍| 272/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.k_proj.weight]Loading weights:  94%|█████████▍| 273/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.o_proj.weight]Loading weights:  94%|█████████▍| 273/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.o_proj.weight]Loading weights:  94%|█████████▍| 274/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.q_proj.bias]  Loading weights:  94%|█████████▍| 274/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.q_proj.bias]Loading weights:  95%|█████████▍| 275/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.q_proj.weight]Loading weights:  95%|█████████▍| 275/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.q_proj.weight]Loading weights:  95%|█████████▌| 276/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.v_proj.bias]  Loading weights:  95%|█████████▌| 276/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.v_proj.bias]Loading weights:  96%|█████████▌| 277/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.v_proj.weight]Loading weights:  96%|█████████▌| 277/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.22.self_attn.v_proj.weight]Loading weights:  96%|█████████▌| 278/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.input_layernorm.weight] Loading weights:  96%|█████████▌| 278/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.input_layernorm.weight]Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.mlp.down_proj.weight]  Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.mlp.down_proj.weight]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.mlp.gate_proj.weight]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.mlp.gate_proj.weight]Loading weights:  97%|█████████▋| 281/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.mlp.up_proj.weight]  Loading weights:  97%|█████████▋| 281/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.mlp.up_proj.weight]Loading weights:  97%|█████████▋| 282/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.post_attention_layernorm.weight]Loading weights:  97%|█████████▋| 282/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.post_attention_layernorm.weight]Loading weights:  98%|█████████▊| 283/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.k_proj.bias]          Loading weights:  98%|█████████▊| 283/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.k_proj.bias]Loading weights:  98%|█████████▊| 284/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.k_proj.weight]Loading weights:  98%|█████████▊| 284/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.k_proj.weight]Loading weights:  98%|█████████▊| 285/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.o_proj.weight]Loading weights:  98%|█████████▊| 285/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.o_proj.weight]Loading weights:  99%|█████████▊| 286/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.q_proj.bias]  Loading weights:  99%|█████████▊| 286/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.q_proj.bias]Loading weights:  99%|█████████▉| 287/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.q_proj.weight]Loading weights:  99%|█████████▉| 287/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.q_proj.weight]Loading weights:  99%|█████████▉| 288/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.v_proj.bias]  Loading weights:  99%|█████████▉| 288/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.v_proj.bias]Loading weights: 100%|█████████▉| 289/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.v_proj.weight]Loading weights: 100%|█████████▉| 289/290 [00:00<00:00, 1050.49it/s, Materializing param=model.layers.23.self_attn.v_proj.weight]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1050.49it/s, Materializing param=model.norm.weight]                      Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1050.49it/s, Materializing param=model.norm.weight]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 928.29it/s, Materializing param=model.norm.weight] 
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+[19:48:47] Computing prefix SVD bases
+SVD: layer 1/24 k
+SVD: layer 1/24 v
+SVD: layer 2/24 k
+SVD: layer 2/24 v
+SVD: layer 3/24 k
+SVD: layer 3/24 v
+SVD: layer 4/24 k
+SVD: layer 4/24 v
+SVD: layer 5/24 k
+SVD: layer 5/24 v
+SVD: layer 6/24 k
+SVD: layer 6/24 v
+SVD: layer 7/24 k
+SVD: layer 7/24 v
+SVD: layer 8/24 k
+SVD: layer 8/24 v
+SVD: layer 9/24 k
+SVD: layer 9/24 v
+SVD: layer 10/24 k
+SVD: layer 10/24 v
+SVD: layer 11/24 k
+SVD: layer 11/24 v
+SVD: layer 12/24 k
+SVD: layer 12/24 v
+SVD: layer 13/24 k
+SVD: layer 13/24 v
+SVD: layer 14/24 k
+SVD: layer 14/24 v
+SVD: layer 15/24 k
+SVD: layer 15/24 v
+SVD: layer 16/24 k
+SVD: layer 16/24 v
+SVD: layer 17/24 k
+SVD: layer 17/24 v
+SVD: layer 18/24 k
+SVD: layer 18/24 v
+SVD: layer 19/24 k
+SVD: layer 19/24 v
+SVD: layer 20/24 k
+SVD: layer 20/24 v
+SVD: layer 21/24 k
+SVD: layer 21/24 v
+SVD: layer 22/24 k
+SVD: layer 22/24 v
+SVD: layer 23/24 k
+SVD: layer 23/24 v
+SVD: layer 24/24 k
+SVD: layer 24/24 v
+[19:48:47] Verifying pretrained full-rank and cached decoding
+[19:48:48] Evaluating uncompressed
+[19:55:59] Evaluating half_storage
+[20:03:32] Evaluating full_rank
+[20:12:24] Evaluating uniform_b75
+[20:21:17] Evaluating energy_b75
+[20:30:04] Evaluating uniform_b50
+[20:38:46] Evaluating energy_b50
+[20:47:31] Evaluating uniform_b25
+[20:56:16] Evaluating energy_b25
+[21:05:35] seed 0 L00_k r16: delta NLL +0.00242
+[21:05:57] seed 0 L00_k r32: delta NLL +0.00152
+[21:06:24] seed 0 L00_k r48: delta NLL +0.00195
+[21:06:50] seed 0 L00_k r64: delta NLL +0.00139
+[21:07:16] seed 0 L00_k r80: delta NLL +0.00022
+[21:07:42] seed 0 L00_k r96: delta NLL +0.00002
+[21:08:08] seed 0 L00_k r112: delta NLL -0.00003
+[21:08:08] seed 0 L00_k r128: delta NLL +0.00000
+[21:08:35] seed 0 L00_v r16: delta NLL +0.14601
+[21:09:01] seed 0 L00_v r32: delta NLL +0.07132
+[21:09:27] seed 0 L00_v r48: delta NLL +0.02596
+[21:09:57] seed 0 L00_v r64: delta NLL +0.01635
+[21:10:26] seed 0 L00_v r80: delta NLL +0.00845
+[21:10:53] seed 0 L00_v r96: delta NLL +0.00450
+[21:11:20] seed 0 L00_v r112: delta NLL +0.00106
+[21:11:20] seed 0 L00_v r128: delta NLL +0.00000
+[21:11:46] seed 0 L01_k r16: delta NLL +0.01222
+[21:12:13] seed 0 L01_k r32: delta NLL +0.00562
+[21:12:40] seed 0 L01_k r48: delta NLL +0.00286
+[21:13:08] seed 0 L01_k r64: delta NLL +0.00178
+[21:13:36] seed 0 L01_k r80: delta NLL +0.00117
+[21:14:04] seed 0 L01_k r96: delta NLL +0.00076
+[21:14:31] seed 0 L01_k r112: delta NLL +0.00054
+[21:14:31] seed 0 L01_k r128: delta NLL +0.00000
+[21:14:59] seed 0 L01_v r16: delta NLL +0.14961
+[21:15:27] seed 0 L01_v r32: delta NLL +0.09783
+[21:15:55] seed 0 L01_v r48: delta NLL +0.06495
+[21:16:22] seed 0 L01_v r64: delta NLL +0.04127
+[21:16:50] seed 0 L01_v r80: delta NLL +0.02604
+[21:17:18] seed 0 L01_v r96: delta NLL +0.01548
+[21:17:46] seed 0 L01_v r112: delta NLL +0.00720
+[21:17:46] seed 0 L01_v r128: delta NLL +0.00000
+[21:18:14] seed 0 L02_k r16: delta NLL +0.01533
+[21:18:41] seed 0 L02_k r32: delta NLL +0.01014
+[21:19:09] seed 0 L02_k r48: delta NLL +0.00456
+[21:19:37] seed 0 L02_k r64: delta NLL +0.00296
+[21:20:05] seed 0 L02_k r80: delta NLL +0.00166
+[21:20:34] seed 0 L02_k r96: delta NLL +0.00108
+[21:21:04] seed 0 L02_k r112: delta NLL +0.00040
+[21:21:04] seed 0 L02_k r128: delta NLL +0.00000
+[21:21:33] seed 0 L02_v r16: delta NLL +0.17706
+[21:22:01] seed 0 L02_v r32: delta NLL +0.11920
+[21:22:29] seed 0 L02_v r48: delta NLL +0.08387
+[21:22:56] seed 0 L02_v r64: delta NLL +0.05820
+[21:23:23] seed 0 L02_v r80: delta NLL +0.03684
+[21:23:51] seed 0 L02_v r96: delta NLL +0.02071
+[21:24:18] seed 0 L02_v r112: delta NLL +0.00979
+[21:24:18] seed 0 L02_v r128: delta NLL +0.00000
+[21:24:45] seed 0 L03_k r16: delta NLL +0.04181
+[21:25:13] seed 0 L03_k r32: delta NLL +0.03783
+[21:25:45] seed 0 L03_k r48: delta NLL +0.02814
+[21:26:14] seed 0 L03_k r64: delta NLL +0.02477
+[21:26:43] seed 0 L03_k r80: delta NLL +0.01246
+[21:27:11] seed 0 L03_k r96: delta NLL +0.00391
+[21:27:38] seed 0 L03_k r112: delta NLL +0.00137
+[21:27:38] seed 0 L03_k r128: delta NLL +0.00000
+[21:28:05] seed 0 L03_v r16: delta NLL +0.15130
+[21:28:32] seed 0 L03_v r32: delta NLL +0.12262
+[21:28:59] seed 0 L03_v r48: delta NLL +0.10410
+[21:29:27] seed 0 L03_v r64: delta NLL +0.08812
+[21:29:55] seed 0 L03_v r80: delta NLL +0.07696
+[21:30:24] seed 0 L03_v r96: delta NLL +0.04244
+[21:30:52] seed 0 L03_v r112: delta NLL +0.03079
+[21:30:52] seed 0 L03_v r128: delta NLL +0.00000
+[21:31:21] seed 0 L04_k r16: delta NLL +0.02269
+[21:31:49] seed 0 L04_k r32: delta NLL +0.01606
+[21:32:18] seed 0 L04_k r48: delta NLL +0.01145
+[21:32:46] seed 0 L04_k r64: delta NLL +0.00848
+[21:33:14] seed 0 L04_k r80: delta NLL +0.00708
+[21:33:43] seed 0 L04_k r96: delta NLL +0.00439
+[21:34:11] seed 0 L04_k r112: delta NLL +0.00155
+[21:34:11] seed 0 L04_k r128: delta NLL +0.00000
+[21:34:39] seed 0 L04_v r16: delta NLL +1.52593
+[21:35:08] seed 0 L04_v r32: delta NLL +1.51696
+[21:35:36] seed 0 L04_v r48: delta NLL +1.51066
+[21:36:04] seed 0 L04_v r64: delta NLL +0.98460
+[21:36:33] seed 0 L04_v r80: delta NLL +0.66229
+[21:37:01] seed 0 L04_v r96: delta NLL +0.29828
+[21:37:29] seed 0 L04_v r112: delta NLL +0.15922
+[21:37:30] seed 0 L04_v r128: delta NLL +0.00000
+[21:37:56] seed 0 L05_k r16: delta NLL +0.02724
+[21:38:22] seed 0 L05_k r32: delta NLL +0.02215
+[21:38:49] seed 0 L05_k r48: delta NLL +0.01679
+[21:39:17] seed 0 L05_k r64: delta NLL +0.01623
+[21:39:47] seed 0 L05_k r80: delta NLL +0.01332
+[21:40:15] seed 0 L05_k r96: delta NLL +0.01117
+[21:40:44] seed 0 L05_k r112: delta NLL +0.00811
+[21:40:44] seed 0 L05_k r128: delta NLL +0.00000
+[21:41:12] seed 0 L05_v r16: delta NLL +0.41770
+[21:41:40] seed 0 L05_v r32: delta NLL +0.39870
+[21:42:09] seed 0 L05_v r48: delta NLL +0.37512
+[21:42:37] seed 0 L05_v r64: delta NLL +0.35167
+[21:43:05] seed 0 L05_v r80: delta NLL +0.29215
+[21:43:34] seed 0 L05_v r96: delta NLL +0.26731
+[21:44:02] seed 0 L05_v r112: delta NLL +0.18656
+[21:44:02] seed 0 L05_v r128: delta NLL +0.00000
+[21:44:30] seed 0 L06_k r16: delta NLL +0.01788
+[21:44:59] seed 0 L06_k r32: delta NLL +0.01487
+[21:45:27] seed 0 L06_k r48: delta NLL +0.01294
+[21:45:55] seed 0 L06_k r64: delta NLL +0.01196
+[21:46:24] seed 0 L06_k r80: delta NLL +0.01087
+[21:46:52] seed 0 L06_k r96: delta NLL +0.00795
+[21:47:20] seed 0 L06_k r112: delta NLL +0.00434
+[21:47:20] seed 0 L06_k r128: delta NLL +0.00000
+[21:47:49] seed 0 L06_v r16: delta NLL +0.39299
+[21:48:17] seed 0 L06_v r32: delta NLL +0.17847
+[21:48:45] seed 0 L06_v r48: delta NLL +0.06441
+[21:49:14] seed 0 L06_v r64: delta NLL +0.03916
+[21:49:42] seed 0 L06_v r80: delta NLL +0.02061
+[21:50:11] seed 0 L06_v r96: delta NLL +0.01282
+[21:50:39] seed 0 L06_v r112: delta NLL +0.00621
+[21:50:39] seed 0 L06_v r128: delta NLL +0.00000
+[21:51:08] seed 0 L07_k r16: delta NLL +0.02218
+[21:51:36] seed 0 L07_k r32: delta NLL +0.01925
+[21:52:04] seed 0 L07_k r48: delta NLL +0.01739
+[21:52:32] seed 0 L07_k r64: delta NLL +0.01682
+[21:53:01] seed 0 L07_k r80: delta NLL +0.01675
+[21:53:29] seed 0 L07_k r96: delta NLL +0.01439
+[21:53:58] seed 0 L07_k r112: delta NLL +0.01129
+[21:53:58] seed 0 L07_k r128: delta NLL +0.00000
+[21:54:26] seed 0 L07_v r16: delta NLL +0.06768
+[21:54:54] seed 0 L07_v r32: delta NLL +0.05928
+[21:55:23] seed 0 L07_v r48: delta NLL +0.05097
+[21:55:51] seed 0 L07_v r64: delta NLL +0.04417
+[21:56:19] seed 0 L07_v r80: delta NLL +0.03800
+[21:56:48] seed 0 L07_v r96: delta NLL +0.03132
+[21:57:16] seed 0 L07_v r112: delta NLL +0.02502
+[21:57:16] seed 0 L07_v r128: delta NLL +0.00000
+[21:57:44] seed 0 L08_k r16: delta NLL +0.01105
+[21:58:13] seed 0 L08_k r32: delta NLL +0.00683
+[21:58:41] seed 0 L08_k r48: delta NLL +0.00506
+[21:59:10] seed 0 L08_k r64: delta NLL +0.00428
+[21:59:38] seed 0 L08_k r80: delta NLL +0.00288
+[22:00:06] seed 0 L08_k r96: delta NLL +0.00238
+[22:00:35] seed 0 L08_k r112: delta NLL +0.00162
+[22:00:35] seed 0 L08_k r128: delta NLL +0.00000
+[22:01:03] seed 0 L08_v r16: delta NLL +0.39824
+[22:01:31] seed 0 L08_v r32: delta NLL +0.17713
+[22:02:00] seed 0 L08_v r48: delta NLL +0.11564
+[22:02:28] seed 0 L08_v r64: delta NLL +0.08261
+[22:02:56] seed 0 L08_v r80: delta NLL +0.06425
+[22:03:25] seed 0 L08_v r96: delta NLL +0.03776
+[22:03:53] seed 0 L08_v r112: delta NLL +0.01200
+[22:03:53] seed 0 L08_v r128: delta NLL +0.00000
+[22:04:22] seed 0 L09_k r16: delta NLL +0.03782
+[22:04:50] seed 0 L09_k r32: delta NLL +0.03038
+[22:05:19] seed 0 L09_k r48: delta NLL +0.03035
+[22:05:47] seed 0 L09_k r64: delta NLL +0.03549
+[22:06:15] seed 0 L09_k r80: delta NLL +0.05422
+[22:06:44] seed 0 L09_k r96: delta NLL +0.02140
+[22:07:12] seed 0 L09_k r112: delta NLL +0.01262
+[22:07:12] seed 0 L09_k r128: delta NLL +0.00000
+[22:07:41] seed 0 L09_v r16: delta NLL +0.04534
+[22:08:09] seed 0 L09_v r32: delta NLL +0.03645
+[22:08:37] seed 0 L09_v r48: delta NLL +0.02969
+[22:09:06] seed 0 L09_v r64: delta NLL +0.02402
+[22:09:34] seed 0 L09_v r80: delta NLL +0.02025
+[22:10:02] seed 0 L09_v r96: delta NLL +0.01485
+[22:10:31] seed 0 L09_v r112: delta NLL +0.01037
+[22:10:31] seed 0 L09_v r128: delta NLL +0.00000
+[22:10:59] seed 0 L10_k r16: delta NLL +0.01875
+[22:11:28] seed 0 L10_k r32: delta NLL +0.01491
+[22:11:56] seed 0 L10_k r48: delta NLL +0.01369
+[22:12:24] seed 0 L10_k r64: delta NLL +0.01164
+[22:12:53] seed 0 L10_k r80: delta NLL +0.00940
+[22:13:21] seed 0 L10_k r96: delta NLL +0.00765
+[22:13:50] seed 0 L10_k r112: delta NLL +0.00476
+[22:13:50] seed 0 L10_k r128: delta NLL +0.00000
+[22:14:18] seed 0 L10_v r16: delta NLL +0.10741
+[22:14:46] seed 0 L10_v r32: delta NLL +0.08898
+[22:15:15] seed 0 L10_v r48: delta NLL +0.07308
+[22:15:43] seed 0 L10_v r64: delta NLL +0.06165
+[22:16:11] seed 0 L10_v r80: delta NLL +0.04897
+[22:16:40] seed 0 L10_v r96: delta NLL +0.03946
+[22:17:08] seed 0 L10_v r112: delta NLL +0.02930
+[22:17:08] seed 0 L10_v r128: delta NLL +0.00000
+[22:17:36] seed 0 L11_k r16: delta NLL +0.11120
+[22:18:05] seed 0 L11_k r32: delta NLL +0.03602
+[22:18:33] seed 0 L11_k r48: delta NLL +0.02681
+[22:19:02] seed 0 L11_k r64: delta NLL +0.03596
+[22:19:30] seed 0 L11_k r80: delta NLL +0.02874
+[22:19:58] seed 0 L11_k r96: delta NLL +0.00500
+[22:20:27] seed 0 L11_k r112: delta NLL +0.00043
+[22:20:27] seed 0 L11_k r128: delta NLL +0.00000
+[22:20:55] seed 0 L11_v r16: delta NLL +0.11176
+[22:21:24] seed 0 L11_v r32: delta NLL +0.09176
+[22:21:52] seed 0 L11_v r48: delta NLL +0.08472
+[22:22:20] seed 0 L11_v r64: delta NLL +0.07125
+[22:22:49] seed 0 L11_v r80: delta NLL +0.05985
+[22:23:17] seed 0 L11_v r96: delta NLL +0.05267
+[22:23:46] seed 0 L11_v r112: delta NLL +0.04487
+[22:23:46] seed 0 L11_v r128: delta NLL +0.00000
+[22:24:14] seed 0 L12_k r16: delta NLL +0.01364
+[22:24:42] seed 0 L12_k r32: delta NLL +0.01119
+[22:25:11] seed 0 L12_k r48: delta NLL +0.00988
+[22:25:39] seed 0 L12_k r64: delta NLL +0.00862
+[22:26:07] seed 0 L12_k r80: delta NLL +0.00647
+[22:26:36] seed 0 L12_k r96: delta NLL +0.00357
+[22:27:04] seed 0 L12_k r112: delta NLL +0.00185
+[22:27:04] seed 0 L12_k r128: delta NLL +0.00000
+[22:27:33] seed 0 L12_v r16: delta NLL +0.05079
+[22:28:01] seed 0 L12_v r32: delta NLL +0.04019
+[22:28:29] seed 0 L12_v r48: delta NLL +0.03055
+[22:28:58] seed 0 L12_v r64: delta NLL +0.02236
+[22:29:26] seed 0 L12_v r80: delta NLL +0.01608
+[22:29:54] seed 0 L12_v r96: delta NLL +0.01083
+[22:30:23] seed 0 L12_v r112: delta NLL +0.00580
+[22:30:23] seed 0 L12_v r128: delta NLL +0.00000
+[22:30:51] seed 0 L13_k r16: delta NLL +0.02268
+[22:31:20] seed 0 L13_k r32: delta NLL +0.01912
+[22:31:48] seed 0 L13_k r48: delta NLL +0.01662
+[22:32:17] seed 0 L13_k r64: delta NLL +0.01519
+[22:32:45] seed 0 L13_k r80: delta NLL +0.01082
+[22:33:14] seed 0 L13_k r96: delta NLL +0.00433
+[22:33:42] seed 0 L13_k r112: delta NLL +0.00204
+[22:33:42] seed 0 L13_k r128: delta NLL +0.00000
+[22:34:11] seed 0 L13_v r16: delta NLL +0.02691
+[22:34:39] seed 0 L13_v r32: delta NLL +0.02265
+[22:35:07] seed 0 L13_v r48: delta NLL +0.01839
+[22:35:36] seed 0 L13_v r64: delta NLL +0.01553
+[22:36:04] seed 0 L13_v r80: delta NLL +0.01148
+[22:36:33] seed 0 L13_v r96: delta NLL +0.00820
+[22:37:01] seed 0 L13_v r112: delta NLL +0.00443
+[22:37:01] seed 0 L13_v r128: delta NLL +0.00000
+[22:37:30] seed 0 L14_k r16: delta NLL +0.02670
+[22:37:58] seed 0 L14_k r32: delta NLL +0.01760
+[22:38:27] seed 0 L14_k r48: delta NLL +0.01530
+[22:38:55] seed 0 L14_k r64: delta NLL +0.00967
+[22:39:24] seed 0 L14_k r80: delta NLL +0.00742
+[22:39:52] seed 0 L14_k r96: delta NLL +0.00483
+[22:40:20] seed 0 L14_k r112: delta NLL +0.00202
+[22:40:20] seed 0 L14_k r128: delta NLL +0.00000
+[22:40:49] seed 0 L14_v r16: delta NLL +0.08737
+[22:41:17] seed 0 L14_v r32: delta NLL +0.07021
+[22:41:46] seed 0 L14_v r48: delta NLL +0.05513
+[22:42:14] seed 0 L14_v r64: delta NLL +0.04100
+[22:42:43] seed 0 L14_v r80: delta NLL +0.02944
+[22:43:11] seed 0 L14_v r96: delta NLL +0.01892
+[22:43:40] seed 0 L14_v r112: delta NLL +0.01061
+[22:43:40] seed 0 L14_v r128: delta NLL +0.00000
+[22:44:08] seed 0 L15_k r16: delta NLL +0.01441
+[22:44:36] seed 0 L15_k r32: delta NLL +0.01273
+[22:45:05] seed 0 L15_k r48: delta NLL +0.01108
+[22:45:33] seed 0 L15_k r64: delta NLL +0.00890
+[22:46:02] seed 0 L15_k r80: delta NLL +0.00559
+[22:46:30] seed 0 L15_k r96: delta NLL +0.00351
+[22:46:59] seed 0 L15_k r112: delta NLL +0.00150
+[22:46:59] seed 0 L15_k r128: delta NLL +0.00000
+[22:47:27] seed 0 L15_v r16: delta NLL +0.05617
+[22:47:56] seed 0 L15_v r32: delta NLL +0.04459
+[22:48:24] seed 0 L15_v r48: delta NLL +0.03465
+[22:48:53] seed 0 L15_v r64: delta NLL +0.02344
+[22:49:21] seed 0 L15_v r80: delta NLL +0.01351
+[22:49:49] seed 0 L15_v r96: delta NLL +0.00817
+[22:50:18] seed 0 L15_v r112: delta NLL +0.00339
+[22:50:18] seed 0 L15_v r128: delta NLL +0.00000
+[22:50:46] seed 0 L16_k r16: delta NLL +0.04870
+[22:51:15] seed 0 L16_k r32: delta NLL +0.03923
+[22:51:43] seed 0 L16_k r48: delta NLL +0.03287
+[22:52:11] seed 0 L16_k r64: delta NLL +0.01182
+[22:52:40] seed 0 L16_k r80: delta NLL +0.00307
+[22:53:08] seed 0 L16_k r96: delta NLL +0.00135
+[22:53:36] seed 0 L16_k r112: delta NLL +0.00047
+[22:53:36] seed 0 L16_k r128: delta NLL +0.00000
+[22:54:05] seed 0 L16_v r16: delta NLL +0.04977
+[22:54:33] seed 0 L16_v r32: delta NLL +0.03171
+[22:55:02] seed 0 L16_v r48: delta NLL +0.02043
+[22:55:30] seed 0 L16_v r64: delta NLL +0.01308
+[22:55:59] seed 0 L16_v r80: delta NLL +0.00793
+[22:56:27] seed 0 L16_v r96: delta NLL +0.00441
+[22:56:55] seed 0 L16_v r112: delta NLL +0.00211
+[22:56:55] seed 0 L16_v r128: delta NLL +0.00000
+[22:57:24] seed 0 L17_k r16: delta NLL +0.02272
+[22:57:52] seed 0 L17_k r32: delta NLL +0.01907
+[22:58:21] seed 0 L17_k r48: delta NLL +0.01452
+[22:58:49] seed 0 L17_k r64: delta NLL +0.01292
+[22:59:18] seed 0 L17_k r80: delta NLL +0.00936
+[22:59:46] seed 0 L17_k r96: delta NLL +0.00608
+[23:00:15] seed 0 L17_k r112: delta NLL +0.00305
+[23:00:15] seed 0 L17_k r128: delta NLL +0.00000
+[23:00:43] seed 0 L17_v r16: delta NLL +0.06976
+[23:01:12] seed 0 L17_v r32: delta NLL +0.05334
+[23:01:40] seed 0 L17_v r48: delta NLL +0.03992
+[23:02:08] seed 0 L17_v r64: delta NLL +0.02841
+[23:02:37] seed 0 L17_v r80: delta NLL +0.02079
+[23:03:05] seed 0 L17_v r96: delta NLL +0.01466
+[23:03:34] seed 0 L17_v r112: delta NLL +0.00931
+[23:03:34] seed 0 L17_v r128: delta NLL +0.00000
+[23:04:02] seed 0 L18_k r16: delta NLL +0.01867
+[23:04:30] seed 0 L18_k r32: delta NLL +0.01662
+[23:04:59] seed 0 L18_k r48: delta NLL +0.01552
+[23:05:27] seed 0 L18_k r64: delta NLL +0.01462
+[23:05:55] seed 0 L18_k r80: delta NLL +0.01261
+[23:06:24] seed 0 L18_k r96: delta NLL +0.00982
+[23:06:52] seed 0 L18_k r112: delta NLL +0.00670
+[23:06:52] seed 0 L18_k r128: delta NLL +0.00000
+[23:07:20] seed 0 L18_v r16: delta NLL +0.02709
+[23:07:49] seed 0 L18_v r32: delta NLL +0.02259
+[23:08:17] seed 0 L18_v r48: delta NLL +0.01867
+[23:08:45] seed 0 L18_v r64: delta NLL +0.01482
+[23:09:14] seed 0 L18_v r80: delta NLL +0.01162
+[23:09:42] seed 0 L18_v r96: delta NLL +0.00870
+[23:10:10] seed 0 L18_v r112: delta NLL +0.00594
+[23:10:10] seed 0 L18_v r128: delta NLL +0.00000
+[23:10:39] seed 0 L19_k r16: delta NLL +0.01565
+[23:11:07] seed 0 L19_k r32: delta NLL +0.01254
+[23:11:35] seed 0 L19_k r48: delta NLL +0.01076
+[23:12:04] seed 0 L19_k r64: delta NLL +0.00772
+[23:12:32] seed 0 L19_k r80: delta NLL +0.00451
+[23:13:01] seed 0 L19_k r96: delta NLL +0.00230
+[23:13:29] seed 0 L19_k r112: delta NLL +0.00119
+[23:13:29] seed 0 L19_k r128: delta NLL +0.00000
+[23:13:58] seed 0 L19_v r16: delta NLL +0.03972
+[23:14:26] seed 0 L19_v r32: delta NLL +0.03435
+[23:14:55] seed 0 L19_v r48: delta NLL +0.02990
+[23:15:23] seed 0 L19_v r64: delta NLL +0.02547
+[23:15:51] seed 0 L19_v r80: delta NLL +0.02155
+[23:16:20] seed 0 L19_v r96: delta NLL +0.01711
+[23:16:48] seed 0 L19_v r112: delta NLL +0.00872
+[23:16:48] seed 0 L19_v r128: delta NLL +0.00000
+[23:17:16] seed 0 L20_k r16: delta NLL +0.02732
+[23:17:45] seed 0 L20_k r32: delta NLL +0.01941
+[23:18:13] seed 0 L20_k r48: delta NLL +0.00851
+[23:18:41] seed 0 L20_k r64: delta NLL +0.00440
+[23:19:10] seed 0 L20_k r80: delta NLL +0.00276
+[23:19:38] seed 0 L20_k r96: delta NLL +0.00128
+[23:20:07] seed 0 L20_k r112: delta NLL +0.00085
+[23:20:07] seed 0 L20_k r128: delta NLL +0.00000
+[23:20:35] seed 0 L20_v r16: delta NLL +0.07313
+[23:21:04] seed 0 L20_v r32: delta NLL +0.05614
+[23:21:32] seed 0 L20_v r48: delta NLL +0.04414
+[23:22:00] seed 0 L20_v r64: delta NLL +0.03488
+[23:22:29] seed 0 L20_v r80: delta NLL +0.02766
+[23:22:57] seed 0 L20_v r96: delta NLL +0.02002
+[23:23:25] seed 0 L20_v r112: delta NLL +0.01281
+[23:23:26] seed 0 L20_v r128: delta NLL +0.00000
+[23:23:54] seed 0 L21_k r16: delta NLL +0.03077
+[23:24:22] seed 0 L21_k r32: delta NLL +0.01657
+[23:24:51] seed 0 L21_k r48: delta NLL +0.00606
+[23:25:19] seed 0 L21_k r64: delta NLL +0.00198
+[23:25:48] seed 0 L21_k r80: delta NLL +0.00092
+[23:26:16] seed 0 L21_k r96: delta NLL +0.00050
+[23:26:45] seed 0 L21_k r112: delta NLL +0.00012
+[23:26:45] seed 0 L21_k r128: delta NLL +0.00000
+[23:27:13] seed 0 L21_v r16: delta NLL +0.05157
+[23:27:42] seed 0 L21_v r32: delta NLL +0.03845
+[23:28:10] seed 0 L21_v r48: delta NLL +0.02864
+[23:28:38] seed 0 L21_v r64: delta NLL +0.02097
+[23:29:07] seed 0 L21_v r80: delta NLL +0.01519
+[23:29:35] seed 0 L21_v r96: delta NLL +0.00453
+[23:30:04] seed 0 L21_v r112: delta NLL +0.00168
+[23:30:04] seed 0 L21_v r128: delta NLL +0.00000
+[23:30:32] seed 0 L22_k r16: delta NLL +0.02048
+[23:31:01] seed 0 L22_k r32: delta NLL +0.01270
+[23:31:29] seed 0 L22_k r48: delta NLL +0.00399
+[23:31:58] seed 0 L22_k r64: delta NLL +0.00093
+[23:32:26] seed 0 L22_k r80: delta NLL +0.00025
+[23:32:55] seed 0 L22_k r96: delta NLL +0.00011
+[23:33:23] seed 0 L22_k r112: delta NLL +0.00004
+[23:33:23] seed 0 L22_k r128: delta NLL +0.00000
+[23:33:52] seed 0 L22_v r16: delta NLL +0.01559
+[23:34:20] seed 0 L22_v r32: delta NLL +0.00885
+[23:34:49] seed 0 L22_v r48: delta NLL +0.00463
+[23:35:17] seed 0 L22_v r64: delta NLL +0.00156
+[23:35:45] seed 0 L22_v r80: delta NLL +0.00044
+[23:36:14] seed 0 L22_v r96: delta NLL +0.00031
+[23:36:42] seed 0 L22_v r112: delta NLL +0.00012
+[23:36:42] seed 0 L22_v r128: delta NLL +0.00000
+[23:37:11] seed 0 L23_k r16: delta NLL +0.01400
+[23:37:39] seed 0 L23_k r32: delta NLL +0.01136
+[23:38:07] seed 0 L23_k r48: delta NLL +0.00898
+[23:38:36] seed 0 L23_k r64: delta NLL +0.00703
+[23:39:04] seed 0 L23_k r80: delta NLL +0.00138
+[23:39:33] seed 0 L23_k r96: delta NLL +0.00007
+[23:40:01] seed 0 L23_k r112: delta NLL +0.00001
+[23:40:01] seed 0 L23_k r128: delta NLL +0.00000
+[23:40:29] seed 0 L23_v r16: delta NLL +0.02723
+[23:40:58] seed 0 L23_v r32: delta NLL +0.01981
+[23:41:26] seed 0 L23_v r48: delta NLL +0.01422
+[23:41:55] seed 0 L23_v r64: delta NLL +0.00856
+[23:42:23] seed 0 L23_v r80: delta NLL +0.00413
+[23:42:51] seed 0 L23_v r96: delta NLL +0.00351
+[23:43:20] seed 0 L23_v r112: delta NLL +0.00262
+[23:43:20] seed 0 L23_v r128: delta NLL +0.00000
+[23:43:20] Evaluating loss_b75_seed0
+[23:52:31] Evaluating loss_b50_seed0
+[00:01:15] Evaluating loss_b25_seed0
+[00:10:37] seed 1 L00_k r16: delta NLL +0.00262
+[00:10:58] seed 1 L00_k r32: delta NLL +0.00112
+[00:11:22] seed 1 L00_k r48: delta NLL +0.00127
+[00:11:49] seed 1 L00_k r64: delta NLL +0.00133
+[00:12:17] seed 1 L00_k r80: delta NLL +0.00029
+[00:12:44] seed 1 L00_k r96: delta NLL +0.00006
+[00:13:11] seed 1 L00_k r112: delta NLL -0.00001
+[00:13:11] seed 1 L00_k r128: delta NLL +0.00000
+[00:13:38] seed 1 L00_v r16: delta NLL +0.14352
+[00:14:05] seed 1 L00_v r32: delta NLL +0.07064
+[00:14:32] seed 1 L00_v r48: delta NLL +0.02560
+[00:14:59] seed 1 L00_v r64: delta NLL +0.01615
+[00:15:26] seed 1 L00_v r80: delta NLL +0.00750
+[00:15:54] seed 1 L00_v r96: delta NLL +0.00384
+[00:16:21] seed 1 L00_v r112: delta NLL +0.00071
+[00:16:21] seed 1 L00_v r128: delta NLL +0.00000
+[00:16:48] seed 1 L01_k r16: delta NLL +0.01248
+[00:17:15] seed 1 L01_k r32: delta NLL +0.00603
+[00:17:42] seed 1 L01_k r48: delta NLL +0.00281
+[00:18:10] seed 1 L01_k r64: delta NLL +0.00185
+[00:18:37] seed 1 L01_k r80: delta NLL +0.00126
+[00:19:04] seed 1 L01_k r96: delta NLL +0.00065
+[00:19:32] seed 1 L01_k r112: delta NLL +0.00018
+[00:19:32] seed 1 L01_k r128: delta NLL +0.00000
+[00:19:59] seed 1 L01_v r16: delta NLL +0.15054
+[00:20:26] seed 1 L01_v r32: delta NLL +0.10027
+[00:20:53] seed 1 L01_v r48: delta NLL +0.06541
+[00:21:21] seed 1 L01_v r64: delta NLL +0.04107
+[00:21:48] seed 1 L01_v r80: delta NLL +0.02608
+[00:22:15] seed 1 L01_v r96: delta NLL +0.01578
+[00:22:42] seed 1 L01_v r112: delta NLL +0.00712
+[00:22:42] seed 1 L01_v r128: delta NLL +0.00000
+[00:23:10] seed 1 L02_k r16: delta NLL +0.01638
+[00:23:37] seed 1 L02_k r32: delta NLL +0.01035
+[00:24:04] seed 1 L02_k r48: delta NLL +0.00524
+[00:24:32] seed 1 L02_k r64: delta NLL +0.00319
+[00:24:59] seed 1 L02_k r80: delta NLL +0.00163
+[00:25:26] seed 1 L02_k r96: delta NLL +0.00109
+[00:25:56] seed 1 L02_k r112: delta NLL +0.00054
+[00:25:56] seed 1 L02_k r128: delta NLL +0.00000
+[00:26:25] seed 1 L02_v r16: delta NLL +0.17701
+[00:26:54] seed 1 L02_v r32: delta NLL +0.11845
+[00:27:23] seed 1 L02_v r48: delta NLL +0.08037
+[00:27:50] seed 1 L02_v r64: delta NLL +0.05431
+[00:28:17] seed 1 L02_v r80: delta NLL +0.03347
+[00:28:44] seed 1 L02_v r96: delta NLL +0.01852
+[00:29:11] seed 1 L02_v r112: delta NLL +0.00946
+[00:29:11] seed 1 L02_v r128: delta NLL +0.00000
+[00:29:39] seed 1 L03_k r16: delta NLL +0.04410
+[00:30:06] seed 1 L03_k r32: delta NLL +0.03983
+[00:30:33] seed 1 L03_k r48: delta NLL +0.02914
+[00:31:00] seed 1 L03_k r64: delta NLL +0.02403
+[00:31:31] seed 1 L03_k r80: delta NLL +0.01237
+[00:32:00] seed 1 L03_k r96: delta NLL +0.00380
+[00:32:29] seed 1 L03_k r112: delta NLL +0.00129
+[00:32:29] seed 1 L03_k r128: delta NLL +0.00000
+[00:32:56] seed 1 L03_v r16: delta NLL +0.14844
+[00:33:23] seed 1 L03_v r32: delta NLL +0.12108
+[00:33:50] seed 1 L03_v r48: delta NLL +0.10323
+[00:34:17] seed 1 L03_v r64: delta NLL +0.08805
+[00:34:44] seed 1 L03_v r80: delta NLL +0.07826
+[00:35:11] seed 1 L03_v r96: delta NLL +0.04498
+[00:35:38] seed 1 L03_v r112: delta NLL +0.03296
+[00:35:38] seed 1 L03_v r128: delta NLL +0.00000
+[00:36:09] seed 1 L04_k r16: delta NLL +0.02267
+[00:36:38] seed 1 L04_k r32: delta NLL +0.01581
+[00:37:05] seed 1 L04_k r48: delta NLL +0.01157
+[00:37:32] seed 1 L04_k r64: delta NLL +0.00905
+[00:37:59] seed 1 L04_k r80: delta NLL +0.00801
+[00:38:26] seed 1 L04_k r96: delta NLL +0.00546
+[00:38:54] seed 1 L04_k r112: delta NLL +0.00222
+[00:38:54] seed 1 L04_k r128: delta NLL +0.00000
+[00:39:21] seed 1 L04_v r16: delta NLL +1.51132
+[00:39:48] seed 1 L04_v r32: delta NLL +1.49922
+[00:40:16] seed 1 L04_v r48: delta NLL +1.47548
+[00:40:43] seed 1 L04_v r64: delta NLL +0.95901
+[00:41:11] seed 1 L04_v r80: delta NLL +0.64692
+[00:41:38] seed 1 L04_v r96: delta NLL +0.29410
+[00:42:05] seed 1 L04_v r112: delta NLL +0.15124
+[00:42:05] seed 1 L04_v r128: delta NLL +0.00000
+[00:42:33] seed 1 L05_k r16: delta NLL +0.02934
+[00:43:00] seed 1 L05_k r32: delta NLL +0.02373
+[00:43:28] seed 1 L05_k r48: delta NLL +0.01754
+[00:43:57] seed 1 L05_k r64: delta NLL +0.01662
+[00:44:27] seed 1 L05_k r80: delta NLL +0.01379
+[00:44:55] seed 1 L05_k r96: delta NLL +0.01150
+[00:45:23] seed 1 L05_k r112: delta NLL +0.00851
+[00:45:23] seed 1 L05_k r128: delta NLL +0.00000
+[00:45:51] seed 1 L05_v r16: delta NLL +0.41865
+[00:46:18] seed 1 L05_v r32: delta NLL +0.39858
+[00:46:46] seed 1 L05_v r48: delta NLL +0.37646
+[00:47:14] seed 1 L05_v r64: delta NLL +0.35449
+[00:47:42] seed 1 L05_v r80: delta NLL +0.29306
+[00:48:10] seed 1 L05_v r96: delta NLL +0.26820
+[00:48:38] seed 1 L05_v r112: delta NLL +0.18642
+[00:48:38] seed 1 L05_v r128: delta NLL +0.00000
+[00:49:05] seed 1 L06_k r16: delta NLL +0.01738
+[00:49:33] seed 1 L06_k r32: delta NLL +0.01413
+[00:50:01] seed 1 L06_k r48: delta NLL +0.01153
+[00:50:29] seed 1 L06_k r64: delta NLL +0.01061
+[00:50:57] seed 1 L06_k r80: delta NLL +0.00949
+[00:51:24] seed 1 L06_k r96: delta NLL +0.00705
+[00:51:52] seed 1 L06_k r112: delta NLL +0.00363
+[00:51:52] seed 1 L06_k r128: delta NLL +0.00000
+[00:52:20] seed 1 L06_v r16: delta NLL +0.40244
+[00:52:48] seed 1 L06_v r32: delta NLL +0.18305
+[00:53:16] seed 1 L06_v r48: delta NLL +0.06863
+[00:53:43] seed 1 L06_v r64: delta NLL +0.04119
+[00:54:11] seed 1 L06_v r80: delta NLL +0.02179
+[00:54:39] seed 1 L06_v r96: delta NLL +0.01328
+[00:55:07] seed 1 L06_v r112: delta NLL +0.00667
+[00:55:07] seed 1 L06_v r128: delta NLL +0.00000
+[00:55:35] seed 1 L07_k r16: delta NLL +0.02270
+[00:56:02] seed 1 L07_k r32: delta NLL +0.01958
+[00:56:30] seed 1 L07_k r48: delta NLL +0.01796
+[00:56:58] seed 1 L07_k r64: delta NLL +0.01680
+[00:57:26] seed 1 L07_k r80: delta NLL +0.01659
+[00:57:54] seed 1 L07_k r96: delta NLL +0.01426
+[00:58:22] seed 1 L07_k r112: delta NLL +0.01107
+[00:58:22] seed 1 L07_k r128: delta NLL +0.00000
+[00:58:50] seed 1 L07_v r16: delta NLL +0.06578
+[00:59:17] seed 1 L07_v r32: delta NLL +0.05630
+[00:59:45] seed 1 L07_v r48: delta NLL +0.04816
+[01:00:13] seed 1 L07_v r64: delta NLL +0.04154
+[01:00:41] seed 1 L07_v r80: delta NLL +0.03588
+[01:01:09] seed 1 L07_v r96: delta NLL +0.02934
+[01:01:37] seed 1 L07_v r112: delta NLL +0.02278
+[01:01:37] seed 1 L07_v r128: delta NLL +0.00000
+[01:02:04] seed 1 L08_k r16: delta NLL +0.01245
+[01:02:32] seed 1 L08_k r32: delta NLL +0.00852
+[01:03:00] seed 1 L08_k r48: delta NLL +0.00666
+[01:03:28] seed 1 L08_k r64: delta NLL +0.00540
+[01:03:56] seed 1 L08_k r80: delta NLL +0.00409
+[01:04:24] seed 1 L08_k r96: delta NLL +0.00337
+[01:04:52] seed 1 L08_k r112: delta NLL +0.00218
+[01:04:52] seed 1 L08_k r128: delta NLL +0.00000
+[01:05:19] seed 1 L08_v r16: delta NLL +0.39751
+[01:05:47] seed 1 L08_v r32: delta NLL +0.17463
+[01:06:15] seed 1 L08_v r48: delta NLL +0.11193
+[01:06:43] seed 1 L08_v r64: delta NLL +0.07928
+[01:07:11] seed 1 L08_v r80: delta NLL +0.06321
+[01:07:39] seed 1 L08_v r96: delta NLL +0.03832
+[01:08:06] seed 1 L08_v r112: delta NLL +0.01377
+[01:08:06] seed 1 L08_v r128: delta NLL +0.00000
+[01:08:34] seed 1 L09_k r16: delta NLL +0.03911
+[01:09:02] seed 1 L09_k r32: delta NLL +0.03115
+[01:09:30] seed 1 L09_k r48: delta NLL +0.02988
+[01:09:58] seed 1 L09_k r64: delta NLL +0.03550
+[01:10:26] seed 1 L09_k r80: delta NLL +0.05489
+[01:10:54] seed 1 L09_k r96: delta NLL +0.02136
+[01:11:22] seed 1 L09_k r112: delta NLL +0.01278
+[01:11:22] seed 1 L09_k r128: delta NLL +0.00000
+[01:11:49] seed 1 L09_v r16: delta NLL +0.04544
+[01:12:17] seed 1 L09_v r32: delta NLL +0.03598
+[01:12:45] seed 1 L09_v r48: delta NLL +0.02963
+[01:13:11] seed 1 L09_v r64: delta NLL +0.02408
+[01:13:37] seed 1 L09_v r80: delta NLL +0.02070
+[01:14:05] seed 1 L09_v r96: delta NLL +0.01523
+[01:14:32] seed 1 L09_v r112: delta NLL +0.01112
+[01:14:32] seed 1 L09_v r128: delta NLL +0.00000
+[01:15:00] seed 1 L10_k r16: delta NLL +0.01834
+[01:15:28] seed 1 L10_k r32: delta NLL +0.01445
+[01:15:56] seed 1 L10_k r48: delta NLL +0.01298
+[01:16:23] seed 1 L10_k r64: delta NLL +0.01096
+[01:16:51] seed 1 L10_k r80: delta NLL +0.00897
+[01:17:19] seed 1 L10_k r96: delta NLL +0.00713
+[01:17:47] seed 1 L10_k r112: delta NLL +0.00458
+[01:17:47] seed 1 L10_k r128: delta NLL +0.00000
+[01:18:14] seed 1 L10_v r16: delta NLL +0.10578
+[01:18:42] seed 1 L10_v r32: delta NLL +0.08785
+[01:19:10] seed 1 L10_v r48: delta NLL +0.07080
+[01:19:38] seed 1 L10_v r64: delta NLL +0.05952
+[01:20:05] seed 1 L10_v r80: delta NLL +0.04746
+[01:20:33] seed 1 L10_v r96: delta NLL +0.03846
+[01:21:01] seed 1 L10_v r112: delta NLL +0.02866
+[01:21:01] seed 1 L10_v r128: delta NLL +0.00000
+[01:21:29] seed 1 L11_k r16: delta NLL +0.11478
+[01:21:56] seed 1 L11_k r32: delta NLL +0.03524
+[01:22:24] seed 1 L11_k r48: delta NLL +0.02569
+[01:22:52] seed 1 L11_k r64: delta NLL +0.03292
+[01:23:19] seed 1 L11_k r80: delta NLL +0.02539
+[01:23:47] seed 1 L11_k r96: delta NLL +0.00441
+[01:24:15] seed 1 L11_k r112: delta NLL +0.00035
+[01:24:15] seed 1 L11_k r128: delta NLL +0.00000
+[01:24:42] seed 1 L11_v r16: delta NLL +0.11307
+[01:25:10] seed 1 L11_v r32: delta NLL +0.09215
+[01:25:37] seed 1 L11_v r48: delta NLL +0.08555
+[01:26:05] seed 1 L11_v r64: delta NLL +0.07222
+[01:26:33] seed 1 L11_v r80: delta NLL +0.06021
+[01:27:00] seed 1 L11_v r96: delta NLL +0.05263
+[01:27:28] seed 1 L11_v r112: delta NLL +0.04592
+[01:27:28] seed 1 L11_v r128: delta NLL +0.00000
+[01:27:56] seed 1 L12_k r16: delta NLL +0.01342
+[01:28:23] seed 1 L12_k r32: delta NLL +0.01051
+[01:28:51] seed 1 L12_k r48: delta NLL +0.00889
+[01:29:19] seed 1 L12_k r64: delta NLL +0.00793
+[01:29:46] seed 1 L12_k r80: delta NLL +0.00636
+[01:30:14] seed 1 L12_k r96: delta NLL +0.00350
+[01:30:42] seed 1 L12_k r112: delta NLL +0.00178
+[01:30:42] seed 1 L12_k r128: delta NLL +0.00000
+[01:31:09] seed 1 L12_v r16: delta NLL +0.04601
+[01:31:37] seed 1 L12_v r32: delta NLL +0.03567
+[01:32:05] seed 1 L12_v r48: delta NLL +0.02708
+[01:32:32] seed 1 L12_v r64: delta NLL +0.02023
+[01:33:00] seed 1 L12_v r80: delta NLL +0.01460
+[01:33:28] seed 1 L12_v r96: delta NLL +0.00920
+[01:33:56] seed 1 L12_v r112: delta NLL +0.00508
+[01:33:56] seed 1 L12_v r128: delta NLL +0.00000
+[01:34:23] seed 1 L13_k r16: delta NLL +0.02261
+[01:34:51] seed 1 L13_k r32: delta NLL +0.01808
+[01:35:19] seed 1 L13_k r48: delta NLL +0.01565
+[01:35:46] seed 1 L13_k r64: delta NLL +0.01435
+[01:36:14] seed 1 L13_k r80: delta NLL +0.01034
+[01:36:42] seed 1 L13_k r96: delta NLL +0.00438
+[01:37:09] seed 1 L13_k r112: delta NLL +0.00210
+[01:37:09] seed 1 L13_k r128: delta NLL +0.00000
+[01:37:37] seed 1 L13_v r16: delta NLL +0.02668
+[01:38:05] seed 1 L13_v r32: delta NLL +0.02269
+[01:38:33] seed 1 L13_v r48: delta NLL +0.01881
+[01:39:00] seed 1 L13_v r64: delta NLL +0.01556
+[01:39:28] seed 1 L13_v r80: delta NLL +0.01147
+[01:39:56] seed 1 L13_v r96: delta NLL +0.00812
+[01:40:23] seed 1 L13_v r112: delta NLL +0.00438
+[01:40:23] seed 1 L13_v r128: delta NLL +0.00000
+[01:40:51] seed 1 L14_k r16: delta NLL +0.02532
+[01:41:19] seed 1 L14_k r32: delta NLL +0.01707
+[01:41:46] seed 1 L14_k r48: delta NLL +0.01471
+[01:42:14] seed 1 L14_k r64: delta NLL +0.00903
+[01:42:41] seed 1 L14_k r80: delta NLL +0.00683
+[01:43:09] seed 1 L14_k r96: delta NLL +0.00412
+[01:43:37] seed 1 L14_k r112: delta NLL +0.00181
+[01:43:37] seed 1 L14_k r128: delta NLL +0.00000
+[01:44:04] seed 1 L14_v r16: delta NLL +0.08731
+[01:44:32] seed 1 L14_v r32: delta NLL +0.07022
+[01:45:00] seed 1 L14_v r48: delta NLL +0.05409
+[01:45:27] seed 1 L14_v r64: delta NLL +0.04065
+[01:45:55] seed 1 L14_v r80: delta NLL +0.02953
+[01:46:23] seed 1 L14_v r96: delta NLL +0.01875
+[01:46:50] seed 1 L14_v r112: delta NLL +0.01033
+[01:46:50] seed 1 L14_v r128: delta NLL +0.00000
+[01:47:18] seed 1 L15_k r16: delta NLL +0.01459
+[01:47:46] seed 1 L15_k r32: delta NLL +0.01247
+[01:48:14] seed 1 L15_k r48: delta NLL +0.01004
+[01:48:41] seed 1 L15_k r64: delta NLL +0.00785
+[01:49:09] seed 1 L15_k r80: delta NLL +0.00474
+[01:49:37] seed 1 L15_k r96: delta NLL +0.00293
+[01:50:05] seed 1 L15_k r112: delta NLL +0.00139
+[01:50:05] seed 1 L15_k r128: delta NLL +0.00000
+[01:50:32] seed 1 L15_v r16: delta NLL +0.05332
+[01:51:00] seed 1 L15_v r32: delta NLL +0.04334
+[01:51:28] seed 1 L15_v r48: delta NLL +0.03440
+[01:51:55] seed 1 L15_v r64: delta NLL +0.02333
+[01:52:23] seed 1 L15_v r80: delta NLL +0.01389
+[01:52:51] seed 1 L15_v r96: delta NLL +0.00844
+[01:53:19] seed 1 L15_v r112: delta NLL +0.00362
+[01:53:19] seed 1 L15_v r128: delta NLL +0.00000
+[01:53:46] seed 1 L16_k r16: delta NLL +0.04522
+[01:54:14] seed 1 L16_k r32: delta NLL +0.03659
+[01:54:42] seed 1 L16_k r48: delta NLL +0.02993
+[01:55:09] seed 1 L16_k r64: delta NLL +0.01034
+[01:55:37] seed 1 L16_k r80: delta NLL +0.00244
+[01:56:05] seed 1 L16_k r96: delta NLL +0.00097
+[01:56:32] seed 1 L16_k r112: delta NLL +0.00025
+[01:56:32] seed 1 L16_k r128: delta NLL +0.00000
+[01:57:00] seed 1 L16_v r16: delta NLL +0.04696
+[01:57:28] seed 1 L16_v r32: delta NLL +0.03222
+[01:57:55] seed 1 L16_v r48: delta NLL +0.02136
+[01:58:23] seed 1 L16_v r64: delta NLL +0.01356
+[01:58:51] seed 1 L16_v r80: delta NLL +0.00810
+[01:59:18] seed 1 L16_v r96: delta NLL +0.00477
+[01:59:46] seed 1 L16_v r112: delta NLL +0.00252
+[01:59:46] seed 1 L16_v r128: delta NLL +0.00000
+[02:00:14] seed 1 L17_k r16: delta NLL +0.02341
+[02:00:41] seed 1 L17_k r32: delta NLL +0.01937
+[02:01:09] seed 1 L17_k r48: delta NLL +0.01411
+[02:01:37] seed 1 L17_k r64: delta NLL +0.01202
+[02:02:04] seed 1 L17_k r80: delta NLL +0.00873
+[02:02:32] seed 1 L17_k r96: delta NLL +0.00542
+[02:02:59] seed 1 L17_k r112: delta NLL +0.00278
+[02:02:59] seed 1 L17_k r128: delta NLL +0.00000
+[02:03:27] seed 1 L17_v r16: delta NLL +0.07249
+[02:03:55] seed 1 L17_v r32: delta NLL +0.05559
+[02:04:22] seed 1 L17_v r48: delta NLL +0.04168
+[02:04:50] seed 1 L17_v r64: delta NLL +0.02862
+[02:05:18] seed 1 L17_v r80: delta NLL +0.02099
+[02:05:46] seed 1 L17_v r96: delta NLL +0.01469
+[02:06:13] seed 1 L17_v r112: delta NLL +0.00942
+[02:06:13] seed 1 L17_v r128: delta NLL +0.00000
+[02:06:41] seed 1 L18_k r16: delta NLL +0.01734
+[02:07:08] seed 1 L18_k r32: delta NLL +0.01552
+[02:07:36] seed 1 L18_k r48: delta NLL +0.01458
+[02:08:04] seed 1 L18_k r64: delta NLL +0.01363
+[02:08:32] seed 1 L18_k r80: delta NLL +0.01192
+[02:08:59] seed 1 L18_k r96: delta NLL +0.00944
+[02:09:27] seed 1 L18_k r112: delta NLL +0.00649
+[02:09:27] seed 1 L18_k r128: delta NLL +0.00000
+[02:09:55] seed 1 L18_v r16: delta NLL +0.02616
+[02:10:22] seed 1 L18_v r32: delta NLL +0.02102
+[02:10:50] seed 1 L18_v r48: delta NLL +0.01705
+[02:11:18] seed 1 L18_v r64: delta NLL +0.01315
+[02:11:45] seed 1 L18_v r80: delta NLL +0.00972
+[02:12:13] seed 1 L18_v r96: delta NLL +0.00743
+[02:12:41] seed 1 L18_v r112: delta NLL +0.00500
+[02:12:41] seed 1 L18_v r128: delta NLL +0.00000
+[02:13:09] seed 1 L19_k r16: delta NLL +0.01524
+[02:13:36] seed 1 L19_k r32: delta NLL +0.01234
+[02:14:04] seed 1 L19_k r48: delta NLL +0.01028
+[02:14:32] seed 1 L19_k r64: delta NLL +0.00728
+[02:15:00] seed 1 L19_k r80: delta NLL +0.00432
+[02:15:27] seed 1 L19_k r96: delta NLL +0.00210
+[02:15:55] seed 1 L19_k r112: delta NLL +0.00100
+[02:15:55] seed 1 L19_k r128: delta NLL +0.00000
+[02:16:23] seed 1 L19_v r16: delta NLL +0.03843
+[02:16:50] seed 1 L19_v r32: delta NLL +0.03333
+[02:17:18] seed 1 L19_v r48: delta NLL +0.02909
+[02:17:45] seed 1 L19_v r64: delta NLL +0.02464
+[02:18:13] seed 1 L19_v r80: delta NLL +0.02097
+[02:18:41] seed 1 L19_v r96: delta NLL +0.01598
+[02:19:08] seed 1 L19_v r112: delta NLL +0.00859
+[02:19:08] seed 1 L19_v r128: delta NLL +0.00000
+[02:19:36] seed 1 L20_k r16: delta NLL +0.02617
+[02:20:03] seed 1 L20_k r32: delta NLL +0.01882
+[02:20:31] seed 1 L20_k r48: delta NLL +0.00833
+[02:20:59] seed 1 L20_k r64: delta NLL +0.00471
+[02:21:26] seed 1 L20_k r80: delta NLL +0.00311
+[02:21:54] seed 1 L20_k r96: delta NLL +0.00152
+[02:22:22] seed 1 L20_k r112: delta NLL +0.00112
+[02:22:22] seed 1 L20_k r128: delta NLL +0.00000
+[02:22:49] seed 1 L20_v r16: delta NLL +0.07008
+[02:23:17] seed 1 L20_v r32: delta NLL +0.05453
+[02:23:45] seed 1 L20_v r48: delta NLL +0.04315
+[02:24:12] seed 1 L20_v r64: delta NLL +0.03398
+[02:24:40] seed 1 L20_v r80: delta NLL +0.02726
+[02:25:08] seed 1 L20_v r96: delta NLL +0.01998
+[02:25:35] seed 1 L20_v r112: delta NLL +0.01252
+[02:25:35] seed 1 L20_v r128: delta NLL +0.00000
+[02:26:03] seed 1 L21_k r16: delta NLL +0.03297
+[02:26:31] seed 1 L21_k r32: delta NLL +0.01729
+[02:26:58] seed 1 L21_k r48: delta NLL +0.00500
+[02:27:26] seed 1 L21_k r64: delta NLL +0.00171
+[02:27:54] seed 1 L21_k r80: delta NLL +0.00075
+[02:28:22] seed 1 L21_k r96: delta NLL +0.00043
+[02:28:49] seed 1 L21_k r112: delta NLL +0.00017
+[02:28:49] seed 1 L21_k r128: delta NLL +0.00000
+[02:29:17] seed 1 L21_v r16: delta NLL +0.05216
+[02:29:45] seed 1 L21_v r32: delta NLL +0.03872
+[02:30:12] seed 1 L21_v r48: delta NLL +0.02811
+[02:30:40] seed 1 L21_v r64: delta NLL +0.02048
+[02:31:08] seed 1 L21_v r80: delta NLL +0.01485
+[02:31:36] seed 1 L21_v r96: delta NLL +0.00436
+[02:32:03] seed 1 L21_v r112: delta NLL +0.00178
+[02:32:03] seed 1 L21_v r128: delta NLL +0.00000
+[02:32:31] seed 1 L22_k r16: delta NLL +0.02275
+[02:32:59] seed 1 L22_k r32: delta NLL +0.01371
+[02:33:27] seed 1 L22_k r48: delta NLL +0.00410
+[02:33:54] seed 1 L22_k r64: delta NLL +0.00103
+[02:34:22] seed 1 L22_k r80: delta NLL +0.00036
+[02:34:50] seed 1 L22_k r96: delta NLL +0.00024
+[02:35:18] seed 1 L22_k r112: delta NLL +0.00016
+[02:35:18] seed 1 L22_k r128: delta NLL +0.00000
+[02:35:46] seed 1 L22_v r16: delta NLL +0.01725
+[02:36:13] seed 1 L22_v r32: delta NLL +0.01000
+[02:36:41] seed 1 L22_v r48: delta NLL +0.00493
+[02:37:09] seed 1 L22_v r64: delta NLL +0.00191
+[02:37:37] seed 1 L22_v r80: delta NLL +0.00058
+[02:38:05] seed 1 L22_v r96: delta NLL +0.00027
+[02:38:33] seed 1 L22_v r112: delta NLL +0.00009
+[02:38:33] seed 1 L22_v r128: delta NLL +0.00000
+[02:39:01] seed 1 L23_k r16: delta NLL +0.01344
+[02:39:29] seed 1 L23_k r32: delta NLL +0.01097
+[02:39:57] seed 1 L23_k r48: delta NLL +0.00842
+[02:40:25] seed 1 L23_k r64: delta NLL +0.00629
+[02:40:52] seed 1 L23_k r80: delta NLL +0.00100
+[02:41:20] seed 1 L23_k r96: delta NLL +0.00008
+[02:41:48] seed 1 L23_k r112: delta NLL +0.00002
+[02:41:48] seed 1 L23_k r128: delta NLL +0.00000
+[02:42:16] seed 1 L23_v r16: delta NLL +0.02599
+[02:42:44] seed 1 L23_v r32: delta NLL +0.01959
+[02:43:12] seed 1 L23_v r48: delta NLL +0.01377
+[02:43:40] seed 1 L23_v r64: delta NLL +0.00829
+[02:44:08] seed 1 L23_v r80: delta NLL +0.00421
+[02:44:35] seed 1 L23_v r96: delta NLL +0.00351
+[02:45:03] seed 1 L23_v r112: delta NLL +0.00274
+[02:45:03] seed 1 L23_v r128: delta NLL +0.00000
+[02:45:03] Evaluating loss_b75_seed1
+[02:54:30] Evaluating loss_b50_seed1
+[03:03:31] Evaluating loss_b25_seed1
+[03:13:04] seed 2 L00_k r16: delta NLL +0.00209
+[03:13:27] seed 2 L00_k r32: delta NLL +0.00126
+[03:13:51] seed 2 L00_k r48: delta NLL +0.00134
+[03:14:16] seed 2 L00_k r64: delta NLL +0.00118
+[03:14:43] seed 2 L00_k r80: delta NLL +0.00017
+[03:15:09] seed 2 L00_k r96: delta NLL +0.00002
+[03:15:36] seed 2 L00_k r112: delta NLL +0.00001
+[03:15:36] seed 2 L00_k r128: delta NLL +0.00000
+[03:16:03] seed 2 L00_v r16: delta NLL +0.14025
+[03:16:31] seed 2 L00_v r32: delta NLL +0.06859
+[03:16:58] seed 2 L00_v r48: delta NLL +0.02671
+[03:17:26] seed 2 L00_v r64: delta NLL +0.01694
+[03:17:53] seed 2 L00_v r80: delta NLL +0.00811
+[03:18:20] seed 2 L00_v r96: delta NLL +0.00387
+[03:18:48] seed 2 L00_v r112: delta NLL +0.00066
+[03:18:48] seed 2 L00_v r128: delta NLL +0.00000
+[03:19:15] seed 2 L01_k r16: delta NLL +0.01179
+[03:19:43] seed 2 L01_k r32: delta NLL +0.00568
+[03:20:10] seed 2 L01_k r48: delta NLL +0.00298
+[03:20:38] seed 2 L01_k r64: delta NLL +0.00191
+[03:21:05] seed 2 L01_k r80: delta NLL +0.00142
+[03:21:33] seed 2 L01_k r96: delta NLL +0.00085
+[03:22:00] seed 2 L01_k r112: delta NLL +0.00052
+[03:22:00] seed 2 L01_k r128: delta NLL +0.00000
+[03:22:29] seed 2 L01_v r16: delta NLL +0.14808
+[03:23:00] seed 2 L01_v r32: delta NLL +0.09734
+[03:23:29] seed 2 L01_v r48: delta NLL +0.06471
+[03:23:56] seed 2 L01_v r64: delta NLL +0.04054
+[03:24:23] seed 2 L01_v r80: delta NLL +0.02623
+[03:24:50] seed 2 L01_v r96: delta NLL +0.01533
+[03:25:17] seed 2 L01_v r112: delta NLL +0.00744
+[03:25:17] seed 2 L01_v r128: delta NLL +0.00000
+[03:25:48] seed 2 L02_k r16: delta NLL +0.01580
+[03:26:16] seed 2 L02_k r32: delta NLL +0.01002
+[03:26:45] seed 2 L02_k r48: delta NLL +0.00517
+[03:27:13] seed 2 L02_k r64: delta NLL +0.00319
+[03:27:41] seed 2 L02_k r80: delta NLL +0.00189
+[03:28:09] seed 2 L02_k r96: delta NLL +0.00125
+[03:28:38] seed 2 L02_k r112: delta NLL +0.00075
+[03:28:38] seed 2 L02_k r128: delta NLL +0.00000
+[03:29:06] seed 2 L02_v r16: delta NLL +0.17731
+[03:29:34] seed 2 L02_v r32: delta NLL +0.11826
+[03:30:03] seed 2 L02_v r48: delta NLL +0.08068
+[03:30:31] seed 2 L02_v r64: delta NLL +0.05511
+[03:30:59] seed 2 L02_v r80: delta NLL +0.03453
+[03:31:28] seed 2 L02_v r96: delta NLL +0.01883
+[03:31:56] seed 2 L02_v r112: delta NLL +0.00969
+[03:31:56] seed 2 L02_v r128: delta NLL +0.00000
+[03:32:25] seed 2 L03_k r16: delta NLL +0.04165
+[03:32:53] seed 2 L03_k r32: delta NLL +0.03712
+[03:33:21] seed 2 L03_k r48: delta NLL +0.02716
+[03:33:50] seed 2 L03_k r64: delta NLL +0.02287
+[03:34:18] seed 2 L03_k r80: delta NLL +0.01131
+[03:34:46] seed 2 L03_k r96: delta NLL +0.00358
+[03:35:15] seed 2 L03_k r112: delta NLL +0.00129
+[03:35:15] seed 2 L03_k r128: delta NLL +0.00000
+[03:35:41] seed 2 L03_v r16: delta NLL +0.15064
+[03:36:07] seed 2 L03_v r32: delta NLL +0.12278
+[03:36:34] seed 2 L03_v r48: delta NLL +0.10476
+[03:37:02] seed 2 L03_v r64: delta NLL +0.08902
+[03:37:31] seed 2 L03_v r80: delta NLL +0.07749
+[03:38:00] seed 2 L03_v r96: delta NLL +0.04355
+[03:38:29] seed 2 L03_v r112: delta NLL +0.03165
+[03:38:29] seed 2 L03_v r128: delta NLL +0.00000
+[03:38:57] seed 2 L04_k r16: delta NLL +0.02351
+[03:39:26] seed 2 L04_k r32: delta NLL +0.01729
+[03:39:55] seed 2 L04_k r48: delta NLL +0.01328
+[03:40:22] seed 2 L04_k r64: delta NLL +0.01030
+[03:40:48] seed 2 L04_k r80: delta NLL +0.00877
+[03:41:15] seed 2 L04_k r96: delta NLL +0.00596
+[03:41:42] seed 2 L04_k r112: delta NLL +0.00234
+[03:41:42] seed 2 L04_k r128: delta NLL +0.00000
+[03:42:10] seed 2 L04_v r16: delta NLL +1.52014
+[03:42:39] seed 2 L04_v r32: delta NLL +1.49359
+[03:43:07] seed 2 L04_v r48: delta NLL +1.46584
+[03:43:36] seed 2 L04_v r64: delta NLL +0.95898
+[03:44:04] seed 2 L04_v r80: delta NLL +0.63767
+[03:44:33] seed 2 L04_v r96: delta NLL +0.28620
+[03:45:01] seed 2 L04_v r112: delta NLL +0.15259
+[03:45:01] seed 2 L04_v r128: delta NLL +0.00000
+[03:45:30] seed 2 L05_k r16: delta NLL +0.02995
+[03:45:58] seed 2 L05_k r32: delta NLL +0.02516
+[03:46:26] seed 2 L05_k r48: delta NLL +0.01964
+[03:46:55] seed 2 L05_k r64: delta NLL +0.01853
+[03:47:23] seed 2 L05_k r80: delta NLL +0.01541
+[03:47:52] seed 2 L05_k r96: delta NLL +0.01307
+[03:48:20] seed 2 L05_k r112: delta NLL +0.00987
+[03:48:20] seed 2 L05_k r128: delta NLL +0.00000
+[03:48:49] seed 2 L05_v r16: delta NLL +0.41667
+[03:49:17] seed 2 L05_v r32: delta NLL +0.39853
+[03:49:45] seed 2 L05_v r48: delta NLL +0.37535
+[03:50:14] seed 2 L05_v r64: delta NLL +0.35318
+[03:50:42] seed 2 L05_v r80: delta NLL +0.29323
+[03:51:09] seed 2 L05_v r96: delta NLL +0.26747
+[03:51:35] seed 2 L05_v r112: delta NLL +0.18648
+[03:51:35] seed 2 L05_v r128: delta NLL +0.00000
+[03:52:02] seed 2 L06_k r16: delta NLL +0.01713
+[03:52:32] seed 2 L06_k r32: delta NLL +0.01385
+[03:53:02] seed 2 L06_k r48: delta NLL +0.01153
+[03:53:31] seed 2 L06_k r64: delta NLL +0.01043
+[03:53:58] seed 2 L06_k r80: delta NLL +0.00926
+[03:54:25] seed 2 L06_k r96: delta NLL +0.00701
+[03:54:52] seed 2 L06_k r112: delta NLL +0.00334
+[03:54:52] seed 2 L06_k r128: delta NLL +0.00000
+[03:55:19] seed 2 L06_v r16: delta NLL +0.39957
+[03:55:46] seed 2 L06_v r32: delta NLL +0.18505
+[03:56:14] seed 2 L06_v r48: delta NLL +0.06679
+[03:56:43] seed 2 L06_v r64: delta NLL +0.04058
+[03:57:11] seed 2 L06_v r80: delta NLL +0.02039
+[03:57:40] seed 2 L06_v r96: delta NLL +0.01193
+[03:58:08] seed 2 L06_v r112: delta NLL +0.00593
+[03:58:08] seed 2 L06_v r128: delta NLL +0.00000
+[03:58:37] seed 2 L07_k r16: delta NLL +0.02222
+[03:59:05] seed 2 L07_k r32: delta NLL +0.01948
+[03:59:34] seed 2 L07_k r48: delta NLL +0.01831
+[04:00:02] seed 2 L07_k r64: delta NLL +0.01732
+[04:00:31] seed 2 L07_k r80: delta NLL +0.01765
+[04:00:59] seed 2 L07_k r96: delta NLL +0.01506
+[04:01:28] seed 2 L07_k r112: delta NLL +0.01168
+[04:01:28] seed 2 L07_k r128: delta NLL +0.00000
+[04:01:56] seed 2 L07_v r16: delta NLL +0.06631
+[04:02:25] seed 2 L07_v r32: delta NLL +0.05786
+[04:02:53] seed 2 L07_v r48: delta NLL +0.05000
+[04:03:22] seed 2 L07_v r64: delta NLL +0.04398
+[04:03:50] seed 2 L07_v r80: delta NLL +0.03801
+[04:04:18] seed 2 L07_v r96: delta NLL +0.03163
+[04:04:47] seed 2 L07_v r112: delta NLL +0.02525
+[04:04:47] seed 2 L07_v r128: delta NLL +0.00000
+[04:05:15] seed 2 L08_k r16: delta NLL +0.01348
+[04:05:43] seed 2 L08_k r32: delta NLL +0.00900
+[04:06:12] seed 2 L08_k r48: delta NLL +0.00653
+[04:06:40] seed 2 L08_k r64: delta NLL +0.00521
+[04:07:08] seed 2 L08_k r80: delta NLL +0.00337
+[04:07:37] seed 2 L08_k r96: delta NLL +0.00265
+[04:08:05] seed 2 L08_k r112: delta NLL +0.00175
+[04:08:05] seed 2 L08_k r128: delta NLL +0.00000
+[04:08:33] seed 2 L08_v r16: delta NLL +0.40295
+[04:09:02] seed 2 L08_v r32: delta NLL +0.18242
+[04:09:30] seed 2 L08_v r48: delta NLL +0.12220
+[04:09:58] seed 2 L08_v r64: delta NLL +0.08947
+[04:10:27] seed 2 L08_v r80: delta NLL +0.07168
+[04:10:55] seed 2 L08_v r96: delta NLL +0.04214
+[04:11:24] seed 2 L08_v r112: delta NLL +0.01370
+[04:11:24] seed 2 L08_v r128: delta NLL +0.00000
+[04:11:52] seed 2 L09_k r16: delta NLL +0.04209
+[04:12:20] seed 2 L09_k r32: delta NLL +0.03367
+[04:12:47] seed 2 L09_k r48: delta NLL +0.03352
+[04:13:13] seed 2 L09_k r64: delta NLL +0.03639
+[04:13:40] seed 2 L09_k r80: delta NLL +0.05284
+[04:14:08] seed 2 L09_k r96: delta NLL +0.02106
+[04:14:38] seed 2 L09_k r112: delta NLL +0.01305
+[04:14:38] seed 2 L09_k r128: delta NLL +0.00000
+[04:15:07] seed 2 L09_v r16: delta NLL +0.04753
+[04:15:34] seed 2 L09_v r32: delta NLL +0.03905
+[04:16:02] seed 2 L09_v r48: delta NLL +0.03250
+[04:16:30] seed 2 L09_v r64: delta NLL +0.02715
+[04:16:57] seed 2 L09_v r80: delta NLL +0.02289
+[04:17:25] seed 2 L09_v r96: delta NLL +0.01605
+[04:17:53] seed 2 L09_v r112: delta NLL +0.01129
+[04:17:53] seed 2 L09_v r128: delta NLL +0.00000
+[04:18:20] seed 2 L10_k r16: delta NLL +0.02008
+[04:18:48] seed 2 L10_k r32: delta NLL +0.01578
+[04:19:15] seed 2 L10_k r48: delta NLL +0.01433
+[04:19:43] seed 2 L10_k r64: delta NLL +0.01216
+[04:20:11] seed 2 L10_k r80: delta NLL +0.01015
+[04:20:38] seed 2 L10_k r96: delta NLL +0.00834
+[04:21:06] seed 2 L10_k r112: delta NLL +0.00541
+[04:21:06] seed 2 L10_k r128: delta NLL +0.00000
+[04:21:33] seed 2 L10_v r16: delta NLL +0.10689
+[04:22:01] seed 2 L10_v r32: delta NLL +0.08825
+[04:22:29] seed 2 L10_v r48: delta NLL +0.07224
+[04:22:56] seed 2 L10_v r64: delta NLL +0.06096
+[04:23:24] seed 2 L10_v r80: delta NLL +0.04935
+[04:23:51] seed 2 L10_v r96: delta NLL +0.03997
+[04:24:19] seed 2 L10_v r112: delta NLL +0.02940
+[04:24:19] seed 2 L10_v r128: delta NLL +0.00000
+[04:24:46] seed 2 L11_k r16: delta NLL +0.11465
+[04:25:14] seed 2 L11_k r32: delta NLL +0.03809
+[04:25:42] seed 2 L11_k r48: delta NLL +0.02858
+[04:26:09] seed 2 L11_k r64: delta NLL +0.03604
+[04:26:37] seed 2 L11_k r80: delta NLL +0.02882
+[04:27:04] seed 2 L11_k r96: delta NLL +0.00504
+[04:27:32] seed 2 L11_k r112: delta NLL +0.00053
+[04:27:32] seed 2 L11_k r128: delta NLL +0.00000
+[04:28:00] seed 2 L11_v r16: delta NLL +0.11722
+[04:28:27] seed 2 L11_v r32: delta NLL +0.09575
+[04:28:55] seed 2 L11_v r48: delta NLL +0.08935
+[04:29:22] seed 2 L11_v r64: delta NLL +0.07478
+[04:29:50] seed 2 L11_v r80: delta NLL +0.06069
+[04:30:18] seed 2 L11_v r96: delta NLL +0.05163
+[04:30:45] seed 2 L11_v r112: delta NLL +0.04519
+[04:30:45] seed 2 L11_v r128: delta NLL +0.00000
+[04:31:13] seed 2 L12_k r16: delta NLL +0.01355
+[04:31:40] seed 2 L12_k r32: delta NLL +0.00979
+[04:32:08] seed 2 L12_k r48: delta NLL +0.00817
+[04:32:36] seed 2 L12_k r64: delta NLL +0.00718
+[04:33:03] seed 2 L12_k r80: delta NLL +0.00550
+[04:33:31] seed 2 L12_k r96: delta NLL +0.00303
+[04:33:59] seed 2 L12_k r112: delta NLL +0.00155
+[04:33:59] seed 2 L12_k r128: delta NLL +0.00000
+[04:34:26] seed 2 L12_v r16: delta NLL +0.05150
+[04:34:54] seed 2 L12_v r32: delta NLL +0.04129
+[04:35:21] seed 2 L12_v r48: delta NLL +0.03190
+[04:35:49] seed 2 L12_v r64: delta NLL +0.02340
+[04:36:16] seed 2 L12_v r80: delta NLL +0.01726
+[04:36:44] seed 2 L12_v r96: delta NLL +0.01148
+[04:37:11] seed 2 L12_v r112: delta NLL +0.00650
+[04:37:11] seed 2 L12_v r128: delta NLL +0.00000
+[04:37:39] seed 2 L13_k r16: delta NLL +0.02591
+[04:38:07] seed 2 L13_k r32: delta NLL +0.01945
+[04:38:34] seed 2 L13_k r48: delta NLL +0.01723
+[04:39:02] seed 2 L13_k r64: delta NLL +0.01497
+[04:39:29] seed 2 L13_k r80: delta NLL +0.01060
+[04:39:57] seed 2 L13_k r96: delta NLL +0.00428
+[04:40:25] seed 2 L13_k r112: delta NLL +0.00195
+[04:40:25] seed 2 L13_k r128: delta NLL +0.00000
+[04:40:52] seed 2 L13_v r16: delta NLL +0.02778
+[04:41:20] seed 2 L13_v r32: delta NLL +0.02360
+[04:41:47] seed 2 L13_v r48: delta NLL +0.01930
+[04:42:15] seed 2 L13_v r64: delta NLL +0.01641
+[04:42:43] seed 2 L13_v r80: delta NLL +0.01207
+[04:43:10] seed 2 L13_v r96: delta NLL +0.00833
+[04:43:38] seed 2 L13_v r112: delta NLL +0.00432
+[04:43:38] seed 2 L13_v r128: delta NLL +0.00000
+[04:44:06] seed 2 L14_k r16: delta NLL +0.02834
+[04:44:33] seed 2 L14_k r32: delta NLL +0.01852
+[04:45:01] seed 2 L14_k r48: delta NLL +0.01545
+[04:45:28] seed 2 L14_k r64: delta NLL +0.00954
+[04:45:56] seed 2 L14_k r80: delta NLL +0.00708
+[04:46:24] seed 2 L14_k r96: delta NLL +0.00443
+[04:46:52] seed 2 L14_k r112: delta NLL +0.00183
+[04:46:52] seed 2 L14_k r128: delta NLL +0.00000
+[04:47:19] seed 2 L14_v r16: delta NLL +0.08985
+[04:47:47] seed 2 L14_v r32: delta NLL +0.07264
+[04:48:15] seed 2 L14_v r48: delta NLL +0.05605
+[04:48:42] seed 2 L14_v r64: delta NLL +0.04189
+[04:49:10] seed 2 L14_v r80: delta NLL +0.03067
+[04:49:38] seed 2 L14_v r96: delta NLL +0.01962
+[04:50:06] seed 2 L14_v r112: delta NLL +0.01115
+[04:50:06] seed 2 L14_v r128: delta NLL +0.00000
+[04:50:33] seed 2 L15_k r16: delta NLL +0.01571
+[04:51:01] seed 2 L15_k r32: delta NLL +0.01302
+[04:51:29] seed 2 L15_k r48: delta NLL +0.01114
+[04:51:57] seed 2 L15_k r64: delta NLL +0.00902
+[04:52:25] seed 2 L15_k r80: delta NLL +0.00561
+[04:52:52] seed 2 L15_k r96: delta NLL +0.00330
+[04:53:20] seed 2 L15_k r112: delta NLL +0.00136
+[04:53:20] seed 2 L15_k r128: delta NLL +0.00000
+[04:53:48] seed 2 L15_v r16: delta NLL +0.05981
+[04:54:16] seed 2 L15_v r32: delta NLL +0.04870
+[04:54:43] seed 2 L15_v r48: delta NLL +0.03850
+[04:55:11] seed 2 L15_v r64: delta NLL +0.02587
+[04:55:39] seed 2 L15_v r80: delta NLL +0.01512
+[04:56:07] seed 2 L15_v r96: delta NLL +0.00910
+[04:56:35] seed 2 L15_v r112: delta NLL +0.00379
+[04:56:35] seed 2 L15_v r128: delta NLL +0.00000
+[04:57:02] seed 2 L16_k r16: delta NLL +0.05111
+[04:57:30] seed 2 L16_k r32: delta NLL +0.04008
+[04:57:58] seed 2 L16_k r48: delta NLL +0.03117
+[04:58:26] seed 2 L16_k r64: delta NLL +0.01082
+[04:58:54] seed 2 L16_k r80: delta NLL +0.00253
+[04:59:22] seed 2 L16_k r96: delta NLL +0.00099
+[04:59:49] seed 2 L16_k r112: delta NLL +0.00035
+[04:59:49] seed 2 L16_k r128: delta NLL +0.00000
+[05:00:17] seed 2 L16_v r16: delta NLL +0.05016
+[05:00:45] seed 2 L16_v r32: delta NLL +0.03298
+[05:01:16] seed 2 L16_v r48: delta NLL +0.02170
+[05:01:46] seed 2 L16_v r64: delta NLL +0.01370
+[05:02:13] seed 2 L16_v r80: delta NLL +0.00814
+[05:02:41] seed 2 L16_v r96: delta NLL +0.00455
+[05:03:09] seed 2 L16_v r112: delta NLL +0.00237
+[05:03:09] seed 2 L16_v r128: delta NLL +0.00000
+[05:03:37] seed 2 L17_k r16: delta NLL +0.02314
+[05:04:05] seed 2 L17_k r32: delta NLL +0.02054
+[05:04:33] seed 2 L17_k r48: delta NLL +0.01554
+[05:05:01] seed 2 L17_k r64: delta NLL +0.01337
+[05:05:29] seed 2 L17_k r80: delta NLL +0.00952
+[05:05:57] seed 2 L17_k r96: delta NLL +0.00608
+[05:06:25] seed 2 L17_k r112: delta NLL +0.00312
+[05:06:25] seed 2 L17_k r128: delta NLL +0.00000
+[05:06:53] seed 2 L17_v r16: delta NLL +0.08216
+[05:07:21] seed 2 L17_v r32: delta NLL +0.06618
+[05:07:49] seed 2 L17_v r48: delta NLL +0.04970
+[05:08:17] seed 2 L17_v r64: delta NLL +0.02998
+[05:08:45] seed 2 L17_v r80: delta NLL +0.02177
+[05:09:13] seed 2 L17_v r96: delta NLL +0.01523
+[05:09:40] seed 2 L17_v r112: delta NLL +0.00987
+[05:09:41] seed 2 L17_v r128: delta NLL +0.00000
+[05:10:08] seed 2 L18_k r16: delta NLL +0.01984
+[05:10:36] seed 2 L18_k r32: delta NLL +0.01791
+[05:11:04] seed 2 L18_k r48: delta NLL +0.01686
+[05:11:32] seed 2 L18_k r64: delta NLL +0.01561
+[05:12:00] seed 2 L18_k r80: delta NLL +0.01362
+[05:12:28] seed 2 L18_k r96: delta NLL +0.01055
+[05:12:56] seed 2 L18_k r112: delta NLL +0.00711
+[05:12:56] seed 2 L18_k r128: delta NLL +0.00000
+[05:13:24] seed 2 L18_v r16: delta NLL +0.02845
+[05:13:52] seed 2 L18_v r32: delta NLL +0.02359
+[05:14:19] seed 2 L18_v r48: delta NLL +0.01924
+[05:14:47] seed 2 L18_v r64: delta NLL +0.01475
+[05:15:15] seed 2 L18_v r80: delta NLL +0.01146
+[05:15:43] seed 2 L18_v r96: delta NLL +0.00847
+[05:16:11] seed 2 L18_v r112: delta NLL +0.00600
+[05:16:11] seed 2 L18_v r128: delta NLL +0.00000
+[05:16:39] seed 2 L19_k r16: delta NLL +0.01647
+[05:17:07] seed 2 L19_k r32: delta NLL +0.01348
+[05:17:35] seed 2 L19_k r48: delta NLL +0.01134
+[05:18:03] seed 2 L19_k r64: delta NLL +0.00811
+[05:18:30] seed 2 L19_k r80: delta NLL +0.00489
+[05:18:58] seed 2 L19_k r96: delta NLL +0.00259
+[05:19:26] seed 2 L19_k r112: delta NLL +0.00127
+[05:19:26] seed 2 L19_k r128: delta NLL +0.00000
+[05:19:54] seed 2 L19_v r16: delta NLL +0.04086
+[05:20:22] seed 2 L19_v r32: delta NLL +0.03533
+[05:20:49] seed 2 L19_v r48: delta NLL +0.03076
+[05:21:17] seed 2 L19_v r64: delta NLL +0.02656
+[05:21:45] seed 2 L19_v r80: delta NLL +0.02260
+[05:22:13] seed 2 L19_v r96: delta NLL +0.01791
+[05:22:41] seed 2 L19_v r112: delta NLL +0.00915
+[05:22:41] seed 2 L19_v r128: delta NLL +0.00000
+[05:23:08] seed 2 L20_k r16: delta NLL +0.02766
+[05:23:34] seed 2 L20_k r32: delta NLL +0.01877
+[05:24:00] seed 2 L20_k r48: delta NLL +0.00843
+[05:24:26] seed 2 L20_k r64: delta NLL +0.00456
+[05:24:54] seed 2 L20_k r80: delta NLL +0.00292
+[05:25:22] seed 2 L20_k r96: delta NLL +0.00148
+[05:25:50] seed 2 L20_k r112: delta NLL +0.00107
+[05:25:50] seed 2 L20_k r128: delta NLL +0.00000
+[05:26:17] seed 2 L20_v r16: delta NLL +0.06923
+[05:26:45] seed 2 L20_v r32: delta NLL +0.05344
+[05:27:13] seed 2 L20_v r48: delta NLL +0.04220
+[05:27:40] seed 2 L20_v r64: delta NLL +0.03317
+[05:28:08] seed 2 L20_v r80: delta NLL +0.02629
+[05:28:36] seed 2 L20_v r96: delta NLL +0.01902
+[05:29:03] seed 2 L20_v r112: delta NLL +0.01233
+[05:29:03] seed 2 L20_v r128: delta NLL +0.00000
+[05:29:31] seed 2 L21_k r16: delta NLL +0.03100
+[05:29:59] seed 2 L21_k r32: delta NLL +0.01711
+[05:30:26] seed 2 L21_k r48: delta NLL +0.00566
+[05:30:54] seed 2 L21_k r64: delta NLL +0.00200
+[05:31:21] seed 2 L21_k r80: delta NLL +0.00083
+[05:31:49] seed 2 L21_k r96: delta NLL +0.00032
+[05:32:16] seed 2 L21_k r112: delta NLL +0.00012
+[05:32:16] seed 2 L21_k r128: delta NLL +0.00000
+[05:32:44] seed 2 L21_v r16: delta NLL +0.04947
+[05:33:12] seed 2 L21_v r32: delta NLL +0.03712
+[05:33:39] seed 2 L21_v r48: delta NLL +0.02748
+[05:34:07] seed 2 L21_v r64: delta NLL +0.02017
+[05:34:35] seed 2 L21_v r80: delta NLL +0.01443
+[05:35:02] seed 2 L21_v r96: delta NLL +0.00436
+[05:35:30] seed 2 L21_v r112: delta NLL +0.00167
+[05:35:30] seed 2 L21_v r128: delta NLL +0.00000
+[05:35:58] seed 2 L22_k r16: delta NLL +0.01971
+[05:36:25] seed 2 L22_k r32: delta NLL +0.01146
+[05:36:53] seed 2 L22_k r48: delta NLL +0.00367
+[05:37:21] seed 2 L22_k r64: delta NLL +0.00107
+[05:37:49] seed 2 L22_k r80: delta NLL +0.00041
+[05:38:17] seed 2 L22_k r96: delta NLL +0.00022
+[05:38:45] seed 2 L22_k r112: delta NLL +0.00013
+[05:38:45] seed 2 L22_k r128: delta NLL +0.00000
+[05:39:13] seed 2 L22_v r16: delta NLL +0.01492
+[05:39:41] seed 2 L22_v r32: delta NLL +0.00875
+[05:40:11] seed 2 L22_v r48: delta NLL +0.00438
+[05:40:41] seed 2 L22_v r64: delta NLL +0.00154
+[05:41:10] seed 2 L22_v r80: delta NLL +0.00055
+[05:41:38] seed 2 L22_v r96: delta NLL +0.00026
+[05:42:06] seed 2 L22_v r112: delta NLL +0.00007
+[05:42:06] seed 2 L22_v r128: delta NLL +0.00000
+[05:42:33] seed 2 L23_k r16: delta NLL +0.01321
+[05:43:01] seed 2 L23_k r32: delta NLL +0.01126
+[05:43:29] seed 2 L23_k r48: delta NLL +0.00886
+[05:43:56] seed 2 L23_k r64: delta NLL +0.00676
+[05:44:24] seed 2 L23_k r80: delta NLL +0.00125
+[05:44:52] seed 2 L23_k r96: delta NLL +0.00018
+[05:45:20] seed 2 L23_k r112: delta NLL +0.00004
+[05:45:20] seed 2 L23_k r128: delta NLL +0.00000
+[05:45:48] seed 2 L23_v r16: delta NLL +0.02514
+[05:46:17] seed 2 L23_v r32: delta NLL +0.01909
+[05:46:46] seed 2 L23_v r48: delta NLL +0.01368
+[05:47:16] seed 2 L23_v r64: delta NLL +0.00836
+[05:47:46] seed 2 L23_v r80: delta NLL +0.00373
+[05:48:13] seed 2 L23_v r96: delta NLL +0.00300
+[05:48:41] seed 2 L23_v r112: delta NLL +0.00234
+[05:48:41] seed 2 L23_v r128: delta NLL +0.00000
+[05:48:41] Evaluating loss_b75_seed2
+[05:58:01] Evaluating loss_b50_seed2
+[06:07:02] Evaluating loss_b25_seed2
+[06:15:58] Completed results/research/gpu/full_qwen05

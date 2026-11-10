@@ -4,6 +4,11 @@ You are taking over the KV-compression research project on branch
 `research/kv-compression-reasoning-multimodal`. Read this file before running it.
 The submission deadline supplied by the user is **November 20, 2026**.
 
+Optional RTX 3080 Ti throughput work is described in
+`research/THROUGHPUT_PLAN.md` on branch `research/gpu-throughput-3080ti`.
+It is benchmark-only, does not enable a new production backend, and must run
+in a separate worktree so the partial Math job's source receipt is preserved.
+
 ## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
 
 ### Target environment is unchanged: the Brev L40S instance

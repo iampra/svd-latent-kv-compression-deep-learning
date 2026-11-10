@@ -4,7 +4,7 @@ You are taking over the KV-compression research project on branch
 `research/kv-compression-reasoning-multimodal`. Read this file before running it.
 The submission deadline supplied by the user is **November 20, 2026**.
 
-## Status ledger: read this first (updated November 10, 2026)
+## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
 
 A first GPU session ran on the user's local Linux host (not the L40S described
 below): **NVIDIA RTX 3080 Ti, 12 GB (11.64 GiB usable), 62 GB RAM, driver
@@ -24,18 +24,52 @@ work was committed. Everything below "Pending" still has to be run or written.
 | **`full_qwen05` complete**, passes `research.gpu_audit.audit_job` | `results/research/gpu/full_qwen05/`, commit `a509af4` | 128 C4 docs x seeds 0/1/2, eighth-step grid, 18 conditions, all 292 WT2 windows, 1838 PIQA, 2376 ARC. PPL/native: loss 1.23-1.25x vs energy 2.67x (75%), 4.1-4.4x vs 211x (50%), 82-93x vs 290x (25%); loss beats energy at every budget/seed but does not preserve native quality; FP16 storage ~lossless. |
 | Phased launcher | `scripts/run_gpu_campaign.sh` | Runs the frozen suite in phases (core+systems, activation+multimodal, text_extended, reasoning), each bounded by a cap and an absolute stop time (`GPU_STOP_AT`, default 2026-11-18T23:00Z). |
 
-### In progress at handoff (NOT committed; partial evidence)
+### Stopped at handoff (NOT committed; partial evidence)
 
-* `full_math15` was calibrating when this ledger was written (seed 0, ~400 of
-  1,176 reduced-rank trials; uncompressed/half/full-rank/uniform/energy already
-  evaluated). Its directory and `session/full_math15.log` are deliberately
-  untracked. If the same host continues, the launcher resumes it from the saved
-  sensitivity checkpoints. On a different host, start it fresh; never copy a
-  partial directory between hosts or source versions.
-* Check whether anything is still running before starting work:
-  `cat results/research/gpu/session/state.json; tail logs/gpu_campaign.log;
-  ps -ef | grep -E "gpu_queue|run_gpu_campaign"`. Never run two queues against
-  one output tree, and never delete `queue.lock` while its PID is alive.
+**Nothing is running.** All GPU work was stopped on November 10, 2026 at about
+19:35 UTC at the user's request, to hand off and so the overheating GPU (see
+"Host lessons") can be checked.
+
+* `full_math15` is **partial**, stopped mid-calibration. On disk (untracked, on
+  host `Fumetsu` only), under `results/research/gpu/full_math15/`:
+  - done: SVD factors (`factors/research/gpu/full_math15/`, ignored), numerical
+    gate (`verification.json`), runtime forecast (`gpu_forecast.json`, passed),
+    and metrics for uncompressed, half_storage, full_rank, uniform_b75/50/25 and
+    energy_b75/50/25 (`metrics/`);
+  - partial: seed-0 sensitivity sweep, 412 checkpointed trial rows over 52 units
+    (`sensitivity_seed0.json`, rewritten after every trial);
+  - not started: seeds 1 and 2, the nine loss-aware conditions, `results.json`,
+    `completion.json`.
+  - log: `results/research/gpu/session/full_math15.log` (untracked).
+* **To continue on the same host** (fix the cooling first): run the launcher
+  unchanged. The queue skips audited jobs, validates the `execution.json`
+  resume receipt and continues seed 0 from its checkpoint, then the rest of
+  the campaign:
+  ```bash
+  cd ~/users/yash/personal/kv-research   # this worktree
+  nvidia-smi --query-gpu=temperature.gpu,clocks.sm,fan.speed --format=csv
+  nohup setsid bash scripts/run_gpu_campaign.sh >> logs/gpu_campaign.log 2>&1 &
+  ```
+  Measured remaining time for `full_math15`: ~12 h calibration + ~2 h loss
+  evaluations at the throttled ~56 s/trial; roughly half that if cooling is fixed.
+  The resume receipt hashes every tracked `*.py`: do not edit tracked Python
+  before `full_math15` (and any later partial job) completes, or it will refuse
+  to resume. If code must change, preserve the partial directory, document an
+  amendment and use a new output/config.
+* **On a different host:** start `full_math15` fresh from the same config. Never
+  copy a partial directory between hosts or source versions.
+* **Stopping the queue correctly:** send SIGINT to the queue process
+  (`kill -INT <queue pid>`); its handler terminates the job's process group,
+  writes `state.json` and removes `queue.lock`. A plain SIGTERM/`pkill` kills
+  the queue without cleanup: that happened in this session, leaving an orphaned
+  `research.run_text` worker, a stale `queue.lock` and a stale "running" state.
+  These were resolved by stopping the worker's process group and removing the lock
+  only after confirming its recorded PID was dead. Stop the wrapper
+  (`scripts/run_gpu_campaign.sh`) first so it does not start the next phase.
+* Before starting work, check: `cat results/research/gpu/session/state.json;
+  tail logs/gpu_campaign.log; ps -ef | grep -E "gpu_queue|run_gpu_campaign|research.run_"`.
+  Never run two queues against one output tree, and never delete `queue.lock`
+  while its PID is alive.
 * `results/research/project-report/{REPORT.md,evidence_index.json,status.json}`
   are rewritten by the queue at the end of every invocation. The committed copies
   predate the GPU work; regenerate them only after the final runs finish.
@@ -44,7 +78,8 @@ work was committed. Everything below "Pending" still has to be run or written.
 
 | Job(s) | Depends on | Estimate on the 12 GB host |
 |---|---|---|
-| `full_math15`, `full_distill15` | pilots (done) | ~16 h and ~24 h under the thermal slowdown below; ~11-13 h each unthrottled |
+| `full_math15` (partial, resumable on same host) | `pilot_math15` (done) | ~14 h remaining throttled; ~7 h unthrottled |
+| `full_distill15` | `pilot_distill15` (done) | ~24 h throttled; ~11-13 h unthrottled |
 | `memory_qwen05`, `memory_math15`, `memory_distill15` | matching `full_*` | ~2 h total |
 | `activation_math15`, `activation_distill15` | `full_math15`, `full_distill15` | ~6 h each (estimate, not measured) |
 | `audio_manifest`, `audio_multispeaker`, `video_length_control` | none | ~3-4 h (estimate) |
@@ -79,6 +114,30 @@ open. Report them as open; do not mark them complete.
    OPT-2.7B is partial and per-example OPT evidence is missing.
 5. Push this branch. The first session had no GitHub credentials on the host;
    the user pushes, or runs `gh auth login` first.
+
+### Next agent: step-by-step
+
+1. **Check the hardware.** On the local host, confirm the GPU fan works
+   (it read 0% at 92-93 C under load). Do not run multi-day jobs at the thermal
+   limit unattended. Record the post-fix temperature/clock in the report.
+2. **Check state.** Nothing should be running; verify with the commands above.
+   `git status` should show only the untracked partial `full_math15` outputs.
+3. **Re-run the setup tests** (`.venv-brev/bin/python -m pytest tests -q`) if the
+   environment or driver changed; CUDA tests must run, not skip.
+4. **Resume the campaign** with `scripts/run_gpu_campaign.sh`. Adjust
+   `GPU_STOP_AT` (default 2026-11-18T23:00Z) so reporting time remains before
+   November 20. Phase order: core+systems, activation+multimodal,
+   text_extended (qwen15; qwen3 will fail its pilot on 12 GB by design),
+   reasoning.
+5. **After each job finishes**, run `research.gpu_audit.audit_job` on it and
+   commit only audited, complete job directories plus their session logs.
+   Inspect `verification.json`, forecasts and any failure log; stop and diagnose
+   a failed gate rather than raising tolerances.
+6. **If the deadline approaches**, stop the queue with SIGINT, keep partial
+   outputs uncommitted (or clearly labeled partial in the report, never as final
+   accuracy), and move to reporting.
+7. **Report and release**: follow "Pending: reporting and release" above, then
+   the full instructions under "Build and finish the report" below.
 
 ### Host-specific lessons from the first session
 

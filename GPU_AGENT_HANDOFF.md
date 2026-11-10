@@ -4,20 +4,22 @@ You are taking over the KV-compression research project on branch
 `research/kv-compression-reasoning-multimodal`. Read this file before running it.
 The submission deadline supplied by the user is **November 20, 2026**.
 
-For autonomous optimization and continuation on the friend's RTX 3080 Ti, use
+Current execution decision (November 10): use the friend's existing RTX 3080 Ti;
+do not provision or spend Brev credits for this campaign. For autonomous
+optimization and continuation on that host, use
 `GPU_OPTIMIZATION_AGENT.md` on branch `research/gpu-throughput-3080ti`.
 It defines profiling, evidence-based decisions, validated implementation,
 continuation of feasible pending experiments, and final reporting. Its initial
 benchmark is described in `research/THROUGHPUT_PLAN.md`; a production optimization
 is not enabled yet. Use a separate worktree to preserve the partial Math job's
-source receipt. The local 3080 Ti agent brief supersedes this document's Brev
-default for that execution; it does not authorize provisioning paid compute.
+source receipt. The Brev instructions below are historical fallback context,
+not the active execution plan.
 
 ## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
 
-### Target environment is unchanged: the Brev L40S instance
+### Historical Brev L40S plan (inactive)
 
-The intended execution host is still the one this handoff was written for: a
+The original handoff was written for a
 **Brev (MassedCompute) instance with one L40S 48 GB GPU, ~72 GB RAM, 12 CPUs,
 625 GB SSD**, selected at the historical $1.06/hour no-stop/start offer (see
 `research/BREV_GPU_PLAN.md`; confirm current price/terms, credits and an
@@ -30,8 +32,8 @@ the November 9 handoff commit (`20296eb`). The only additions are two reporting
 modules (`research/opt_paired.py`, `research/report_supplement.py`) and an
 optional local helper (`scripts/run_gpu_campaign.sh`).
 
-Original commands for the Brev instance (unchanged; details in the sections
-below this ledger):
+Original commands for that inactive Brev path are retained for provenance
+(unchanged; do not run for the current friend's-GPU campaign):
 
 ```bash
 git clone --branch research/kv-compression-reasoning-multimodal \
@@ -169,7 +171,7 @@ open. Report them as open; do not mark them complete.
 
 ### Next agent: step-by-step
 
-**Default path: Brev L40S instance**
+**Inactive fallback: Brev L40S instance**
 
 1. Confirm credits, current price/terms and an operator-approved hour budget;
    provision only the approved instance (see `research/BREV_GPU_PLAN.md`).
@@ -182,7 +184,7 @@ open. Report them as open; do not mark them complete.
 4. Audit and commit each completed job; then report, archive, verify, push and
    delete the instance as listed above.
 
-**Alternative path: the user's local RTX 3080 Ti host (`Fumetsu`)**
+**Active path: the friend's RTX 3080 Ti host (`Fumetsu`)**
 
 1. Fix and verify the GPU cooling first (fan read 0% at 92-93 C under load).
 2. Check that nothing is running; `git status` should show only the untracked

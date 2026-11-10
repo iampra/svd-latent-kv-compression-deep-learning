@@ -7,7 +7,8 @@ and finish with a written decision trail and a concise summary.
 
 ## Scope and authority
 
-The current target is the friend's existing Linux RTX 3080 Ti, 12 GB VRAM,
+The user chose the friend's existing GPU and no Brev credits. The current
+target is that Linux RTX 3080 Ti, 12 GB VRAM,
 approximately 62 GB host RAM, Torch 2.10.0+cu128, Python 3.12. This overrides the
 older handoff's default suggestion to provision an L40S. Verify the actual host;
 do not provision hardware, change billing, change hardware settings, or require

@@ -4,6 +4,102 @@ You are taking over the KV-compression research project on branch
 `research/kv-compression-reasoning-multimodal`. Read this file before running it.
 The submission deadline supplied by the user is **November 20, 2026**.
 
+## Status ledger: read this first (updated November 10, 2026)
+
+A first GPU session ran on the user's local Linux host (not the L40S described
+below): **NVIDIA RTX 3080 Ti, 12 GB (11.64 GiB usable), 62 GB RAM, driver
+570.211.01, Torch 2.10.0+cu128, Python 3.12.7**. Only fully completed and audited
+work was committed. Everything below "Pending" still has to be run or written.
+
+### Done and committed on this branch
+
+| Item | Evidence | Notes |
+|---|---|---|
+| Teammate's **completed OPT-2.7B** FP16 GPU run (3 seeds, 17 conditions, WT2/PIQA/ARC) | `results/opt/opt-2p7b/`, merge commit `ec47c41` | The branch previously held only a mid-run snapshot (`52e3e5a`). Imported from the `yash` branch (`1e0d1b4`), same protocol as `configs/research/gpu/opt27.json`; **not rerun here**. Treat the suite's `opt27` job as satisfied by imported evidence, and say so; do not describe it as an independent rerun. |
+| **Recovered OPT-1.3B/2.7B per-example evidence** | `results/opt/opt-{1p3b,2p7b}/per_example_recovered/` (+ `manifest.json`) | The ignored `per_example/` dumps still existed on the teammate's host. All 34 conditions reproduce tracked summary PPL and metrics accuracy exactly before import. Earlier docs calling these "missing" are now out of date. |
+| Paired OPT contrasts and OPT report supplement | `research/opt_paired.py`, `research/report_supplement.py`, `results/research/analysis/opt_paired_contrasts.{csv,json}`, `results/research/project-report/OPT_SUPPLEMENT.md`, `.../figures/opt_*.png`, `.../opt_*.csv` | Conditional descriptive paired bootstrap (`research.common.paired_interval`). Key: OPT-1.3B loss beats energy at 50% on WT2/PIQA/ARC in every seed; OPT-2.7B loss loses to energy at 25% on every task and seed (additive surrogate under-predicts joint damage ~7-10x). |
+| CUDA setup + tests | `results/research/gpu/setup-tests.log`, `environment-packages.txt` | **99 passed, 0 skipped** on CUDA. |
+| Pilots `pilot_qwen05`, `pilot_math15`, `pilot_distill15`, `pilot_qwen15` | `results/research/gpu/pilot_*/` | All numerical gates passed. Forecast full three-seed calibration: qwen05 3.0 h; math15/distill15/qwen15 ~8.1 h each (unthrottled). Peak allocated ~3.1 GB (0.5B) and ~7.1-8.0 GB (1.5B). |
+| `pilot_qwen3` (**failed, final**) | `results/research/gpu/pilot_qwen3/`, `session/pilot_qwen3.log` | CUDA OOM loading FP32 Qwen2.5-3B (11.25 of 11.64 GiB). Hardware limit on a 12 GB GPU; do not quantize or substitute. Needs a >=24 GB GPU. `full_qwen3` is therefore not run. |
+| **`full_qwen05` complete**, passes `research.gpu_audit.audit_job` | `results/research/gpu/full_qwen05/`, commit `a509af4` | 128 C4 docs x seeds 0/1/2, eighth-step grid, 18 conditions, all 292 WT2 windows, 1838 PIQA, 2376 ARC. PPL/native: loss 1.23-1.25x vs energy 2.67x (75%), 4.1-4.4x vs 211x (50%), 82-93x vs 290x (25%); loss beats energy at every budget/seed but does not preserve native quality; FP16 storage ~lossless. |
+| Phased launcher | `scripts/run_gpu_campaign.sh` | Runs the frozen suite in phases (core+systems, activation+multimodal, text_extended, reasoning), each bounded by a cap and an absolute stop time (`GPU_STOP_AT`, default 2026-11-18T23:00Z). |
+
+### In progress at handoff (NOT committed; partial evidence)
+
+* `full_math15` was calibrating when this ledger was written (seed 0, ~400 of
+  1,176 reduced-rank trials; uncompressed/half/full-rank/uniform/energy already
+  evaluated). Its directory and `session/full_math15.log` are deliberately
+  untracked. If the same host continues, the launcher resumes it from the saved
+  sensitivity checkpoints. On a different host, start it fresh; never copy a
+  partial directory between hosts or source versions.
+* Check whether anything is still running before starting work:
+  `cat results/research/gpu/session/state.json; tail logs/gpu_campaign.log;
+  ps -ef | grep -E "gpu_queue|run_gpu_campaign"`. Never run two queues against
+  one output tree, and never delete `queue.lock` while its PID is alive.
+* `results/research/project-report/{REPORT.md,evidence_index.json,status.json}`
+  are rewritten by the queue at the end of every invocation. The committed copies
+  predate the GPU work; regenerate them only after the final runs finish.
+
+### Pending: executable jobs not yet completed
+
+| Job(s) | Depends on | Estimate on the 12 GB host |
+|---|---|---|
+| `full_math15`, `full_distill15` | pilots (done) | ~16 h and ~24 h under the thermal slowdown below; ~11-13 h each unthrottled |
+| `memory_qwen05`, `memory_math15`, `memory_distill15` | matching `full_*` | ~2 h total |
+| `activation_math15`, `activation_distill15` | `full_math15`, `full_distill15` | ~6 h each (estimate, not measured) |
+| `audio_manifest`, `audio_multispeaker`, `video_length_control` | none | ~3-4 h (estimate) |
+| `full_qwen15` | `pilot_qwen15` (done) | ~28 h throttled, ~13 h unthrottled |
+| `reasoning_math15`, `reasoning_distill15` | `full_math15`, `full_distill15` | 1,800 generations each, up to 2,048 tokens; very roughly 30-160 h total. Checkpointed per sample: report a budget stop as partial, never as accuracy. |
+| `full_qwen3` | `pilot_qwen3` | **Not runnable on 12 GB.** Needs a larger GPU. |
+| `opt27` | none | Satisfied by imported evidence (see Done). Rerun only on a different, independent setup and label it as such. |
+| `full_llama1`, `full_llama3` (gated, optional) | approved access | Not attempted. |
+
+Command: `nohup setsid bash scripts/run_gpu_campaign.sh >> logs/gpu_campaign.log 2>&1 &`
+(or `bash scripts/run_pending_gpu.sh --run --groups <groups> --max-hours <h>`).
+
+### Pending: agent and human tasks (unchanged, none started)
+
+External matched baseline, native MLA, labeled video QA, independent
+reproduction, and human source/submission review (details below) are all still
+open. Report them as open; do not mark them complete.
+
+### Pending: reporting and release (none done for the GPU suite yet)
+
+1. Audit every finished job with `research.gpu_audit.audit_job`; commit only jobs
+   that pass. Do not commit partial job directories.
+2. Run `python -m research.validate_artifacts --require-complete` and
+   `python -m research.static_audit` (original studies; inspect their scope).
+3. Rebuild the generated report: `python -m research.project_report`, then
+   `python -m research.opt_paired --analyze` and `python -m research.report_supplement`.
+   `research.project_report` does not yet know about OPT-2.7B, the recovered
+   paired evidence or the supplement; link or extend them.
+4. Write the final hypothesis-first narrative (section "Build and finish the
+   report" below) and update `research/RESULTS_SNAPSHOT.md`,
+   `research/RESEARCH_STORY.md` and `research/EXPERIMENTS.md`, which still say
+   OPT-2.7B is partial and per-example OPT evidence is missing.
+5. Push this branch. The first session had no GitHub credentials on the host;
+   the user pushes, or runs `gh auth login` first.
+
+### Host-specific lessons from the first session
+
+* **Thermal slowdown:** the 3080 Ti ran at 92-93 C with the SM clock pinned at
+  600 MHz (`SW Thermal Slowdown: Active`) and `fan.speed` reporting 0%. That
+  roughly halved throughput (e.g. ~60 s per Math calibration trial vs ~25 s
+  forecast). Check `nvidia-smi --query-gpu=temperature.gpu,clocks.sm,fan.speed
+  --format=csv` before long runs; the cooling must be fixed physically. Timing
+  numbers from throttled runs are not representative latency measurements.
+* **Python:** the default `python3` was 3.14 and `/usr/bin/python3.12` lacked
+  `ensurepip`. Use `GPU_PYTHON=/home/iec/anaconda3/bin/python3.12 bash scripts/setup_brev_gpu.sh`.
+* **Network:** IPv6 is broken and some CDN edges stall. pip can hang on
+  `av==19.0.2`; download the wheel with `curl -4` (verify its PyPI SHA256) and
+  install it into `.venv-brev` first. Set `HF_HUB_DISABLE_XET=1` (the launcher
+  does) because the Xet downloader stalled; plain HTTP works over IPv4.
+* **Resume receipts hash every tracked `*.py`.** Editing any tracked Python file
+  while a job is partial makes that job refuse to resume. Add new modules or wait
+  until jobs finish before editing existing ones.
+* No tmux on this host; the launcher runs under `nohup setsid`, which survives
+  SSH/VS Code disconnects.
+
 ## Objective and operating constraints
 
 Finish the executable pending studies on a **Linux CUDA GPU host**, audit the
@@ -14,7 +110,8 @@ implemented is not evidence that an experiment has run.
 
 The latest user requested GPU execution for pending experiments. Do not restart
 the archival CPU queue. `research.cpu_queue` now requires explicit `--allow-cpu`.
-No GPU instance was provisioned in this session. GPU access, credits and an
+(Original November 9 text below; the status ledger above supersedes its
+completion statements.) No GPU instance was provisioned in this session. GPU access, credits and an
 operator-approved runtime budget must exist on your host before executing jobs.
 Do not change billing, provision extra machines, or spend beyond that budget.
 

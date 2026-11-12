@@ -1,0 +1,66 @@
+{
+  "method": "energy",
+  "budget_frac": 0.75,
+  "objective": 0.09949117945923053,
+  "ranks": [
+    {
+      "k": 480,
+      "v": 576
+    },
+    {
+      "k": 384,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 672
+    },
+    {
+      "k": 576,
+      "v": 672
+    },
+    {
+      "k": 576,
+      "v": 672
+    }
+  ],
+  "rank_sum": 13824,
+  "rank_sum_requested": 13824,
+  "rank_sum_full": 18432,
+  "rank_slack": 0,
+  "actual_frac": 0.75,
+  "condition": "energy_b75",
+  "seed": null,
+  "solver_seconds": 0.06824111938476562,
+  "construction_seconds": 1.977738618850708,
+  "cache_bytes_per_token": 55296,
+  "nominal_cache_bytes_at_seq_len": 56623104
+}

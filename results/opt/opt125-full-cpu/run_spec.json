@@ -1,0 +1,5 @@
+{
+  "config_sha256": "7e1e799eb8836e4211d8d5f979ed44fe14d9e4275c8e199a605d9bd8abce5bc5",
+  "threads": 6,
+  "model": "small-model full protocol; no 1.5B calibration equivalence claim"
+}

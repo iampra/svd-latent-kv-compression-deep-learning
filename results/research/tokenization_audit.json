@@ -1,0 +1,149 @@
+{
+  "models": [
+    {
+      "model_id": "Qwen/Qwen2.5-Math-1.5B",
+      "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+      "config_sha256": "6f2920b0f2e0d53a2e0af4eeb9cf6859eb3d35ce375109e9046e4f102ee4cceb",
+      "window_hashes": [
+        "e518e85c11420493c286057cf26df46a1e2bd635d6225788e9830f7903e4a15c",
+        "fe662401e2e392ff2fbceca2a3dd683e5d71538b2302a52e4d2527be2374a3eb",
+        "f7b4532480dd8902d65e41a55599e0e51f9f6671072ad3365b1e0aff464da59f",
+        "8e56b897aebe156b38b197f44fb1657d2834d4807724670c694a20f3e67e6a10",
+        "5af6a3710e61ba8a3aed4e1fbc5a2accd63da4e046d0b88c2ccde70aeec10f0d",
+        "b005d7c37f905b71bd40d73aec522395d54fba3599d18f824a286c33c9184c25",
+        "1ceb1a37f79a6bdae214658bef2cf1b406abb37592d7c28f772d6fce9fbc1c82",
+        "443e2de70488832582e8a74094be9736f358b61b1c3856b90143c2d5de92a3f4",
+        "1ff74d71ae61d7a43766b026c5d39aeb5dc327ac3aa8c07de4b49fc1e2fc8656",
+        "e3e8bfdd93df07f0f2e9320ac8164c189d82ca05ad969f8cce94c0abdb7724ab",
+        "c401b3474494e9440718bc54c3a3c08b8985ddc6d555aa6c99fd1c3ee637140f",
+        "5139f0fc231cc23a34122460399669d080f36cdd3930269832263926b19025a3"
+      ],
+      "calibration_hashes": {
+        "0": [
+          "55e3991251f27c518b8c162ecb13cb7a2a053f6ecf6e5d258b6e39fa55eb0f1b"
+        ],
+        "1": [
+          "e200e0a6f299a35cf8208e25cdf92fca75ae9c03a30768e85ca8e607e68d9277"
+        ],
+        "2": [
+          "34cf15da7bca08b7771186a87a192466764494896293f4bc58012ff29e53e3cb"
+        ]
+      },
+      "provenance": {
+        "calibration_seed0": {
+          "manifest_sha256": "9f5f5579e5d4c7381e5fe3a87b47d66647c3a642aff622308ca31cdcac387761",
+          "selected_document_ids": [
+            "en/c4-train.00000-of-01024.json.gz#L77"
+          ]
+        },
+        "calibration_seed1": {
+          "manifest_sha256": "c140274b1bf5ad3f2ca99469a93d645d02383ae0526c24ef4794249937a924ce",
+          "selected_document_ids": [
+            "en/c4-train.00000-of-01024.json.gz#L187"
+          ]
+        },
+        "calibration_seed2": {
+          "manifest_sha256": "39acae7f875eedae63b7c8d95dc7e72d8e6c02da044c7c9c365f6287b84c61bb",
+          "selected_document_ids": [
+            "en/c4-train.00000-of-01024.json.gz#L220"
+          ]
+        },
+        "evaluation": {
+          "manifest_sha256": "b095c0a2f771ddf14466fa1906ab091b2241262dd288b6c0c3aff05b248e743b",
+          "window_indices": [
+            0,
+            212,
+            425,
+            637,
+            849,
+            1061,
+            1274,
+            1486,
+            1698,
+            1910,
+            2123,
+            2335
+          ],
+          "available_windows": 2336,
+          "scope": "fixed evenly spaced subset of nonoverlapping WikiText-2 test windows; not full benchmark"
+        }
+      }
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "config_sha256": "d709939f3e74deddcf64cceb0d7f3fc9f339930dd485a5ec775a4c013d0c9ceb",
+      "window_hashes": [
+        "e518e85c11420493c286057cf26df46a1e2bd635d6225788e9830f7903e4a15c",
+        "fe662401e2e392ff2fbceca2a3dd683e5d71538b2302a52e4d2527be2374a3eb",
+        "f7b4532480dd8902d65e41a55599e0e51f9f6671072ad3365b1e0aff464da59f",
+        "8e56b897aebe156b38b197f44fb1657d2834d4807724670c694a20f3e67e6a10",
+        "5af6a3710e61ba8a3aed4e1fbc5a2accd63da4e046d0b88c2ccde70aeec10f0d",
+        "b005d7c37f905b71bd40d73aec522395d54fba3599d18f824a286c33c9184c25",
+        "1ceb1a37f79a6bdae214658bef2cf1b406abb37592d7c28f772d6fce9fbc1c82",
+        "443e2de70488832582e8a74094be9736f358b61b1c3856b90143c2d5de92a3f4",
+        "1ff74d71ae61d7a43766b026c5d39aeb5dc327ac3aa8c07de4b49fc1e2fc8656",
+        "e3e8bfdd93df07f0f2e9320ac8164c189d82ca05ad969f8cce94c0abdb7724ab",
+        "c401b3474494e9440718bc54c3a3c08b8985ddc6d555aa6c99fd1c3ee637140f",
+        "5139f0fc231cc23a34122460399669d080f36cdd3930269832263926b19025a3"
+      ],
+      "calibration_hashes": {
+        "0": [
+          "55e3991251f27c518b8c162ecb13cb7a2a053f6ecf6e5d258b6e39fa55eb0f1b"
+        ],
+        "1": [
+          "e200e0a6f299a35cf8208e25cdf92fca75ae9c03a30768e85ca8e607e68d9277"
+        ],
+        "2": [
+          "34cf15da7bca08b7771186a87a192466764494896293f4bc58012ff29e53e3cb"
+        ]
+      },
+      "provenance": {
+        "calibration_seed0": {
+          "manifest_sha256": "9f5f5579e5d4c7381e5fe3a87b47d66647c3a642aff622308ca31cdcac387761",
+          "selected_document_ids": [
+            "en/c4-train.00000-of-01024.json.gz#L77"
+          ]
+        },
+        "calibration_seed1": {
+          "manifest_sha256": "c140274b1bf5ad3f2ca99469a93d645d02383ae0526c24ef4794249937a924ce",
+          "selected_document_ids": [
+            "en/c4-train.00000-of-01024.json.gz#L187"
+          ]
+        },
+        "calibration_seed2": {
+          "manifest_sha256": "39acae7f875eedae63b7c8d95dc7e72d8e6c02da044c7c9c365f6287b84c61bb",
+          "selected_document_ids": [
+            "en/c4-train.00000-of-01024.json.gz#L220"
+          ]
+        },
+        "evaluation": {
+          "manifest_sha256": "b095c0a2f771ddf14466fa1906ab091b2241262dd288b6c0c3aff05b248e743b",
+          "window_indices": [
+            0,
+            212,
+            425,
+            637,
+            849,
+            1061,
+            1274,
+            1486,
+            1698,
+            1910,
+            2123,
+            2335
+          ],
+          "available_windows": 2336,
+          "scope": "fixed evenly spaced subset of nonoverlapping WikiText-2 test windows; not full benchmark"
+        }
+      }
+    }
+  ],
+  "selected_evaluation_ids_equal": true,
+  "selected_calibration_ids_equal": {
+    "0": true,
+    "1": true,
+    "2": true
+  },
+  "scope": "exact selected token IDs; does not prove identical whole tokenizers, prompting or model configuration; not a causal training intervention"
+}

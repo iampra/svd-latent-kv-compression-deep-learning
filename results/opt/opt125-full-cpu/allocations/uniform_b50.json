@@ -1,0 +1,66 @@
+{
+  "method": "uniform",
+  "budget_frac": 0.5,
+  "objective": 0.0,
+  "ranks": [
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    },
+    {
+      "k": 384,
+      "v": 384
+    }
+  ],
+  "rank_sum": 9216,
+  "rank_sum_requested": 9216,
+  "rank_sum_full": 18432,
+  "rank_slack": 0,
+  "actual_frac": 0.5,
+  "condition": "uniform_b50",
+  "seed": null,
+  "solver_seconds": 0.008459091186523438,
+  "construction_seconds": 0.008459806442260742,
+  "cache_bytes_per_token": 36864,
+  "nominal_cache_bytes_at_seq_len": 37748736
+}

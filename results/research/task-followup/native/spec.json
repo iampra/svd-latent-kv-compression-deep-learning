@@ -1,0 +1,9 @@
+{
+  "condition": "native",
+  "bundle_manifest_sha256": "44123d4b5cf1ce1e1fd0f8e3c716bdee0dd6f8ed8bd3a45b3184b7e35fb981c2",
+  "plan_sha256": "10546a64d1d344f3d151f3a75a2687d870c8de36804380dd6c2a35d6762690fe",
+  "task_manifest_sha256": {
+    "piqa": "a8405f936241123e67edcc6bfcdca1c47d847f4a6a18502946b0e1b90c471aa2",
+    "arc_easy": "c2262414e8fe53235efaf0e249a84733805de62a92f03fc99a5105359d6cde61"
+  }
+}

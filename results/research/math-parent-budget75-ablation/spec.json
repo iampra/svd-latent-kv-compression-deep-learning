@@ -1,0 +1,16 @@
+{
+  "source_results_sha256": "6d7108b99263ea3bf160ef69b47889227efa4576ace825cf58a3d730e8e54fac",
+  "model_id": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "budget": 0.75,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rules": [
+    "clip_negative",
+    "floor_half"
+  ],
+  "status": "post_hoc_exploratory_after_primary_outcomes"
+}

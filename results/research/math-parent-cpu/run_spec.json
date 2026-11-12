@@ -1,0 +1,31 @@
+{
+  "protocol": "shared-data-v1-cpu-exploratory-v1",
+  "config": {
+    "model_id": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "sequence_length": 128,
+    "calibration_sequences": 1,
+    "evaluation_windows": 12,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rank_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "chunk_size": 128,
+    "threads": 6,
+    "initialization_seed": 0,
+    "factor_directory": "factors/research/math-parent",
+    "output": "results/research/math-parent-cpu"
+  }
+}

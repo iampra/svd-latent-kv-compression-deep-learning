@@ -80,6 +80,19 @@ def test_reduced_rank_changes_output_and_stores_only_latents(setup, ids):
     assert len(memory.find_full_history(m, 23, D)) >= 2 * L
 
 
+def test_resident_full_bases_are_not_nominal_truncated_storage(setup):
+    m, f, g = setup
+    half = [{"k": D//2, "v": D//2} for _ in range(L)]
+    lm = OPTLatentLM(m, f, half)
+    resident = lm.prepared_basis_bytes()
+    assert resident == 2*L*2*D*D*4  # two K/V units, up/down, FP32
+    assert resident == 2*memory.factor_bytes(f, half, 4)
+    lm.set_ranks([{"k": D//4, "v": D//4} for _ in range(L)])
+    assert lm.prepared_basis_bytes() == resident
+    lm.uninstall()
+    assert lm.prepared_basis_bytes() == 0
+
+
 def test_reset_and_uninstall_restore(setup, ids):
     m, f, g = setup
     with torch.no_grad():

@@ -1,0 +1,207 @@
+{
+  "generated_at_utc": "2026-11-09T13:54:32.240364+00:00",
+  "studies": [
+    {
+      "id": "math-parent-cpu",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "deepseek-distill-cpu-gate2",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "audio-whisper-tiny",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "video-smolvlm2",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "reasoning-parent",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "reasoning-distill",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "math-parent-budget75-ablation",
+      "origin": "local_cpu",
+      "complete": true
+    },
+    {
+      "id": "pilot_qwen05",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/pilot_qwen05"
+    },
+    {
+      "id": "full_qwen05",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_qwen05"
+    },
+    {
+      "id": "memory_qwen05",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/memory_qwen05"
+    },
+    {
+      "id": "pilot_math15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/pilot_math15"
+    },
+    {
+      "id": "full_math15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_math15"
+    },
+    {
+      "id": "memory_math15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/memory_math15"
+    },
+    {
+      "id": "reasoning_math15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/reasoning_math15"
+    },
+    {
+      "id": "activation_math15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/activation_math15"
+    },
+    {
+      "id": "pilot_distill15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/pilot_distill15"
+    },
+    {
+      "id": "full_distill15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_distill15"
+    },
+    {
+      "id": "memory_distill15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/memory_distill15"
+    },
+    {
+      "id": "reasoning_distill15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/reasoning_distill15"
+    },
+    {
+      "id": "activation_distill15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/activation_distill15"
+    },
+    {
+      "id": "pilot_qwen15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/pilot_qwen15"
+    },
+    {
+      "id": "full_qwen15",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_qwen15"
+    },
+    {
+      "id": "pilot_qwen3",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/pilot_qwen3"
+    },
+    {
+      "id": "full_qwen3",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_qwen3"
+    },
+    {
+      "id": "full_llama1",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_llama1"
+    },
+    {
+      "id": "full_llama3",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/full_llama3"
+    },
+    {
+      "id": "opt27",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/opt27"
+    },
+    {
+      "id": "audio_manifest",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/audio_multispeaker_manifest.json"
+    },
+    {
+      "id": "audio_multispeaker",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/audio_multispeaker"
+    },
+    {
+      "id": "video_length_control",
+      "origin": "gpu",
+      "status": "pending_or_partial",
+      "output": "results/research/gpu/video_length_control"
+    }
+  ],
+  "agent_tasks": [
+    {
+      "id": "external_palu_or_quantized_baseline",
+      "status": "implementation_required",
+      "reason": "A matched published external method has not been reproduced; activation comparator is an in-house variant"
+    },
+    {
+      "id": "native_deepseek_mla",
+      "status": "adapter_required",
+      "reason": "Qwen distill is not native MLA; select a pinned checkpoint, profile capacity and implement its joint latent cache separately"
+    },
+    {
+      "id": "labeled_video_qa",
+      "status": "dataset_and_scorer_required",
+      "reason": "Fixture teacher KL and repeated-text length control are not human-labeled video-QA accuracy"
+    },
+    {
+      "id": "independent_reproduction",
+      "status": "independent_person_required",
+      "reason": "Automated checks and this agent's report are not independent replication"
+    },
+    {
+      "id": "human_source_and_submission_review",
+      "status": "human_required",
+      "reason": "Accountable authors must verify sources, interpretation and submission claims"
+    }
+  ],
+  "human_verified": false,
+  "independently_reproduced": false
+}

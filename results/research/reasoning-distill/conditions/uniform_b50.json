@@ -1,0 +1,36 @@
+{
+  "condition": "uniform_b50",
+  "likelihood": [
+    {
+      "index": 0,
+      "mean_nll": 7.822741508483887,
+      "answer_target_tokens": 62,
+      "full_target_tokens": 62,
+      "target_truncated": false
+    },
+    {
+      "index": 1,
+      "mean_nll": 6.895420074462891,
+      "answer_target_tokens": 49,
+      "full_target_tokens": 49,
+      "target_truncated": false
+    },
+    {
+      "index": 2,
+      "mean_nll": 5.533627510070801,
+      "answer_target_tokens": 128,
+      "full_target_tokens": 212,
+      "target_truncated": true
+    },
+    {
+      "index": 3,
+      "mean_nll": 7.035952091217041,
+      "answer_target_tokens": 49,
+      "full_target_tokens": 49,
+      "target_truncated": false
+    }
+  ],
+  "generation": [],
+  "extended_generation": [],
+  "mean_answer_nll": 6.821935296058655
+}

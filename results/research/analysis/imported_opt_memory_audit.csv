@@ -1,0 +1,18 @@
+condition,cache_payload_bytes_measured,legacy_nominal_selected_factor_bytes,full_prepared_basis_bytes_derived,imported_peak_allocated_bytes,peak_minus_native_bytes,peak_over_native,scope
+energy_b25,50331648,201326592,805306368,3678603264,652353536,1.21556500442253,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+energy_b50,100663296,402653184,805306368,3728140288,701890560,1.2319341175005634,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+energy_b75,150994944,603979776,805306368,3814647808,788398080,1.260519835063658,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+full_rank,201326592,805306368,805306368,3827894272,801644544,1.264897023065507,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b25_seed0,50331648,201326592,805306368,3683444736,657195008,1.2171648300929645,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b25_seed1,50331648,201326592,805306368,3681609728,655360000,1.2165584663870808,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b25_seed2,50331648,201326592,805306368,3681093632,654843904,1.2163879265948008,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b50_seed0,100663296,402653184,805306368,3737192448,710942720,1.234925331317535,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b50_seed1,100663296,402653184,805306368,3734702080,708452352,1.2341024091452641,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b50_seed2,100663296,402653184,805306368,3733522432,707272704,1.2337126039057673,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b75_seed0,150994944,603979776,805306368,3796690944,770441216,1.254586133084652,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b75_seed1,150994944,603979776,805306368,3791325184,765075456,1.2528130606411079,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+loss_b75_seed2,150994944,603979776,805306368,3794593792,768344064,1.2538931459922134,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+uncompressed,201326592,0,0,3026249728,0,1.0,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+uniform_b25,50331648,201326592,805306368,3676899328,650649600,1.2150019524099236,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+uniform_b50,100663296,402653184,805306368,3727230976,700981248,1.2316336426284513,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak
+uniform_b75,150994944,603979776,805306368,3827755008,801505280,1.2648510043913996,imported one-window chunked NLL CUDA allocation probe; not independent reproduction or full-task process peak

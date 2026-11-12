@@ -1,0 +1,81 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "sequence_length": 128,
+    "calibration_sequences": 1,
+    "evaluation_windows": 12,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rank_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "chunk_size": 128,
+    "threads": 6,
+    "initialization_seed": 0,
+    "factor_directory": "factors/research/math-parent",
+    "output": "results/research/math-parent-cpu"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 6,
+    "cuda": false,
+    "git_commit": "e230cda32d4e8c1c2ebd569d5e8f523294eb0c4b",
+    "git_dirty": true
+  },
+  "parameter_count": 1543714304,
+  "data": {
+    "calibration_seed0": {
+      "manifest_sha256": "9f5f5579e5d4c7381e5fe3a87b47d66647c3a642aff622308ca31cdcac387761",
+      "selected_document_ids": [
+        "en/c4-train.00000-of-01024.json.gz#L77"
+      ]
+    },
+    "calibration_seed1": {
+      "manifest_sha256": "c140274b1bf5ad3f2ca99469a93d645d02383ae0526c24ef4794249937a924ce",
+      "selected_document_ids": [
+        "en/c4-train.00000-of-01024.json.gz#L187"
+      ]
+    },
+    "calibration_seed2": {
+      "manifest_sha256": "39acae7f875eedae63b7c8d95dc7e72d8e6c02da044c7c9c365f6287b84c61bb",
+      "selected_document_ids": [
+        "en/c4-train.00000-of-01024.json.gz#L220"
+      ]
+    },
+    "evaluation": {
+      "manifest_sha256": "b095c0a2f771ddf14466fa1906ab091b2241262dd288b6c0c3aff05b248e743b",
+      "window_indices": [
+        0,
+        212,
+        425,
+        637,
+        849,
+        1061,
+        1274,
+        1486,
+        1698,
+        1910,
+        2123,
+        2335
+      ],
+      "available_windows": 2336,
+      "scope": "fixed evenly spaced subset of nonoverlapping WikiText-2 test windows; not full benchmark"
+    }
+  },
+  "scope": "predeclared bounded CPU pilot; independent full protocol replication remains separate"
+}

@@ -1,12 +1,65 @@
-__pycache__/
-*.pyc
-KV_Cache_Three_Member_Task_Plan.docx
+# --- Environments and credentials (never commit) ---
 .venv/
-data/cache/
-factors/
-results/opt/*-smoke/
-logs/
+.venv-llama/
+.venv-brev/
+.venv*/
+.env
+.env.*
+!.env.example
+
+# --- Python / tool caches ---
+__pycache__/
+*.py[cod]
+*.pyc
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .ipynb_checkpoints/
-# per-window / per-example eval dumps (~1 MB per condition); summaries and metrics/ are kept
+
+# --- Editors, OS and shell leftovers ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+nohup.out
+
+# --- Large regenerated inputs and tensors ---
+# Pretrained SVD tensors are large; manifests and measured outputs remain tracked.
+factors/
+results/llama/**/factors/
+# Downloaded/tokenized corpora are regenerated from recorded dataset revisions.
+data/raw/
+data/processed/
+data/cache/
+artifacts/static_inference/
+# GPU export archives (research.gpu_archive) are copied out, not committed.
+artifacts/*.tar.gz
+artifacts/*.tar.gz.sha256
+
+# --- Volatile run state: locks, supervisors, live queue status ---
+results/research/static-deployment/supervisor.lock
+results/research/static-deployment/supervisor.json
+results/research/static-deployment/memory/*.phase.json
+results/research/cpu-queue/queue.lock
+results/research/cpu-queue/state.json
+results/research/gpu/session/queue.lock
+results/research/gpu/session/state.json
+results/research/gpu/session/last_error.json
+# Atomic-write temporaries (research.common.write_json writes <file>.tmp then renames).
+*.tmp
+
+# --- Local operator logs (research evidence logs are kept) ---
+logs/
+!results/research/logs/
+
+# --- Results not worth versioning ---
+results/opt/*-smoke/
+# per-window / per-example eval dumps (~1 MB per condition); verified gzip copies live in per_example_recovered/
 results/opt/*/per_example/
+
+# --- Private documents ---
+KV_Cache_Three_Member_Task_Plan.docx

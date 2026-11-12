@@ -1,0 +1,7 @@
+{
+  "source": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/b733598568fde3afa0e008892f8e7bb18cd472b6/lm_eval/tasks/gsm8k/gsm8k.yaml",
+  "commit": "b733598568fde3afa0e008892f8e7bb18cd472b6",
+  "file_sha256": "82eb1780b263bc040729032b3e076990c7933f42163c91e359f38820dd1d8833",
+  "purpose": "reference for reporting strict and flexible extraction separately, not a reproduced harness benchmark",
+  "human_verified": false
+}

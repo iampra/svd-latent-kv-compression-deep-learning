@@ -1,0 +1,95 @@
+{
+  "condition": "uncompressed",
+  "likelihood": [
+    {
+      "index": 0,
+      "mean_nll": 1.2713494300842285,
+      "answer_target_tokens": 60,
+      "full_target_tokens": 60,
+      "target_truncated": false
+    },
+    {
+      "index": 1,
+      "mean_nll": 1.8764411211013794,
+      "answer_target_tokens": 47,
+      "full_target_tokens": 47,
+      "target_truncated": false
+    },
+    {
+      "index": 2,
+      "mean_nll": 0.8044849634170532,
+      "answer_target_tokens": 128,
+      "full_target_tokens": 210,
+      "target_truncated": true
+    },
+    {
+      "index": 3,
+      "mean_nll": 1.4916441440582275,
+      "answer_target_tokens": 47,
+      "full_target_tokens": 47,
+      "target_truncated": false
+    }
+  ],
+  "generation": [
+    {
+      "index": 0,
+      "gold": "18",
+      "correct": false,
+      "text": "16\n\nExplanation:\nJanet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning, leaving 13 eggs. She bakes 4 eggs for her friends, leaving 9 eggs. She sells the remaining 9 eggs at the farmers' market for $2 per egg, making a total of $18. However, the question asks for the amount she makes every day at the farmers' market, which is $18.",
+      "generated_tokens": 98,
+      "generation_limit": 128,
+      "stopped_before_cap": true,
+      "truncated": false,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 1,
+      "gold": "3",
+      "correct": false,
+      "text": "3 #### 1\n\n",
+      "generated_tokens": 5,
+      "generation_limit": 128,
+      "stopped_before_cap": true,
+      "truncated": false,
+      "parsed_final_answer": "1"
+    },
+    {
+      "index": 2,
+      "gold": "7E+4",
+      "correct": false,
+      "text": "125,000\n\nTo solve this problem, we need to follow these steps:\n\n1. Calculate the total cost of the house after repairs.\n2. Determine the new value of the house after the repairs.\n3. Calculate the profit by subtracting the total cost from the new value of the house.\n\nLet's break it down:\n\n1. The initial cost of the house is $80,000.\n2. The cost of repairs is $50,000.\n3. The total cost after repairs is $80,000 + $50,000 = $1",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    },
+    {
+      "index": 3,
+      "gold": "5.4E+2",
+      "correct": false,
+      "text": "180 m\nTo solve the problem, we need to calculate the total distance James runs in a week. James runs 3 sprints each week, and each sprint is 60 meters long. Therefore, the total distance he runs in a week is the number of sprints per week multiplied by the distance of each sprint.\n\nLet's calculate this using Python code.\n```python\n# Number of sprints per week\nsprints_per_week = 3\n\n# Distance of each sprint in meters\ndistance_per_sprint = 60\n\n# Total distance run in a week\ntotal_distance_per_week = sprints_per",
+      "generated_tokens": 128,
+      "generation_limit": 128,
+      "stopped_before_cap": false,
+      "truncated": true,
+      "parsed_final_answer": null
+    }
+  ],
+  "extended_generation": [
+    {
+      "index": 0,
+      "gold": "18",
+      "correct": false,
+      "text": "16\n\nExplanation:\nJanet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning, leaving 13 eggs. She bakes 4 eggs for her friends, leaving 9 eggs. She sells the remaining 9 eggs at the farmers' market for $2 per egg, making a total of $18. However, the question asks for the amount she makes every day at the farmers' market, which is $18.",
+      "generated_tokens": 98,
+      "generation_limit": 512,
+      "stopped_before_cap": true,
+      "truncated": false,
+      "parsed_final_answer": null
+    }
+  ],
+  "mean_answer_nll": 1.3609799146652222,
+  "exact_match_under_cap": 0.0,
+  "truncated_generations": 2
+}

@@ -1,0 +1,17 @@
+{
+  "tag": "opt125-full-cpu",
+  "dtype": "float32",
+  "budgets": [0.75, 0.5, 0.25],
+  "seeds": [0, 1, 2],
+  "seq_len": 1024,
+  "n_calibration": 128,
+  "calib_chunk": 1024,
+  "eval_chunk": 1024,
+  "max_windows": null,
+  "max_task_examples": null,
+  "smoke": false,
+  "model_id": "facebook/opt-125m",
+  "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+  "results_dir": "results/opt/opt125-full-cpu",
+  "factors_dir": "factors/opt/opt125-full-cpu"
+}

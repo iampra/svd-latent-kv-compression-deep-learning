@@ -1,0 +1,28 @@
+{
+  "scope": "random tiny Llama CPU validation; not pretrained quality measurements",
+  "torch": "2.10.0+cpu",
+  "transformers": "5.1.0",
+  "parity": {
+    "full_rank_max_abs": 1.6391277313232422e-07,
+    "full_rank_relative_l2": 3.4903041523648426e-07,
+    "split_decode_max_abs": 5.960464477539063e-08,
+    "reset_max_abs": 0.0,
+    "cache_bytes": 8192,
+    "atol": 2e-05,
+    "rtol": 2e-05,
+    "passed": true
+  },
+  "experiment_rows": 16,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": [
+    "energy",
+    "loss_aware",
+    "uncompressed",
+    "uniform"
+  ],
+  "all_allocations_within_budget": true
+}

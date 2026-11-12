@@ -1,0 +1,18 @@
+{
+  "four_document_seconds": 7.242456500069238,
+  "n_tokens": 4092,
+  "trials_per_seed": 168,
+  "estimated_calibration_seconds": 117501.61425712332,
+  "estimated_calibration_days": 1.3599723872352236,
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 6,
+    "cuda": false,
+    "git_commit": "ac792c57c8a028cd1327855758ad27cd7eb46928",
+    "git_dirty": true
+  },
+  "caveat": "linear extrapolation; excludes task evaluation, thermal drift and interruptions"
+}

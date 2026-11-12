@@ -1,0 +1,37 @@
+[
+  {
+    "study": "math-parent-cpu",
+    "completion_file_exists": true,
+    "status": "completed_cpu_pilot"
+  },
+  {
+    "study": "deepseek-distill-cpu-gate2",
+    "completion_file_exists": true,
+    "status": "completed_cpu_pilot"
+  },
+  {
+    "study": "audio-whisper-tiny",
+    "completion_file_exists": true,
+    "status": "completed_cpu_speech_pilot"
+  },
+  {
+    "study": "video-smolvlm2",
+    "completion_file_exists": true,
+    "status": "completed_video_preservation_pilot"
+  },
+  {
+    "study": "reasoning-parent",
+    "completion_file_exists": true,
+    "status": "completed_bounded_reasoning_probe"
+  },
+  {
+    "study": "reasoning-distill",
+    "completion_file_exists": true,
+    "status": "completed_bounded_reasoning_probe"
+  },
+  {
+    "study": "math-parent-budget75-ablation",
+    "completion_file_exists": true,
+    "status": "completed_post_hoc_allocation_diagnostic"
+  }
+]

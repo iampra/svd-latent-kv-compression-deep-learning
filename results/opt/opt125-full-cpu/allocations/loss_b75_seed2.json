@@ -1,0 +1,66 @@
+{
+  "method": "loss",
+  "budget_frac": 0.75,
+  "objective": 0.004308874877386959,
+  "ranks": [
+    {
+      "k": 288,
+      "v": 576
+    },
+    {
+      "k": 288,
+      "v": 576
+    },
+    {
+      "k": 576,
+      "v": 672
+    },
+    {
+      "k": 384,
+      "v": 672
+    },
+    {
+      "k": 768,
+      "v": 480
+    },
+    {
+      "k": 384,
+      "v": 768
+    },
+    {
+      "k": 672,
+      "v": 576
+    },
+    {
+      "k": 672,
+      "v": 672
+    },
+    {
+      "k": 576,
+      "v": 672
+    },
+    {
+      "k": 480,
+      "v": 672
+    },
+    {
+      "k": 576,
+      "v": 672
+    },
+    {
+      "k": 480,
+      "v": 672
+    }
+  ],
+  "rank_sum": 13824,
+  "rank_sum_requested": 13824,
+  "rank_sum_full": 18432,
+  "rank_slack": 0,
+  "actual_frac": 0.75,
+  "condition": "loss_b75_seed2",
+  "seed": 2,
+  "solver_seconds": 0.016320228576660156,
+  "construction_seconds": 246931.65050506592,
+  "cache_bytes_per_token": 55296,
+  "nominal_cache_bytes_at_seq_len": 56623104
+}

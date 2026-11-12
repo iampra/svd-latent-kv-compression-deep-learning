@@ -1,0 +1,36 @@
+{
+  "condition": "energy_b50",
+  "likelihood": [
+    {
+      "index": 0,
+      "mean_nll": 8.579758644104004,
+      "answer_target_tokens": 60,
+      "full_target_tokens": 60,
+      "target_truncated": false
+    },
+    {
+      "index": 1,
+      "mean_nll": 8.203883171081543,
+      "answer_target_tokens": 47,
+      "full_target_tokens": 47,
+      "target_truncated": false
+    },
+    {
+      "index": 2,
+      "mean_nll": 6.424493789672852,
+      "answer_target_tokens": 128,
+      "full_target_tokens": 210,
+      "target_truncated": true
+    },
+    {
+      "index": 3,
+      "mean_nll": 6.794775009155273,
+      "answer_target_tokens": 47,
+      "full_target_tokens": 47,
+      "target_truncated": false
+    }
+  ],
+  "generation": [],
+  "extended_generation": [],
+  "mean_answer_nll": 7.500727653503418
+}

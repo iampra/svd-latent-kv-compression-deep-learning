@@ -1,0 +1,10 @@
+{
+  "full_rank_max_abs": 4.0531158447265625e-05,
+  "full_rank_relative_l2": 1.5106122646102449e-06,
+  "split_decode_max_abs": 3.647804260253906e-05,
+  "reset_max_abs": 0.0,
+  "cache_bytes": 1835008,
+  "atol": 0.0001,
+  "rtol": 0.0001,
+  "passed": true
+}

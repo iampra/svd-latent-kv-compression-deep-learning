@@ -1,0 +1,20 @@
+{
+  "suite_sha256": "651f46798b7901d9418a9038d8bacb08c659fbb5b7d62d5c8ed123e3a56b9fdd",
+  "configs": {
+    "configs/research/gpu/full_qwen05.json": "34e8be0cf8b00f71476e767a78281a4b5e58b06cd17bd4f8e7f3570558e1397c",
+    "configs/research/gpu/memory_qwen05.json": "4a8c4258210c00f72a589c96425c5b5cf8bab14511943518c966a271a65f68e5",
+    "configs/research/gpu/full_math15.json": "beef1bb62d81257fa68ad3b5404bca7610b456bafa4b99bb2d5fca139cc61b6e",
+    "configs/research/gpu/memory_math15.json": "50708738b8b38b5d2c5116d77c03a15fed847f0664c04bdb4b41bcd87ce43065",
+    "configs/research/gpu/reasoning_math15.json": "2d113f8c3364970bc24234d3d73f28cb44dbb286f9ebb9ef7b0f371bd35a88a1",
+    "configs/research/gpu/activation_math15.json": "86c6843814223c7787fd76129a8b1d222f511767ae58ccba38f0898e9e245157",
+    "configs/research/gpu/full_distill15.json": "f1c68bc35719085dcdcee000bbaa95af08ffdd9fed2b1f147b73b47e168351bc",
+    "configs/research/gpu/memory_distill15.json": "9771e5bb83cb645881af115e2258d3398648d4fe5e14e64bf3311357f1d8c923",
+    "configs/research/gpu/reasoning_distill15.json": "6a2575267e0b3cde1a1143056daf2e01759384b72f86cd24ee94e8ef91fe6693",
+    "configs/research/gpu/activation_distill15.json": "e025856ca94fe238d2f22bc3ffa05a25eed91b809799f49a05b847998677cdf2",
+    "configs/research/gpu/full_qwen15.json": "132e9fcac018709cf6aaee47fa413d698c60ddb3914fc097740eadea5d4f61f7",
+    "configs/research/gpu/full_qwen3.json": "c218aa8388d438c4a71e5c12c27b1c857ff33b5cfab96629ca3b08e9183dee36",
+    "configs/research/gpu/full_llama1.json": "0b3cb68c97e9d91fd4ef7e81a44287cabd00cd55d838197c052dd76fd9d2c76c",
+    "configs/research/gpu/full_llama3.json": "493d32d967a8a33c53ac8e73f11e4afde1b6321ee00e032a9c6a6c57615457a0",
+    "configs/research/gpu/opt27.json": "dba06915bd392b9b9276ee29c1de4514e03ddae4e4020802c36135aa6d5989f2"
+  }
+}

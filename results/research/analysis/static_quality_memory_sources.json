@@ -1,0 +1,6 @@
+{
+  "results\\research\\static-deployment\\summary.json": "190a2aa7f0cf2d917255c42ccb7caaa9b868c29532a7186139ca7c75d35f9d89",
+  "results\\research\\static-deployment\\full-wikitext2\\native\\results.json": "a2503407d56facb01fa66dac8bb01f1a802d0e77e1d95e6348ff48e5b57be15c",
+  "results\\research\\static-deployment\\full-wikitext2\\energy_b50\\results.json": "48f96ada1ffff5390e7ae42f1b266d565cc5f1b5c29d701b402090234d27761b",
+  "results\\research\\static-deployment\\full-wikitext2\\loss_b50_seed0\\results.json": "a31a300edd319986857fe72b244f8330f69ddd754b9bb7ea5db5f40d01f41655"
+}

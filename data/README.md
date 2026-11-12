@@ -31,3 +31,16 @@ piqa = load.piqa_examples(); arc = load.arc_easy_examples()
 ```
 
 Every loader checks SHA-256 hashes against `manifests/`. Raw C4 text is cached in `data/cache/`, which is gitignored and rebuilt by streaming the pinned shard when missing.
+
+## Member 2 pilot preparation
+
+The authoritative final experiment protocol is the fixed shared manifests above.
+`runner.prepare_llama_data` remains available only for bounded early pilots;
+its 32-document pool and 16-window evaluation subset are not interchangeable
+with the shared 128-document-per-seed/full-evaluation protocol. See the research
+runner for experiments using shared raw documents and recorded scope.
+
+Put `HF_TOKEN=...` or `hf_token=...` in the repository-root `.env` to use local
+Hugging Face credentials. These values are loaded without printing and `.env`
+is ignored by Git. Prepared pilot token JSON under `data/processed/` is also
+ignored. Model/tokenizer access permissions still apply.

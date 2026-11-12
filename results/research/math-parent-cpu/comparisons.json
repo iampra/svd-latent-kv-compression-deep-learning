@@ -1,0 +1,101 @@
+{
+  "loss_b75_seed0": {
+    "mean_delta_nll": 0.13997228697889397,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      0.08641858484107633,
+      0.18981235188953643
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b50_seed0": {
+    "mean_delta_nll": -4.752044137271297,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      -5.036017911513553,
+      -4.438777192127211
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b25_seed0": {
+    "mean_delta_nll": 0.0,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b75_seed1": {
+    "mean_delta_nll": 0.0635353483318708,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      0.02717584193739336,
+      0.09793338275321704
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b50_seed1": {
+    "mean_delta_nll": -4.4869024985857315,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      -4.798644439858037,
+      -4.170146200459605
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b25_seed1": {
+    "mean_delta_nll": 0.0,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b75_seed2": {
+    "mean_delta_nll": 0.32421450689515213,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      0.25924484801270786,
+      0.3937999043121842
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b50_seed2": {
+    "mean_delta_nll": -4.173354870683741,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      -4.450755542267196,
+      -3.884572744600886
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  },
+  "loss_b25_seed2": {
+    "mean_delta_nll": 0.0,
+    "n_evaluation_units": 12,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_repetitions": 5000,
+    "interpretation": "conditional descriptive interval; fixed corpus windows may be dependent; no population significance claim"
+  }
+}

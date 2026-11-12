@@ -1,0 +1,52 @@
+{
+  "gate_version": 2,
+  "amended_after_initial_pointwise_failure": true,
+  "initial_pointwise_atol": 0.0001,
+  "initial_pointwise_rtol": 0.0001,
+  "initial_pointwise_chunk_gate_passes": false,
+  "metrics": {
+    "native_chunked_vs_native_whole": {
+      "max_abs": 6.020069122314453e-05,
+      "relative_l2": 1.9288704606879037e-06,
+      "argmax_agreement": 1.0
+    },
+    "latent_whole_vs_native_whole": {
+      "max_abs": 8.52346420288086e-05,
+      "relative_l2": 2.479544491507113e-06,
+      "argmax_agreement": 1.0
+    },
+    "latent_chunked_vs_native_chunked": {
+      "max_abs": 4.839897155761719e-05,
+      "relative_l2": 1.7485024272900773e-06,
+      "argmax_agreement": 1.0
+    },
+    "latent_chunked_vs_latent_whole": {
+      "max_abs": 0.00012052059173583984,
+      "relative_l2": 2.7465146104077576e-06,
+      "argmax_agreement": 1.0
+    },
+    "reset": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "argmax_agreement": 1.0
+    }
+  },
+  "mean_nll": {
+    "native_whole": 5.929896354675293,
+    "native_chunked": 5.929895401000977,
+    "latent_whole": 5.929897308349609,
+    "latent_chunked": 5.929896354675293
+  },
+  "checks": {
+    "payload_exact": true,
+    "reset_exact": true,
+    "max_abs_error_bounded": true,
+    "relative_l2_bounded": true,
+    "predictive_nll_bounded": true
+  },
+  "absolute_error_limit": 0.0005,
+  "relative_l2_limit": 1e-05,
+  "nll_error_limit": 0.0001,
+  "passed": true,
+  "cache_bytes": 1835008
+}

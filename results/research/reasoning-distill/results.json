@@ -1,0 +1,336 @@
+{
+  "uncompressed": {
+    "condition": "uncompressed",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 1.8496217727661133,
+        "answer_target_tokens": 62,
+        "full_target_tokens": 62,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 2.261526346206665,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 1.0181865692138672,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 212,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 2.2567665576934814,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      }
+    ],
+    "generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "First, I need to determine the total number of eggs Janet's ducks lay each day, which is 16.\n\nNext, I'll calculate the number of eggs Janet uses for breakfast. She eats 3 eggs every morning, so over a day, she uses 3 eggs.\n\nThen, I'll calculate the number of eggs she uses to bake muffins for her friends. She uses 4 eggs daily for this purpose.\n\nAdding the breakfast and muffin eggs together, Janet uses 3 + 4 = 7 eggs per day.\n\nSubtracting the used eggs from the total laid eggs, Janet has 16 - ",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 1,
+        "gold": "3",
+        "correct": false,
+        "text": "First, I need to determine how many bolts of white fiber are required. The problem states that the robe takes half as much white fiber as blue fiber. Since it takes 2 bolts of blue fiber, the white fiber needed would be half of 2, which is 1 bolt.\n\nNext, I'll calculate the total number of bolts by adding the blue and white fiber requirements together. Adding 2 bolts of blue fiber to 1 bolt of white fiber gives a total of 3 bolts.\n</think>\n\n**Solution:**\n\nLet's determine the total number of bolts required for the robe step by step.\n\n1. **Blue Fiber:",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 2,
+        "gold": "7E+4",
+        "correct": false,
+        "text": "First, I need to determine the total value of the house after the repairs. Josh initially bought the house for $80,000 and spent an additional $50,000 on repairs. This brings the total value to $130,000.\n\nNext, I'll calculate the increase in value, which is 150% of the original purchase price. 150% of $80,000 is $120,000.\n\nFinally, to find the profit, I'll subtract the original purchase price from the total value after repairs. $13",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 3,
+        "gold": "5.4E+2",
+        "correct": false,
+        "text": "James runs 3 sprints each week, and each sprint is 60 meters long. To find the total distance he runs in a week, I need to multiply the number of sprints by the distance of each sprint.\n\nSo, 3 sprints multiplied by 60 meters per sprint equals 180 meters in total.\n</think>\n\n**Solution:**\n\nJames runs **3 sprints** each week, and each sprint is **60 meters** long. To find the total distance he runs in a week, multiply the number of sprints by the distance of each sprint.\n\n\\[\n\\text{Total meters}",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      }
+    ],
+    "extended_generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": true,
+        "text": "First, I need to determine the total number of eggs Janet's ducks lay each day, which is 16.\n\nNext, I'll calculate the number of eggs Janet uses for breakfast. She eats 3 eggs every morning, so over a day, she uses 3 eggs.\n\nThen, I'll calculate the number of eggs she uses to bake muffins for her friends. She uses 4 eggs daily for this purpose.\n\nAdding the breakfast and muffin eggs together, Janet uses 3 + 4 = 7 eggs per day.\n\nSubtracting the used eggs from the total laid eggs, Janet has 16 - 7 = 9 eggs left for sale.\n\nSince she sells each egg for $2, the total revenue from selling the remaining eggs is 9 * $2 = $18.\n</think>\n\n**Solution:**\n\n1. **Total Eggs Laid Daily:**\n   \\[\n   16 \\text{ eggs/day}\n   \\]\n\n2. **Eggs Used for Breakfast:**\n   \\[\n   3 \\text{ eggs/day}\n   \\]\n\n3. **Eggs Used for Muffins:**\n   \\[\n   4 \\text{ eggs/day}\n   \\]\n\n4. **Total Eggs Used:**\n   \\[\n   3 + 4 = 7 \\text{ eggs/day}\n   \\]\n\n5. **Eggs Left for Sale:**\n   \\[\n   16 - 7 = 9 \\text{ eggs/day}\n   \\]\n\n6. **Revenue from Selling Eggs:**\n   \\[\n   9 \\text{ eggs/day} \\times \\$2/\\text{egg} = \\$18/\\text{day}\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{18}\n",
+        "generated_tokens": 368,
+        "generation_limit": 512,
+        "stopped_before_cap": true,
+        "truncated": false,
+        "parsed_final_answer": "18"
+      }
+    ],
+    "mean_answer_nll": 1.8465253114700317,
+    "exact_match_under_cap": 0.0,
+    "truncated_generations": 4
+  },
+  "uniform_b50": {
+    "condition": "uniform_b50",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 7.822741508483887,
+        "answer_target_tokens": 62,
+        "full_target_tokens": 62,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 6.895420074462891,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 5.533627510070801,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 212,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 7.035952091217041,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 6.821935296058655
+  },
+  "energy_b50": {
+    "condition": "energy_b50",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 7.876429080963135,
+        "answer_target_tokens": 62,
+        "full_target_tokens": 62,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 7.072861671447754,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 5.540074825286865,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 212,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 7.467606544494629,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 6.989243030548096
+  },
+  "loss_b50_seed0": {
+    "condition": "loss_b50_seed0",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 2.4919207096099854,
+        "answer_target_tokens": 62,
+        "full_target_tokens": 62,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 2.85160493850708,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 1.5534871816635132,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 212,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 2.7964751720428467,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      }
+    ],
+    "generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "First, Janet's ducks lay 16 eggs per day. She uses 1 egg for each duck, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg, so she uses 1 egg, so she",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 1,
+        "gold": "3",
+        "correct": false,
+        "text": "To determine the total number of blue and white fibers, we start with the given ratio of blue to white fibers. The problem states that the ratio is 2:1. \n\nGiven that, we can calculate the number of each color.\n\nFirst, the total number of fibers is 12. The ratio of blue to white is 2:1, meaning for every 2 blue, there is 1 white. \n\nTo find the number of each color, we can think of the total number of fibers and divide by the total parts in the ratio. The total parts are 2 (blue) + 1 (white)",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 2,
+        "gold": "7E+4",
+        "correct": false,
+        "text": "To determine the profit, I need to calculate the profit from the investment. The initial investment was $80,000, and the profit was $15,000. The profit percentage is 15%. The profit is calculated as 15% of 80,000, which is $800,000. The profit is 15% of 80,000, which is $800,000. The profit is 15% of 80,000, which is $800,00",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      },
+      {
+        "index": 3,
+        "gold": "5.4E+2",
+        "correct": false,
+        "text": "To find the total distance James runs in a week, I need to multiply the distance he runs each time he starts his run. He runs 60 meters each time he starts his run. So, 60 meters per run multiplied by the number of times he runs in a week.\n\nWait, the problem says he runs 60 meters each time he starts. So, 60 meters each time he starts, so 60 meters each time he starts, so 60 meters each time he starts, so 60 meters each time he starts, so 60 meters each time he starts, so ",
+        "generated_tokens": 128,
+        "generation_limit": 128,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      }
+    ],
+    "extended_generation": [
+      {
+        "index": 0,
+        "gold": "18",
+        "correct": false,
+        "text": "First, Janet's ducks lay 16 eggs per day. She uses 1 egg for each duck, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 16 eggs per day. She uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg per egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so she uses 1 egg, so",
+        "generated_tokens": 512,
+        "generation_limit": 512,
+        "stopped_before_cap": false,
+        "truncated": true,
+        "parsed_final_answer": null
+      }
+    ],
+    "mean_answer_nll": 2.4233720004558563,
+    "exact_match_under_cap": 0.0,
+    "truncated_generations": 4
+  },
+  "loss_b50_seed1": {
+    "condition": "loss_b50_seed1",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 3.461150646209717,
+        "answer_target_tokens": 62,
+        "full_target_tokens": 62,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 4.029040813446045,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 1.8947635889053345,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 212,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 3.3525123596191406,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 3.184366852045059
+  },
+  "loss_b50_seed2": {
+    "condition": "loss_b50_seed2",
+    "likelihood": [
+      {
+        "index": 0,
+        "mean_nll": 3.554983615875244,
+        "answer_target_tokens": 62,
+        "full_target_tokens": 62,
+        "target_truncated": false
+      },
+      {
+        "index": 1,
+        "mean_nll": 3.593000650405884,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      },
+      {
+        "index": 2,
+        "mean_nll": 2.0624356269836426,
+        "answer_target_tokens": 128,
+        "full_target_tokens": 212,
+        "target_truncated": true
+      },
+      {
+        "index": 3,
+        "mean_nll": 3.090270757675171,
+        "answer_target_tokens": 49,
+        "full_target_tokens": 49,
+        "target_truncated": false
+      }
+    ],
+    "generation": [],
+    "extended_generation": [],
+    "mean_answer_nll": 3.0751726627349854
+  }
+}

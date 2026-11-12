@@ -1,0 +1,38 @@
+{
+  "condition": "energy_b25",
+  "ppl": 53.93231983181013,
+  "mean_nll": 3.9877299240333017,
+  "n_tokens": 286440,
+  "n_windows": 280,
+  "piqa": {
+    "acc": 0.6071817192600653,
+    "acc_norm": 0.6006528835690969,
+    "n": 1838
+  },
+  "arc_easy": {
+    "acc": 0.3952020202020202,
+    "acc_norm": 0.37457912457912457,
+    "n": 2376
+  },
+  "memory": {
+    "measured_cache_bytes": 18874368,
+    "nominal_cache_bytes": 18874368,
+    "metadata_bytes": 0,
+    "match": true,
+    "full_cache_bytes": 75497472,
+    "factor_bytes": 28311552,
+    "factor_bytes_interpretation": "legacy nominal prefix-trimmed basis size; not actual resident prepared bases",
+    "prepared_basis_bytes": 113246208,
+    "weight_bytes": 655392768,
+    "peak_allocated_bytes": null,
+    "full_history_tensors": 0
+  },
+  "retained_frac": 0.25,
+  "eval_seconds": 5297.952977657318,
+  "method": "energy",
+  "budget_frac": 0.25,
+  "seed": null,
+  "rank_sum": 4608,
+  "rank_slack": 0,
+  "construction_seconds": 1.9305081367492676
+}

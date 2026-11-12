@@ -1,0 +1,11 @@
+{
+  "status": "completed_full_small_model_protocol",
+  "calibration_documents_per_seed": 128,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "complete_wikitext_piqa_arc": true,
+  "larger_checkpoint_protocol_complete": false
+}

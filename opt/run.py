@@ -263,6 +263,8 @@ class Experiment:
         mem = {**memory.reconcile(lm, ranks, seq, self.bpe),
                "full_cache_bytes": memory.full_cache_bytes(self.n_layers, self.kv_width, seq, self.bpe),
                "factor_bytes": memory.factor_bytes(self.factors, ranks, self.bpe) if latents else 0,
+               "factor_bytes_interpretation": "legacy nominal prefix-trimmed basis size; not actual resident prepared bases",
+               "prepared_basis_bytes": lm.prepared_basis_bytes() if latents else 0,
                "weight_bytes": memory.weight_bytes(self.model), "peak_allocated_bytes": peak,
                "full_history_tensors": len(memory.find_full_history(self.model, seq, self.kv_width,
                                                                     exclude=latents))}

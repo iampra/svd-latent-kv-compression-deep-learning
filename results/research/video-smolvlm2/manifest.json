@@ -1,0 +1,243 @@
+{
+  "spec": {
+    "model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+    "dataset": "hf-internal-testing/fixtures_videos",
+    "data_revision": "e975b1ee56569c79c512e86560b8dab6812d6739",
+    "calibration_clips": [
+      "archery.mp4"
+    ],
+    "evaluation_clips": [
+      "Big_Buck_Bunny_720_10s_10MB.mp4",
+      "sample_demo_1.mp4",
+      "tiny_video.mp4"
+    ],
+    "frames": 2,
+    "frame_selection": "uniform endpoints decoded explicitly with PyAV; real timestamps",
+    "caption_limit": 16,
+    "rank_fractions": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "budget": 0.5,
+    "calibration_modes": [
+      "text_only_same_question_and_teacher_caption",
+      "matched_video"
+    ],
+    "target": "preserve uncompressed model captions/distributions, not true video-QA accuracy",
+    "limitations": [
+      "one calibration clip",
+      "three fixed held-out test fixtures",
+      "no human ground truth",
+      "possible shared source footage",
+      "short generated references"
+    ]
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 2,
+    "cuda": false,
+    "git_commit": "193c22a2633998fbe9987018f6d505ab20119691",
+    "git_dirty": true
+  },
+  "clips": [
+    {
+      "clip": "archery.mp4",
+      "sha256": "8d029ab048f571b136a8c0afddbbac022606022ca95307a78655dbde9735a562",
+      "licensing": {
+        "approved_by": "tarekziade",
+        "justification": "CORRECTED: the first mirror run judged this by hosting rather than by the licence its source repo declares; the licence and verdict above are the source repo's actual position.",
+        "license": "mit",
+        "license_source": "hub-metadata:nateraw/video-demo",
+        "notes": "mit",
+        "path": "archery.mp4",
+        "retrieved_at": "2026-09-04T08:08:20Z",
+        "retrieved_by": "tarekziade",
+        "sha256": "8d029ab048f571b136a8c0afddbbac022606022ca95307a78655dbde9735a562",
+        "size_bytes": 549197,
+        "source_repo": "nateraw/video-demo",
+        "source_url": "https://huggingface.co/datasets/nateraw/video-demo/resolve/main/archery.mp4",
+        "used_by": [
+          "tests/pipelines/test_pipelines_video_classification.py"
+        ],
+        "verdict": "GREEN"
+      },
+      "frame_indices": [
+        0,
+        299
+      ],
+      "fps": 29.97002997002997,
+      "timestamps": [
+        0.0,
+        9.976633333333334
+      ],
+      "pixel_shape": [
+        1,
+        2,
+        3,
+        512,
+        512
+      ],
+      "prompt_tokens": 200,
+      "prepared_embedding_bytes": 829440,
+      "projected_vision_feature_bytes": 491520,
+      "bridge_error": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "teacher_caption": " Two archers practice shooting arrows on a grassy field with targets in the background."
+    },
+    {
+      "clip": "Big_Buck_Bunny_720_10s_10MB.mp4",
+      "sha256": "881e507cecf827e5abb5da3b4ac86b105af4dea8fa8eb2934b6dded495577fdd",
+      "licensing": {
+        "approved_by": "tarekziade",
+        "justification": "CORRECTED: the first mirror run judged this by hosting rather than by the licence its source repo declares; the licence and verdict above are the source repo's actual position.",
+        "license": "apache-2.0",
+        "license_source": "hub-metadata:raushan-testing-hf/videos-test",
+        "notes": "apache-2.0",
+        "path": "Big_Buck_Bunny_720_10s_10MB.mp4",
+        "retrieved_at": "2026-09-04T08:08:24Z",
+        "retrieved_by": "tarekziade",
+        "sha256": "881e507cecf827e5abb5da3b4ac86b105af4dea8fa8eb2934b6dded495577fdd",
+        "size_bytes": 10218838,
+        "source_repo": "raushan-testing-hf/videos-test",
+        "source_url": "https://huggingface.co/datasets/raushan-testing-hf/videos-test/resolve/main/Big_Buck_Bunny_720_10s_10MB.mp4",
+        "used_by": [
+          "tests/pipelines/test_pipelines_any_to_any.py"
+        ],
+        "verdict": "GREEN"
+      },
+      "frame_indices": [
+        0,
+        299
+      ],
+      "fps": 30.0,
+      "timestamps": [
+        0.0,
+        9.966666666666667
+      ],
+      "pixel_shape": [
+        1,
+        2,
+        3,
+        512,
+        512
+      ],
+      "prompt_tokens": 200,
+      "prepared_embedding_bytes": 829440,
+      "projected_vision_feature_bytes": 491520,
+      "bridge_error": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "teacher_caption": " A small cave is nestled in a lush green field, with a dark figure pee"
+    },
+    {
+      "clip": "sample_demo_1.mp4",
+      "sha256": "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d",
+      "licensing": {
+        "approved_by": "tarekziade",
+        "justification": "CORRECTED: the first mirror run judged this by hosting rather than by the licence its source repo declares; the licence and verdict above are the source repo's actual position.",
+        "license": "apache-2.0",
+        "license_source": "hub-metadata:raushan-testing-hf/videos-test",
+        "notes": "apache-2.0",
+        "path": "sample_demo_1.mp4",
+        "retrieved_at": "2026-09-04T08:08:40Z",
+        "retrieved_by": "tarekziade",
+        "sha256": "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d",
+        "size_bytes": 1549315,
+        "source_repo": "raushan-testing-hf/videos-test",
+        "source_url": "https://huggingface.co/datasets/raushan-testing-hf/videos-test/resolve/main/sample_demo_1.mp4",
+        "used_by": [
+          "tests/models/cosmos3_edge/test_modeling_cosmos3_edge.py",
+          "tests/models/qwen3_5/test_modeling_qwen3_5.py",
+          "tests/models/qwen3_vl_moe/test_modeling_qwen3_vl_moe.py",
+          "tests/pipelines/test_pipelines_any_to_any.py",
+          "tests/utils/test_video_utils.py"
+        ],
+        "verdict": "GREEN"
+      },
+      "frame_indices": [
+        0,
+        242
+      ],
+      "fps": 25.0,
+      "timestamps": [
+        0.0,
+        9.68
+      ],
+      "pixel_shape": [
+        1,
+        2,
+        3,
+        512,
+        512
+      ],
+      "prompt_tokens": 200,
+      "prepared_embedding_bytes": 829440,
+      "projected_vision_feature_bytes": 491520,
+      "bridge_error": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "teacher_caption": " A baby wearing glasses is reading a book on a bed in a cozy room."
+    },
+    {
+      "clip": "tiny_video.mp4",
+      "sha256": "8445f5a7d39d1ec56461ec7dcce502b9d37eef7110ffed0e7eecb929d7fb1982",
+      "licensing": {
+        "approved_by": "tarekziade",
+        "justification": "CORRECTED: the first mirror run judged this by hosting rather than by the licence its source repo declares; the licence and verdict above are the source repo's actual position.",
+        "license": "apache-2.0",
+        "license_source": "hub-metadata:raushan-testing-hf/videos-test",
+        "notes": "apache-2.0",
+        "path": "tiny_video.mp4",
+        "retrieved_at": "2026-09-04T08:08:44Z",
+        "retrieved_by": "tarekziade",
+        "sha256": "8445f5a7d39d1ec56461ec7dcce502b9d37eef7110ffed0e7eecb929d7fb1982",
+        "size_bytes": 2600273,
+        "source_repo": "raushan-testing-hf/videos-test",
+        "source_url": "https://huggingface.co/datasets/raushan-testing-hf/videos-test/resolve/main/tiny_video.mp4",
+        "used_by": [
+          "tests/models/ernie4_5_vl_moe/test_modeling_ernie4_5_vl_moe.py"
+        ],
+        "verdict": "GREEN"
+      },
+      "frame_indices": [
+        0,
+        10
+      ],
+      "fps": 30.0,
+      "timestamps": [
+        0.0,
+        0.3333333333333333
+      ],
+      "pixel_shape": [
+        1,
+        2,
+        3,
+        512,
+        512
+      ],
+      "prompt_tokens": 200,
+      "prepared_embedding_bytes": 829440,
+      "projected_vision_feature_bytes": 491520,
+      "bridge_error": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "teacher_caption": " A person in a white shirt and black pants is lying on the floor in a"
+    }
+  ],
+  "preprocessing_note": "installed fast processor uses BICUBIC when LANCZOS tensor resizing is unavailable; same inputs reused across all conditions",
+  "memory_note": "projected visual features/prepared embeddings and model weights are separate from decoder KV; only KV reduction is tested"
+}

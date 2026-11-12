@@ -1,0 +1,125 @@
+{
+  "spec": {
+    "model_id": "openai/whisper-tiny",
+    "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+    "dataset": "hf-internal-testing/librispeech_asr_dummy",
+    "data_revision": "5be91486e11a2d616f4ec5db8d3fd248585ac07a",
+    "calibration_indices": {
+      "0": [
+        0,
+        1
+      ],
+      "1": [
+        2,
+        3
+      ],
+      "2": [
+        4,
+        5
+      ]
+    },
+    "evaluation_indices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "rank_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "generation_max_tokens": 64,
+    "scope": "decoder self-attention KV only; cross-attention KV and audio encoder uncompressed",
+    "evidence_limit": "real speech fixture, small same-corpus/speaker sample; not official LibriSpeech benchmark"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch_threads": 2,
+    "cuda": false,
+    "git_commit": "e230cda32d4e8c1c2ebd569d5e8f523294eb0c4b",
+    "git_dirty": true
+  },
+  "dataset_sha256": "4e69a06fa5edc90921e5e7e39a7084881f8b3ed9c805c574f4f39c6fde27c603",
+  "sample_ids": {
+    "0": {
+      "id": "1272-128104-0000",
+      "duration_seconds": 5.855
+    },
+    "1": {
+      "id": "1272-128104-0001",
+      "duration_seconds": 4.815
+    },
+    "2": {
+      "id": "1272-128104-0002",
+      "duration_seconds": 12.485
+    },
+    "3": {
+      "id": "1272-128104-0003",
+      "duration_seconds": 9.9
+    },
+    "4": {
+      "id": "1272-128104-0004",
+      "duration_seconds": 29.4
+    },
+    "5": {
+      "id": "1272-128104-0005",
+      "duration_seconds": 9.01
+    },
+    "6": {
+      "id": "1272-128104-0006",
+      "duration_seconds": 5.64
+    },
+    "7": {
+      "id": "1272-128104-0007",
+      "duration_seconds": 9.24
+    },
+    "8": {
+      "id": "1272-128104-0008",
+      "duration_seconds": 5.12
+    },
+    "9": {
+      "id": "1272-128104-0009",
+      "duration_seconds": 18.29
+    },
+    "10": {
+      "id": "1272-128104-0010",
+      "duration_seconds": 5.6
+    },
+    "11": {
+      "id": "1272-128104-0011",
+      "duration_seconds": 15.115
+    },
+    "12": {
+      "id": "1272-128104-0012",
+      "duration_seconds": 5.38
+    },
+    "13": {
+      "id": "1272-128104-0013",
+      "duration_seconds": 7.1
+    },
+    "14": {
+      "id": "1272-128104-0014",
+      "duration_seconds": 2.245
+    },
+    "15": {
+      "id": "1272-135031-0000",
+      "duration_seconds": 10.885
+    }
+  },
+  "generation": "fixed English/transcribe/no-timestamps prefix; greedy; stock suppression lists; 64-token cap",
+  "wer_normalization": "lowercase alphanumeric/apostrophe words; corpus word-edit sum / reference-word sum"
+}

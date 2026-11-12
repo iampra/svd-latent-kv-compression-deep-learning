@@ -1,0 +1,48 @@
+{
+  "model_id": "Qwen/Qwen2.5-Math-1.5B",
+  "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "dtype": "float32",
+  "gpu": "NVIDIA GeForce RTX 3080 Ti",
+  "vram_bytes": 12497518592,
+  "tf32": false,
+  "calibration_manifest_sha256": "8f59116e88f772b6d6903f6b431fa70c3cd68d8dcca6d2675dda41e60a4a2a95",
+  "calibration_document_ids": [
+    "en/c4-train.00000-of-01024.json.gz#L77",
+    "en/c4-train.00000-of-01024.json.gz#L1084",
+    "en/c4-train.00000-of-01024.json.gz#L1240",
+    "en/c4-train.00000-of-01024.json.gz#L2224"
+  ],
+  "timings": {
+    "full": {
+      "seconds_four_documents": 0.7758210878819227,
+      "tokens_per_second": 5274.411928105244,
+      "mean_nll": 2.946404309343678,
+      "peak_cuda_allocated_bytes": 7630177792,
+      "peak_cuda_reserved_bytes": 8009023488
+    },
+    "half": {
+      "seconds_four_documents": 0.7722471221350133,
+      "tokens_per_second": 5298.821947936749,
+      "mean_nll": 9.922051318157337,
+      "peak_cuda_allocated_bytes": 7600817664,
+      "peak_cuda_reserved_bytes": 8009023488
+    }
+  },
+  "estimated_full_calibration_hours": 8.13060500100255,
+  "reduced_trials_per_seed": 392,
+  "forecast_caveat": "linear extrapolation, excludes benchmark evaluation and setup; not a CPU/GPU speedup measurement",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.1.0",
+    "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.39",
+    "torch_threads": 6,
+    "cuda": true,
+    "git_commit": "ec47c419a36bd437d7130cc485edbaec86a5d7fe",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "cuda_runtime": "12.8",
+    "total_vram_bytes": 12497518592,
+    "tf32": false
+  }
+}

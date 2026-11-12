@@ -1,0 +1,32 @@
+{
+  "protocol": "shared-data-v1-cpu-exploratory-v1",
+  "config": {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+    "sequence_length": 128,
+    "calibration_sequences": 1,
+    "evaluation_windows": 12,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rank_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "chunk_size": 128,
+    "threads": 4,
+    "initialization_seed": 0,
+    "factor_directory": "factors/research/deepseek-distill",
+    "output": "results/research/deepseek-distill-cpu-gate2",
+    "numerical_gate_version": 2
+  }
+}

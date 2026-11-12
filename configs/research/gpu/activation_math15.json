@@ -1,0 +1,6 @@
+{
+  "source_config": "configs/research/gpu/full_math15.json",
+  "output": "results/research/gpu/activation_math15",
+  "ridge_fraction": 0.0001,
+  "factor_directory": "factors/research/gpu/activation_math15"
+}

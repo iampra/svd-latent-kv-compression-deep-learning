@@ -1,0 +1,25 @@
+{
+  "tag": "opt-2p7b",
+  "dtype": "float16",
+  "budgets": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seq_len": 1024,
+  "n_calibration": 128,
+  "calib_chunk": 1024,
+  "eval_chunk": 256,
+  "max_windows": null,
+  "max_task_examples": null,
+  "smoke": false,
+  "model_id": "facebook/opt-2.7b",
+  "revision": "905a4b602cda5c501f1b3a2650a4152680238254",
+  "results_dir": "results/opt/opt-2p7b",
+  "factors_dir": "factors/opt-2p7b"
+}

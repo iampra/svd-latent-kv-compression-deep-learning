@@ -1,0 +1,40 @@
+{
+  "dtype": "float16",
+  "nll_tolerance": 0.02,
+  "full_rank_nll": {
+    "stock": 2.4450629608472445,
+    "latent_chunked": 2.4452179265467486,
+    "abs_diff": 0.0001549656995041282
+  },
+  "prefill64_decode32_vs_stock": {
+    "max_abs_logit_diff": 0.0439453125,
+    "rel_logit_diff": 0.0014678753213956952,
+    "argmax_agreement": 1.0
+  },
+  "reset_max_abs_diff": 0.0,
+  "bias_norms_layer0": {
+    "k": 1.8653422594070435,
+    "v": 0.5427449941635132
+  },
+  "uniform50": {
+    "nll": 2.4899151886505515,
+    "nll_increase": 0.04469726210380287,
+    "measured_cache_bytes": 167772160,
+    "nominal_cache_bytes": 167772160,
+    "metadata_bytes": 0,
+    "match": true,
+    "full_cache_bytes": 335544320,
+    "full_history_tensors": []
+  },
+  "restored_exactly": true,
+  "pass": {
+    "full_rank_nll": true,
+    "decode_argmax": true,
+    "reset": true,
+    "compression_in_path": true,
+    "bytes_reconciled": true,
+    "no_full_history": true,
+    "restored": true
+  },
+  "all_pass": true
+}

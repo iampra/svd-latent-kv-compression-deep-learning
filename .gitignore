@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+KV_Cache_Three_Member_Task_Plan.docx
+.venv/
+data/cache/
+factors/
+results/opt/*-smoke/
+logs/
+.pytest_cache/
+.ipynb_checkpoints/
+# per-window / per-example eval dumps (~1 MB per condition); summaries and metrics/ are kept
+results/opt/*/per_example/

@@ -1,0 +1,263 @@
+{
+  "data_protocol": "data-v1",
+  "tokenizers_checked": [
+    "facebook/opt-1.3b",
+    "facebook/opt-2.7b"
+  ],
+  "tokenizers_skipped": {},
+  "settings": {
+    "seq_len": 1024,
+    "n_calibration": 128,
+    "calibration_seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_dev": 32,
+    "c4_pool_docs": 50000,
+    "min_doc_chars": 7000,
+    "overlap_ngram": 13,
+    "wikitext_join": "\n\n"
+  },
+  "source": {
+    "repo": "allenai/c4",
+    "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "train_file": "en/c4-train.00000-of-01024.json.gz",
+    "validation_file": "en/c4-validation.00000-of-00008.json.gz",
+    "file": "en/c4-validation.00000-of-00008.json.gz"
+  },
+  "selection": "first n_dev eligible documents of the validation shard",
+  "pool_stats": {
+    "scanned": 690,
+    "too_short_chars": 658,
+    "too_short_tokens": 0,
+    "wikitext_overlap": 0
+  },
+  "sequence_construction": "tokenize the full document with the model tokenizer (default special tokens) and keep the first seq_len tokens",
+  "documents": [
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L86",
+      "line": 86,
+      "url": "http://benheide.com/sandisk-16gb-extreme-pro-compactflash-review/",
+      "sha256": "fb488e10aa9b4f9eda63ceb7278820a2aee6fa85249c8e6e5f21a4fab2f91349",
+      "n_chars": 8004
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L89",
+      "line": 89,
+      "url": "https://www.bostonmamas.com/blog/2008/10/28/featured-mamas-susan-dorson-amy-weitzman.html",
+      "sha256": "c187443678735d217669cba78ab827e9ec8212c982d9fe7fc08805283ba96120",
+      "n_chars": 11937
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L114",
+      "line": 114,
+      "url": "http://www.paperbackstash.com/2016/12/2016-end-of-year-survey.html",
+      "sha256": "1d7a05e7ca6bd769826f1276413a78c54ccccb5dcb4a9a7bcf96db298e588f71",
+      "n_chars": 9467
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L135",
+      "line": 135,
+      "url": "https://blogs.sap.com/2014/10/22/learning-at-the-speed-of-business-part-3-all-hail-the-queen/",
+      "sha256": "7fce38114dd011e9c6eae3810ae64deb33892fb84a3ecc5e306179b35a7e0cc4",
+      "n_chars": 8446
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L146",
+      "line": 146,
+      "url": "https://storiesbywilliams.com/2011/11/17/hunters-of-dune-a-review/",
+      "sha256": "c2fbdc62e0e360ed4b50cb5f4e782d3c8d417c3a8c97fbe2e810c26c1632d198",
+      "n_chars": 7175
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L150",
+      "line": 150,
+      "url": "https://jewishfunerals.org.au/arranging-the-funeral/",
+      "sha256": "6336b1c9d30558e42eaa77495a663e163d2dff61bb8106f277334ad2042a955a",
+      "n_chars": 14040
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L153",
+      "line": 153,
+      "url": "http://hewan.co/Side-Kitchen-Chairs/%5Bexplore%5D-1259/best-choice-rockton-side-chair-set-of-2-by-laurel-foundry-modern-farmhouse-gf65dig33x-for-less.dhtml",
+      "sha256": "1b81897a2fb98ddc7e214892bc92862b3c256b92b58a93cc1b83f186da8a9ee4",
+      "n_chars": 10198
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L158",
+      "line": 158,
+      "url": "https://forums.dansdeals.com/index.php?topic=28145.30",
+      "sha256": "d19e46f881d51edf7d69f28a8f914cc656bd44e07591e479d6290ca22a3cce1e",
+      "n_chars": 12068
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L177",
+      "line": 177,
+      "url": "http://crystlechawla.hatenablog.com/?page=1435254071",
+      "sha256": "8234de04e05e308d9b16bb2c0cfc5c40b63e737b6b501ad50f6d02625f2868a4",
+      "n_chars": 7988
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L202",
+      "line": 202,
+      "url": "http://www.marketwired.com/press-release/teck-reports-unaudited-results-for-2011-tsx-tck.a-1617583.htm",
+      "sha256": "953fbecaa94db64ea57bde6cf3ec704a74f98871d37a4f1b240545eb23188ea8",
+      "n_chars": 57460
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L207",
+      "line": 207,
+      "url": "https://forums.nexusmods.com/index.php?/topic/5106815-recorders-unofficial-guide-and-bug-fix/",
+      "sha256": "905ccd7326b0c72e88025e5e2bc90977cc65d4a43b0f0cb869618961b89f424b",
+      "n_chars": 16354
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L218",
+      "line": 218,
+      "url": "http://www.rembastrans.rs/pp51/lotensin-40-mg-tablet.html",
+      "sha256": "d084cbab02711138b070170fed0cbafe29f9f4597f3b364cf7085ae24a0a9c68",
+      "n_chars": 7096
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L227",
+      "line": 227,
+      "url": "https://casinobonusca.com/50-free-spins/",
+      "sha256": "07525f2955455d4381ca890e43405640197e755c8e15c98c889f07973d605553",
+      "n_chars": 10977
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L232",
+      "line": 232,
+      "url": "https://vinyl.org.au/component/k2/itemlist/tag/Recycling",
+      "sha256": "2fc42701189b0f557bebcceb4cc3bca3de4587e4482193abb187e5d1253de44d",
+      "n_chars": 7172
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L270",
+      "line": 270,
+      "url": "https://www.healthforcega.com/health-force-of-georgia-terms-of-service/",
+      "sha256": "19ee438dd50ee6155e25359cb9871e1a3ebfb7a8993f5acf695fd918c953c466",
+      "n_chars": 8243
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L309",
+      "line": 309,
+      "url": "http://www.breatheyourpassion.com/blog/2015/12/10/living-my-dream",
+      "sha256": "9f393e40d8f227c03f3a1f435785cd7ae74f6b61c994cb198f80d919049d34db",
+      "n_chars": 10047
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L318",
+      "line": 318,
+      "url": "https://blogs.slv.vic.gov.au/such-was-life/violet-town-railway-disaster/",
+      "sha256": "fce9e99b5ba9f94390c6fbf6416146ab445e98e1ad6f67dc9b729d11194a8ecc",
+      "n_chars": 19075
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L326",
+      "line": 326,
+      "url": "https://www.macworld.co.uk/news/ipad/multitasking-in-ios-9-makes-the-ipad-a-true-post-pc-device-3615857/",
+      "sha256": "66c5d9cd0ab15b3f7fbb797d65c61b5d547c568b481fbf7fbb8714ee521c97e4",
+      "n_chars": 7616
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L335",
+      "line": 335,
+      "url": "https://issuu.com/polisgroup/docs/polis_group_portfolio",
+      "sha256": "8807f6473cf99351697985c816a6eef843dd40a893c2266e52d32855b4906466",
+      "n_chars": 12392
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L365",
+      "line": 365,
+      "url": "http://jimbrownforussenate.com/profesjonalny-list-motywacyjny/",
+      "sha256": "527171df2444e6de2d2b4c76c8b9177e697b2df65cb5c2676310cdf208c478b3",
+      "n_chars": 27818
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L376",
+      "line": 376,
+      "url": "https://demafirm.com/holiday-buy-flash-furniture-hercules-series-fan-back-metal-chair-black-vinyl-seat-uj3wm27s3n-T04827-kitchen_furniture.aspx",
+      "sha256": "cd08e8bd6f6e4793fd470a9c732402131d5efbc394a55e73d60690636733614f",
+      "n_chars": 7766
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L389",
+      "line": 389,
+      "url": "https://www.lds.org/scriptures/bofm/alma/5.27-29?lang=eng",
+      "sha256": "7d0f3b0579e8ed06285f47d76655652f23f7ad8a92d96a7bdd4adbea253f2417",
+      "n_chars": 12056
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L476",
+      "line": 476,
+      "url": "https://patents.google.com/patent/US20070005147A1/en",
+      "sha256": "014da96f032f0313c29a5d1e8a8d543938022c51c3b3dd78c5c6c0c8a634c423",
+      "n_chars": 12402
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L501",
+      "line": 501,
+      "url": "http://dwse.org/index.php/terms",
+      "sha256": "f53497302069233b74e11869b943fda65b0f1b40c1d0ec094fb031ced0f82feb",
+      "n_chars": 10436
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L508",
+      "line": 508,
+      "url": "http://embeddedblog.blogspot.com/2019/02/",
+      "sha256": "b48ed6d03ac00dc90f9b05906315ee6309653fe0dcbb02457aef16491a2a2014",
+      "n_chars": 21323
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L521",
+      "line": 521,
+      "url": "http://www.duvallhomes.org/category/news-events/",
+      "sha256": "fc1e64c63ad6053a3315f2770946a4040504cb67e9a85d796a7a9b8beab70306",
+      "n_chars": 12615
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L548",
+      "line": 548,
+      "url": "http://www.oyumm.com/author/birdy/?profile-section=reputation",
+      "sha256": "c5cc9a63265a12eb5816070e8d7efec06a4cf1d0dca7c8f63cd184471f81dc98",
+      "n_chars": 20812
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L595",
+      "line": 595,
+      "url": "https://www.cantravelwilltravel.com/puerto-morelos-snorkelling-tour-mexico/",
+      "sha256": "b762dbb5534fe0cc823ebcd99529a2bd6d25d72e44a94f0c54aab2449aa8108a",
+      "n_chars": 8443
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L636",
+      "line": 636,
+      "url": "https://earthclinic.com/ailments/flu/apple-cider-vinegar-remedy/",
+      "sha256": "32c9c0c822a3561bc6884781b9462929aafbe86b9957d5b676e38e56d171684f",
+      "n_chars": 36739
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L653",
+      "line": 653,
+      "url": "http://www.amreading.com/2017/01/07/10-disadvantages-of-being-a-bookworm-and-how-to-fix-them/",
+      "sha256": "83a8eb7076f63993b043a34e0cd84e183e11457099535436a9668bed7922f6bd",
+      "n_chars": 8292
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L677",
+      "line": 677,
+      "url": "https://oldjewstellingjokesonstage.com/clickfunnels-best-deals/",
+      "sha256": "eb66222779cdebd1f90c1079d0ea2c1a70fca70d96bc042f0150674e27c3bba1",
+      "n_chars": 34107
+    },
+    {
+      "id": "en/c4-validation.00000-of-00008.json.gz#L689",
+      "line": 689,
+      "url": "http://konacoaching.com/corporate-resilience-edge/",
+      "sha256": "5356b72ef36ef799f1ca696677ce5b9b8a0b1fddd13d2d752d3fb3c21b098d2f",
+      "n_chars": 10886
+    }
+  ]
+}

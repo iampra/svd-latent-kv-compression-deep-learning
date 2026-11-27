@@ -98,3 +98,22 @@ not reach the 68 C resume point, i.e. cooling slows once the heatsink is
 heat-soaked. Safe but too slow at these settings; a higher resume point (~72 C)
 is untested. `thermostat-test-20261127T205524Z` is an earlier failed launch
 (`research` module not found because of a shell `cd` mistake); no GPU work ran.
+
+### Llama-3.2-1B attempts (operator-requested; stopped; job partial, not committed)
+
+* Run 1 (`--pause-c 79 --resume-c 72`, standard 85 C guard): numerical gate passed;
+  ~34% duty in the first 10 minutes with growing pauses and 83 C peaks. Stopped by the
+  agent via SIGINT to switch guards. No metrics completed.
+* Operator amendment: `scripts/gpu_guard_operator.py` (88 C two-sample stop, 90 C
+  immediate, thermostat 83/76 C, approval recorded in the log). Run 2 resumed with
+  reused hash-verified factors, paused once at 86 C and then stayed paused 547 s:
+  **3% duty**. Stopped by the agent via SIGINT; queue saved state, lock removed.
+* **Finding: freezing the job does not idle the GPU.** While the SIGSTOPped process
+  holds its CUDA context the card stays in P0 at 1800 MHz drawing ~124 W at 0%
+  utilization (vs ~22-28 W in P8 when no process holds the GPU), so it settles near
+  80 C and never reaches the resume point. Once the process exited: P8, ~28 W,
+  81 -> 73 C in 20 s. Pause/resume therefore cannot cool this card below ~80 C, and
+  stop/restart cycling cannot finish a multi-minute evaluation condition within the
+  ~45 s it takes to heat from idle to 85 C at full power. Logs: `results/research/gpu/session-llama/`.
+* `full_llama1` outputs (factors, gate, manifest; no metrics) remain partial and
+  uncommitted in this worktree.

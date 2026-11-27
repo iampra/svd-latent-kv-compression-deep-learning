@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "planned_at": "2026-11-09",
+  "note": "Subset of suite.json containing only full_llama1 (entry copied unchanged), so a queue run on the 12 GB RTX 3080 Ti cannot continue into full_llama3, whose FP32 weights (11.97 GiB) exceed usable VRAM.",
+  "jobs": [
+    {
+      "id": "full_llama1",
+      "group": "gated",
+      "command": [
+        "-m",
+        "research.run_text",
+        "--config",
+        "configs/research/gpu/full_llama1.json"
+      ],
+      "output": "results/research/gpu/full_llama1",
+      "kind": "text",
+      "dependencies": [],
+      "optional": true,
+      "config": "configs/research/gpu/full_llama1.json"
+    }
+  ],
+  "agent_tasks": [
+    {
+      "id": "external_palu_or_quantized_baseline",
+      "status": "implementation_required",
+      "reason": "A matched published external method has not been reproduced; activation comparator is an in-house variant"
+    },
+    {
+      "id": "native_deepseek_mla",
+      "status": "adapter_required",
+      "reason": "Qwen distill is not native MLA; select a pinned checkpoint, profile capacity and implement its joint latent cache separately"
+    },
+    {
+      "id": "labeled_video_qa",
+      "status": "dataset_and_scorer_required",
+      "reason": "Fixture teacher KL and repeated-text length control are not human-labeled video-QA accuracy"
+    },
+    {
+      "id": "independent_reproduction",
+      "status": "independent_person_required",
+      "reason": "Automated checks and this agent's report are not independent replication"
+    },
+    {
+      "id": "human_source_and_submission_review",
+      "status": "human_required",
+      "reason": "Accountable authors must verify sources, interpretation and submission claims"
+    }
+  ]
+}

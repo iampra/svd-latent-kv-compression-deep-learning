@@ -114,15 +114,15 @@
     {
       "priority": "Optional (gated)",
       "id": "full_llama1",
-      "status": "blocked",
+      "status": "deferred",
       "evidence": "results/research/throughput/campaign/20261127T202445Z/llama_access.json",
-      "reason": "Token present (user Yash2131, read role) but the account is not approved for meta-llama/Llama-3.2-1B (403); expected to fit (~1.24B params, ~5 GB FP32, model-card figure not verified on host)"
+      "reason": "Access verified (Yash2131). 1,235,814,400 params = 4.60 GiB FP32, fits 12 GB. Not run: sustained GPU work is blocked by the thermal limit (guard trip; thermostat 12% duty) and no approved cutoff"
     },
     {
       "priority": "Optional (gated)",
       "id": "full_llama3",
       "status": "blocked",
-      "reason": "Account not approved (403); FP32 Llama-3.2-3B (~3.21B params, ~12.8 GB weights by model-card figure) is expected to fail the 12 GB capacity check"
+      "reason": "Access verified, but 3,212,749,824 params = 11.97 GiB FP32 weights exceed the 11.64 GiB usable VRAM; needs a >=24 GB GPU; do not quantize"
     },
     {
       "priority": "Already satisfied",

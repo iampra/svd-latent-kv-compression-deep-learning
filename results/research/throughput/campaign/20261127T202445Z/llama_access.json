@@ -20,5 +20,24 @@
     "meta-llama/Llama-3.2-3B": "GatedRepoError 403 (account not approved for the gated repo)",
     "weights_downloaded": false,
     "next_step": "Request/confirm access at huggingface.co/meta-llama/Llama-3.2-1B for this account, or log in with the approved account's token"
+  },
+  "recheck_after_approval": {
+    "hf_user": "Yash2131",
+    "meta-llama/Llama-3.2-1B@4e20de36": "ACCESS OK; config downloaded",
+    "meta-llama/Llama-3.2-3B@13afe512": "ACCESS OK; config downloaded",
+    "weights_downloaded": false,
+    "parameter_counts_from_safetensors_metadata": {
+      "Llama-3.2-1B": 1235814400,
+      "Llama-3.2-3B": 3212749824
+    },
+    "fp32_weight_gib": {
+      "Llama-3.2-1B": 4.6,
+      "Llama-3.2-3B": 11.97
+    },
+    "usable_vram_gib": 11.64,
+    "capacity_verdict": {
+      "Llama-3.2-1B": "fits",
+      "Llama-3.2-3B": "does not fit: FP32 weights alone exceed usable VRAM"
+    }
   }
 }

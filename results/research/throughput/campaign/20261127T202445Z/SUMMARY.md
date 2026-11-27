@@ -71,5 +71,17 @@ nohup setsid $P scripts/gpu_guard.py --log results/research/gpu/guard-llama-$(da
 # is expected to fail the 12 GB capacity check.
 ```
 
+### Trading time for power without changing GPU settings (added after the session)
+
+The host owner does not want GPU settings changed. `scripts/gpu_guard.py` now has
+an optional thermostat: add `--pause-c 78 --resume-c 68` to the guard (before
+`--`). At 78 C it SIGSTOPs every process under the managed job (including queue
+workers in their own sessions); at 68 C it SIGCONTs them. Computation and results
+are unchanged; only wall time grows. The 85/90 C hard stop is unchanged, and a
+pause longer than `--max-pause-seconds` (default 1800) counts as a stop. Tested
+(127 passed, including a real /proc stop/continue test) but **not yet validated on
+the GPU**: first run a short guarded test to measure the duty cycle and slowdown.
+Recorded per-trial `seconds` will include pauses; label them as thermostat timings.
+
 If the guard trips again: do not retry. Inspect `state.json`, confirm no worker
 remains, and report.

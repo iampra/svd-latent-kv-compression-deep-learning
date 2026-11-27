@@ -1,0 +1,75 @@
+# Summary: session 20261127T202445Z
+
+**Outcome: no new scientific GPU result. The GPU guard stopped the first benchmark,
+and batching was rejected with the evidence already in hand.**
+
+* **Optimisation decision:** keep the legacy calibration scorer. Resident batch 1
+  and batch 2 ran at 0.989x and 0.988x legacy speed (~5,160 tokens/s for all) in
+  the full-rank Math case; batch 2 also left only 0.70 GiB VRAM free. The
+  pre-registered gate (>=10% in every case) is already failed. No end-to-end change.
+* **Stop reason:** GPU guard trip at 2026-11-27T20:26:07Z (87 C, 89 C; threshold 85 C).
+  The fan now ramps (to 86%) and clocks hold ~1.6-1.7 GHz, but at ~395 W the GPU
+  heated 54 -> 89 C in ~60 s. Under the project's 85 C rule, sustained work cannot
+  run on this host as configured. **All GPU work is stopped; no process remains.**
+* **Cutoff:** no approved UTC cutoff was provided; no long run was started.
+* **Llama:** blocked. No Hugging Face token is readable on this host (401 on the
+  pinned config for 1B and 3B). FP32 Llama-3.2-3B is expected to exceed 12 GB.
+
+## Job status (details: [status.json](status.json))
+
+| Complete (audited) | Partial | Blocked | Deferred |
+|---|---|---|---|
+| pilots qwen05/math15/distill15/qwen15; `full_qwen05`; OPT-2.7B (imported, satisfies `opt27`) | `full_math15` (original checkout: 9 baseline metrics, 412/1,176 seed-0 trials); batching benchmark (1/4 cases) | `full_qwen3` (12 GB); `full_llama1` (access); `full_llama3` (access + 12 GB); memory/reasoning/activation for Math and distill (need full studies); external baseline, native MLA, labeled video QA, independent reproduction, human review | `full_distill15`, `memory_qwen05`, `audio_manifest`, `audio_multispeaker`, `video_length_control`, `full_qwen15` |
+
+Validators passed (saved-outcome scope on this host). Reports: [SESSION](SESSION.md),
+[PROFILE](PROFILE.md), [BENCHMARKS](BENCHMARKS.md), [DECISIONS](DECISIONS.md),
+[EXECUTION](EXECUTION.md), [CONTRIBUTIONS](CONTRIBUTIONS.md),
+[whole-project report](../../../project-report/WHOLE_PROJECT_REPORT.md).
+
+## Exact continuation
+
+Prerequisites for the GPU owner on `Fumetsu`, in this order:
+
+```bash
+# 1. Make gated access readable on THIS host, then confirm.
+hf auth login
+hf auth whoami
+hf download meta-llama/Llama-3.2-1B config.json --revision 4e20de362430cd3b72f300e6b0f18e50e7166e08
+
+# 2. Decide cooling/power. The agent must not change hardware settings; an owner-chosen
+#    power cap is one option (e.g. `sudo nvidia-smi -pl 250`), which changes timings
+#    and must then be recorded and labeled. Do not raise the 85 C guard threshold.
+
+# 3. Give the agent an approved absolute UTC cutoff.
+```
+
+Then resume core work (Math from its checkpoint, then distill) in the **original**
+checkout, keeping its Python and receipt, with the guard run by absolute path:
+
+```bash
+cd /home/iec/users/yash/personal/kv-research
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 HF_HUB_DISABLE_XET=1
+nohup setsid .venv-brev/bin/python \
+  /home/iec/users/yash/personal/kv-gpu-continue/scripts/gpu_guard.py \
+  --log logs/guard-core-$(date -u +%Y%m%dT%H%M%SZ).csv -- \
+  .venv-brev/bin/python -u -m research.gpu_queue --run --groups core \
+  --max-hours <hours until the approved cutoff> >> logs/core-resume.log 2>&1 &
+```
+
+Only after that queue has exited (never two GPU workers at once), Llama-3.2-1B in
+the continuation worktree with its own state directory:
+
+```bash
+cd /home/iec/users/yash/personal/kv-gpu-continue
+P=/home/iec/users/yash/personal/kv-research/.venv-brev/bin/python
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 HF_HUB_DISABLE_XET=1
+mkdir -p logs
+nohup setsid $P scripts/gpu_guard.py --log results/research/gpu/guard-llama-$(date -u +%Y%m%dT%H%M%SZ).csv -- \
+  $P -u -m research.gpu_queue --run --groups gated --include-gated \
+  --state-dir results/research/gpu/session-llama --max-hours <hours> >> logs/llama.log 2>&1 &
+# After full_llama1 is audited, stop with SIGINT to the queue PID: full_llama3 (FP32 3B)
+# is expected to fail the 12 GB capacity check.
+```
+
+If the guard trips again: do not retry. Inspect `state.json`, confirm no worker
+remains, and report.

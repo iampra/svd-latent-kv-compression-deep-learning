@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-09T13:54:32.240364+00:00",
+  "generated_at_utc": "2026-11-27T20:27:09.863193+00:00",
   "studies": [
     {
       "id": "math-parent-cpu",
@@ -39,13 +39,13 @@
     {
       "id": "pilot_qwen05",
       "origin": "gpu",
-      "status": "pending_or_partial",
+      "status": "complete_audited",
       "output": "results/research/gpu/pilot_qwen05"
     },
     {
       "id": "full_qwen05",
       "origin": "gpu",
-      "status": "pending_or_partial",
+      "status": "complete_audited",
       "output": "results/research/gpu/full_qwen05"
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "pilot_math15",
       "origin": "gpu",
-      "status": "pending_or_partial",
+      "status": "complete_audited",
       "output": "results/research/gpu/pilot_math15"
     },
     {
@@ -87,7 +87,7 @@
     {
       "id": "pilot_distill15",
       "origin": "gpu",
-      "status": "pending_or_partial",
+      "status": "complete_audited",
       "output": "results/research/gpu/pilot_distill15"
     },
     {
@@ -117,7 +117,7 @@
     {
       "id": "pilot_qwen15",
       "origin": "gpu",
-      "status": "pending_or_partial",
+      "status": "complete_audited",
       "output": "results/research/gpu/pilot_qwen15"
     },
     {

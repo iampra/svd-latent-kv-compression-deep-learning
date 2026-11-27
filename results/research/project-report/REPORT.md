@@ -129,23 +129,23 @@ Source: results/opt/opt-1p3b. Imported and local execution must remain distingui
 
 | Condition | NLL | Perplexity | PIQA accuracy | ARC-Easy accuracy |
 |---|---:|---:|---:|---:|
-| energy_b25 | 3.16490 | 23.68637 | 66.10% | 48.86% |
-| energy_b50 | 2.87172 | 17.66738 | 69.64% | 54.04% |
-| energy_b75 | 2.82895 | 16.92776 | 71.00% | 56.52% |
 | full_rank | 2.82150 | 16.80207 | 71.16% | 56.65% |
-| loss_b25_seed0 | 3.14674 | 23.26012 | 65.23% | 49.96% |
-| loss_b25_seed1 | 3.12893 | 22.84959 | 67.08% | 51.43% |
-| loss_b25_seed2 | 3.14701 | 23.26644 | 66.21% | 49.37% |
+| uniform_b75 | 2.82990 | 16.94383 | 70.73% | 55.72% |
+| energy_b75 | 2.82895 | 16.92776 | 71.00% | 56.52% |
+| loss_b75_seed0 | 2.82285 | 16.82481 | 71.16% | 56.27% |
 | loss_b50_seed0 | 2.85465 | 17.36841 | 71.55% | 55.68% |
+| uniform_b50 | 2.89668 | 18.11386 | 69.59% | 53.32% |
+| loss_b75_seed1 | 2.82463 | 16.85468 | 71.16% | 56.82% |
+| uncompressed | 2.82156 | 16.80307 | 71.00% | 56.78% |
+| loss_b25_seed2 | 3.14701 | 23.26644 | 66.21% | 49.37% |
+| loss_b25_seed0 | 3.14674 | 23.26012 | 65.23% | 49.96% |
 | loss_b50_seed1 | 2.85588 | 17.38978 | 71.22% | 55.89% |
 | loss_b50_seed2 | 2.85583 | 17.38881 | 71.16% | 56.06% |
-| loss_b75_seed0 | 2.82285 | 16.82481 | 71.16% | 56.27% |
-| loss_b75_seed1 | 2.82463 | 16.85468 | 71.16% | 56.82% |
-| loss_b75_seed2 | 2.82164 | 16.80431 | 71.60% | 56.19% |
-| uncompressed | 2.82156 | 16.80307 | 71.00% | 56.78% |
+| energy_b50 | 2.87172 | 17.66738 | 69.64% | 54.04% |
+| loss_b25_seed1 | 3.12893 | 22.84959 | 67.08% | 51.43% |
+| energy_b25 | 3.16490 | 23.68637 | 66.10% | 48.86% |
 | uniform_b25 | 3.37536 | 29.23490 | 61.37% | 45.29% |
-| uniform_b50 | 2.89668 | 18.11386 | 69.59% | 53.32% |
-| uniform_b75 | 2.82990 | 16.94383 | 70.73% | 55.72% |
+| loss_b75_seed2 | 2.82164 | 16.80431 | 71.60% | 56.19% |
 
 ### Completed local OPT-125M CPU study
 
@@ -153,23 +153,23 @@ Source: results/opt/opt125-full-cpu. Imported and local execution must remain di
 
 | Condition | NLL | Perplexity | PIQA accuracy | ARC-Easy accuracy |
 |---|---:|---:|---:|---:|
-| energy_b25 | 3.98773 | 53.93232 | 60.72% | 39.52% |
-| energy_b50 | 3.57482 | 35.68826 | 62.19% | 42.89% |
-| energy_b75 | 3.47442 | 32.27914 | 62.68% | 42.97% |
 | full_rank | 3.45823 | 31.76073 | 62.84% | 42.97% |
-| loss_b25_seed0 | 4.16008 | 64.07679 | 60.61% | 40.45% |
-| loss_b25_seed1 | 4.25027 | 70.12434 | 59.74% | 40.82% |
-| loss_b25_seed2 | 4.17791 | 65.22959 | 59.52% | 39.35% |
+| uniform_b75 | 3.47675 | 32.35438 | 62.62% | 42.68% |
+| energy_b75 | 3.47442 | 32.27914 | 62.68% | 42.97% |
+| loss_b75_seed0 | 3.46180 | 31.87424 | 62.68% | 42.93% |
 | loss_b50_seed0 | 3.54889 | 34.77486 | 62.73% | 42.63% |
+| uniform_b50 | 3.58673 | 36.11578 | 61.75% | 43.10% |
+| loss_b75_seed1 | 3.46212 | 31.88452 | 62.84% | 42.97% |
+| uncompressed | 3.45823 | 31.76074 | 62.84% | 42.97% |
+| loss_b25_seed2 | 4.17791 | 65.22959 | 59.52% | 39.35% |
+| loss_b25_seed0 | 4.16008 | 64.07679 | 60.61% | 40.45% |
 | loss_b50_seed1 | 3.55290 | 34.91434 | 62.68% | 42.93% |
 | loss_b50_seed2 | 3.54012 | 34.47100 | 62.24% | 42.76% |
-| loss_b75_seed0 | 3.46180 | 31.87424 | 62.68% | 42.93% |
-| loss_b75_seed1 | 3.46212 | 31.88452 | 62.84% | 42.97% |
-| loss_b75_seed2 | 3.46115 | 31.85347 | 62.89% | 42.85% |
-| uncompressed | 3.45823 | 31.76074 | 62.84% | 42.97% |
+| energy_b50 | 3.57482 | 35.68826 | 62.19% | 42.89% |
+| loss_b25_seed1 | 4.25027 | 70.12434 | 59.74% | 40.82% |
+| energy_b25 | 3.98773 | 53.93232 | 60.72% | 39.52% |
 | uniform_b25 | 4.04130 | 56.90016 | 60.72% | 38.55% |
-| uniform_b50 | 3.58673 | 36.11578 | 61.75% | 43.10% |
-| uniform_b75 | 3.47675 | 32.35438 | 62.62% | 42.68% |
+| loss_b75_seed2 | 3.46115 | 31.85347 | 62.89% | 42.85% |
 
 ### Static deployment and half-storage follow-up
 
@@ -198,20 +198,20 @@ No GPU job is completed merely because it has a launcher or because its CPU coun
 
 | Job | Group | Status |
 |---|---|---|
-| pilot_qwen05 | profiles | pending_or_partial |
-| full_qwen05 | core | pending_or_partial |
+| pilot_qwen05 | profiles | complete_audited |
+| full_qwen05 | core | complete_audited |
 | memory_qwen05 | systems | pending_or_partial |
-| pilot_math15 | profiles | pending_or_partial |
+| pilot_math15 | profiles | complete_audited |
 | full_math15 | core | pending_or_partial |
 | memory_math15 | systems | pending_or_partial |
 | reasoning_math15 | reasoning | pending_or_partial |
 | activation_math15 | activation | pending_or_partial |
-| pilot_distill15 | profiles | pending_or_partial |
+| pilot_distill15 | profiles | complete_audited |
 | full_distill15 | core | pending_or_partial |
 | memory_distill15 | systems | pending_or_partial |
 | reasoning_distill15 | reasoning | pending_or_partial |
 | activation_distill15 | activation | pending_or_partial |
-| pilot_qwen15 | profiles | pending_or_partial |
+| pilot_qwen15 | profiles | complete_audited |
 | full_qwen15 | text_extended | pending_or_partial |
 | pilot_qwen3 | profiles | pending_or_partial |
 | full_qwen3 | text_extended | pending_or_partial |
@@ -221,6 +221,31 @@ No GPU job is completed merely because it has a launcher or because its CPU coun
 | audio_manifest | multimodal | pending_or_partial |
 | audio_multispeaker | multimodal | pending_or_partial |
 | video_length_control | multimodal | pending_or_partial |
+
+### GPU: full_qwen05
+
+Source: results/research/gpu/full_qwen05/results.json. Consult the execution ledger before interpreting these outputs as complete.
+
+| Condition | NLL | Perplexity | PIQA accuracy | ARC-Easy accuracy |
+|---|---:|---:|---:|---:|
+| uncompressed | 2.68451 | 14.65102 | 70.24% | 64.60% |
+| half_storage | 2.68451 | 14.65100 | 70.18% | 64.60% |
+| full_rank | 2.68451 | 14.65102 | 70.24% | 64.60% |
+| uniform_b75 | 6.51233 | 673.39649 | 54.57% | 29.34% |
+| energy_b75 | 3.66819 | 39.18078 | 64.91% | 56.14% |
+| uniform_b50 | 9.60636 | 14859.00152 | 53.59% | 29.04% |
+| energy_b50 | 8.03778 | 3095.71958 | 53.86% | 29.50% |
+| uniform_b25 | 8.42492 | 4559.27205 | 53.70% | 26.73% |
+| energy_b25 | 8.35304 | 4243.06500 | 54.57% | 26.98% |
+| loss_b75_seed0 | 2.89846 | 18.14618 | 66.92% | 58.80% |
+| loss_b50_seed0 | 4.14368 | 63.03459 | 61.53% | 47.47% |
+| loss_b25_seed0 | 7.16297 | 1290.73928 | 54.95% | 28.62% |
+| loss_b75_seed1 | 2.89261 | 18.04037 | 67.14% | 58.75% |
+| loss_b50_seed1 | 4.10343 | 60.54755 | 60.99% | 47.35% |
+| loss_b25_seed1 | 7.21842 | 1364.33210 | 54.46% | 28.70% |
+| loss_b75_seed2 | 2.90556 | 18.27547 | 66.38% | 59.18% |
+| loss_b50_seed2 | 4.15970 | 64.05203 | 60.66% | 44.78% |
+| loss_b25_seed2 | 7.08731 | 1196.68901 | 54.35% | 27.95% |
 
 ## Interpreting the hypotheses
 
@@ -248,4 +273,4 @@ Follow GPU_AGENT_HANDOFF.md. Keep input revisions, source/config hashes, numeric
 
 The reporting agent must finish the narrative from these audited artifacts: hypothesis, methods, observations, conditional verdict, competing explanations, limitations and the next discriminating experiment. Check primary sources in research/RELATED_WORK.md and record accountable human review before submission.
 
-Generated at UTC: 2026-11-09T13:54:32.232663+00:00.
+Generated at UTC: 2026-11-27T20:27:09.862378+00:00.

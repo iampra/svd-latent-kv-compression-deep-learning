@@ -17,7 +17,31 @@ not the active execution plan.
 The active 3080 Ti path uses `scripts/gpu_guard.py` for every GPU command;
 read its stop behavior in `GPU_OPTIMIZATION_AGENT.md` before launching work.
 
-## Status ledger: read this first (updated November 10, 2026, after the GPU campaign was stopped)
+## Latest session: November 27, 2026 (read before the November 10 ledger below)
+
+Branch `research/gpu-continuation-3080ti` (worktree
+`/home/iec/users/yash/personal/kv-gpu-continue`) = `gpu-throughput-3080ti` +
+`origin/main`. Session folder and continuation commands:
+[`results/research/throughput/campaign/20261127T202445Z/SUMMARY.md`](results/research/throughput/campaign/20261127T202445Z/SUMMARY.md).
+
+* **No new scientific GPU result.** CUDA tests 123 passed, 0 skipped.
+* **Batching rejected; legacy scorer kept.** Full-rank Math case: resident batch
+  1/2 at 0.989x/0.988x legacy; batch 2 leaves 0.70 GiB VRAM. The ">=10% in every
+  case" gate already fails. Profiling, reversed-order and sustained runs not done.
+* **GPU guard stop** at 2026-11-27T20:26:07Z (87, 89 C). Fans now ramp and clocks
+  hold ~1.6-1.7 GHz, but at ~395 W the card reaches 85 C in ~45 s. Sustained work
+  needs an owner cooling/power decision; do not raise the 85 C threshold.
+* **Llama blocked:** no Hugging Face token readable on this host (401 for 1B and 3B
+  pinned configs). FP32 Llama-3.2-3B (~12.8 GB weights) is expected to exceed 12 GB.
+* **No approved UTC cutoff** was provided; obtain one before any long run.
+* `full_math15` remains partial and untouched in `kv-research` (412/1,176 seed-0
+  trials). Resume it there with its own Python and receipt, wrapped by this
+  branch's `scripts/gpu_guard.py` by absolute path (commands in SUMMARY.md).
+* Whole-project narrative: `results/research/project-report/WHOLE_PROJECT_REPORT.md`.
+  The committed `artifact_validation.json` (original host, factors verified) was
+  kept; this host's weaker saved-outcome audits are in the session folder.
+
+## Status ledger (updated November 10, 2026, after the GPU campaign was stopped)
 
 ### Historical Brev L40S plan (inactive)
 

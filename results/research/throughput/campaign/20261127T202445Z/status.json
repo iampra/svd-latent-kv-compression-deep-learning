@@ -1,0 +1,198 @@
+{
+  "session_id": "20261127T202445Z",
+  "branch": "research/gpu-continuation-3080ti",
+  "worktree": "/home/iec/users/yash/personal/kv-gpu-continue",
+  "base": {
+    "remote_branch": "origin/research/gpu-throughput-3080ti@284b970",
+    "merged": "origin/main@c748c9e",
+    "merge_commit": "d92656b"
+  },
+  "host": {
+    "hostname": "Fumetsu",
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "vram_bytes": 12497518592,
+    "driver": "570.211.01",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.1.0",
+    "python": "3.12.7",
+    "host_ram_gib": 62
+  },
+  "approved_utc_cutoff": null,
+  "cutoff_note": "Not provided by the operator before this session; no long GPU run was started. Required before any long run.",
+  "stop_reason": "gpu_guard_trip",
+  "stop_detail": "Guard stopped the Math benchmark at 2026-11-27T20:26:07Z after consecutive readings 87 C and 89 C (threshold 85 C). 54->89 C in ~60 s at ~395 W with fans 51->86%. Per brief, control returns to the GPU owner before any further sustained run.",
+  "gpu_processes_remaining": "none (checked: no benchmark/guard/queue/worker processes; no CUDA compute apps)",
+  "chosen_backend": "legacy scorer (batching rejected)",
+  "items": [
+    {
+      "priority": "Core",
+      "id": "full_math15",
+      "status": "partial",
+      "evidence": "/home/iec/users/yash/personal/kv-research/results/research/gpu/full_math15 (untracked; 9 metrics, seed-0 sensitivity 412 rows/52 units; unchanged since 2026-11-10)",
+      "reason": "Not resumed: GPU guard trip and no approved cutoff"
+    },
+    {
+      "priority": "Core",
+      "id": "full_distill15",
+      "status": "deferred",
+      "reason": "Depends on a cooling/power fix and an approved cutoff; pilot passed"
+    },
+    {
+      "priority": "Core",
+      "id": "memory_qwen05",
+      "status": "deferred",
+      "evidence": "results/research/gpu/full_qwen05 (dependency complete)",
+      "reason": "GPU guard trip ended GPU work this session"
+    },
+    {
+      "priority": "Core",
+      "id": "memory_math15",
+      "status": "blocked",
+      "reason": "Requires completed full_math15"
+    },
+    {
+      "priority": "Core",
+      "id": "memory_distill15",
+      "status": "blocked",
+      "reason": "Requires completed full_distill15"
+    },
+    {
+      "priority": "High",
+      "id": "reasoning_math15",
+      "status": "blocked",
+      "reason": "Requires completed full_math15"
+    },
+    {
+      "priority": "High",
+      "id": "reasoning_distill15",
+      "status": "blocked",
+      "reason": "Requires completed full_distill15"
+    },
+    {
+      "priority": "High",
+      "id": "activation_math15",
+      "status": "blocked",
+      "reason": "Requires completed full_math15"
+    },
+    {
+      "priority": "High",
+      "id": "activation_distill15",
+      "status": "blocked",
+      "reason": "Requires completed full_distill15"
+    },
+    {
+      "priority": "High",
+      "id": "audio_manifest",
+      "status": "deferred",
+      "reason": "GPU guard trip; no dependency blocker"
+    },
+    {
+      "priority": "High",
+      "id": "audio_multispeaker",
+      "status": "deferred",
+      "reason": "Depends on audio_manifest; GPU guard trip"
+    },
+    {
+      "priority": "High",
+      "id": "video_length_control",
+      "status": "deferred",
+      "reason": "GPU guard trip; no dependency blocker"
+    },
+    {
+      "priority": "Conditional",
+      "id": "full_qwen15",
+      "status": "deferred",
+      "reason": "Pilot passed; GPU guard trip"
+    },
+    {
+      "priority": "Conditional",
+      "id": "pilot_qwen3/full_qwen3",
+      "status": "blocked",
+      "evidence": "results/research/gpu/pilot_qwen3 (CUDA OOM)",
+      "reason": "FP32 Qwen2.5-3B exceeds 12 GB; do not quantize"
+    },
+    {
+      "priority": "Optional (gated)",
+      "id": "full_llama1",
+      "status": "blocked",
+      "evidence": "results/research/throughput/campaign/20261127T202445Z/llama_access.json",
+      "reason": "No Hugging Face token on this host: pinned config download returns 401 GatedRepoError; expected to fit (~1.24B params, ~5 GB FP32, model-card figure not verified on host)"
+    },
+    {
+      "priority": "Optional (gated)",
+      "id": "full_llama3",
+      "status": "blocked",
+      "reason": "Same access blocker; FP32 Llama-3.2-3B (~3.21B params, ~12.8 GB weights by model-card figure) is expected to fail the 12 GB capacity check like Qwen2.5-3B"
+    },
+    {
+      "priority": "Already satisfied",
+      "id": "full_qwen05",
+      "status": "complete",
+      "evidence": "results/research/gpu/full_qwen05 (research.gpu_audit passes)",
+      "reason": "Not rerun"
+    },
+    {
+      "priority": "Already satisfied",
+      "id": "opt27",
+      "status": "complete",
+      "evidence": "results/opt/opt-2p7b (imported teammate run, same protocol)",
+      "reason": "Satisfied by imported evidence; not rerun"
+    },
+    {
+      "priority": "Already satisfied",
+      "id": "pilots qwen05/math15/distill15/qwen15",
+      "status": "complete",
+      "evidence": "results/research/gpu/pilot_*"
+    },
+    {
+      "priority": "Benchmark (not a scientific experiment)",
+      "id": "math15 calibration batching benchmark",
+      "status": "partial",
+      "evidence": "results/research/throughput/campaign/20261127T202445Z/bench-a-bs1-2/benchmark.json",
+      "reason": "1 of 4 cases complete before guard stop; decision already determined (see DECISIONS.md)"
+    },
+    {
+      "priority": "Benchmark",
+      "id": "reversed-order benchmark, sustained loop, PyTorch profile",
+      "status": "blocked",
+      "reason": "GPU guard trip"
+    },
+    {
+      "priority": "External",
+      "id": "external_palu_or_quantized_baseline",
+      "status": "blocked",
+      "reason": "Implementation required; not started"
+    },
+    {
+      "priority": "External",
+      "id": "native_deepseek_mla",
+      "status": "blocked",
+      "reason": "Adapter required; not started"
+    },
+    {
+      "priority": "External",
+      "id": "labeled_video_qa",
+      "status": "blocked",
+      "reason": "Dataset and scorer required; not started"
+    },
+    {
+      "priority": "People",
+      "id": "independent_reproduction",
+      "status": "blocked",
+      "reason": "Independent person required"
+    },
+    {
+      "priority": "People",
+      "id": "human_source_and_submission_review",
+      "status": "blocked",
+      "reason": "Accountable humans required"
+    },
+    {
+      "priority": "Release",
+      "id": "reports, audits, push",
+      "status": "complete",
+      "evidence": "results/research/throughput/campaign/20261127T202445Z/*.md; results/research/project-report/WHOLE_PROJECT_REPORT.md",
+      "reason": "Covers completed evidence only; final submission package still needs the deferred studies and human review"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "require_complete": true,
+  "require_factors": false,
+  "studies_checked": [
+    {
+      "study": "math-parent-cpu",
+      "conditions": 17,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "cache_absent; saved-outcome audit only; factor reproduction pending"
+    },
+    {
+      "study": "deepseek-distill-cpu-gate2",
+      "conditions": 17,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "cache_absent; saved-outcome audit only; factor reproduction pending"
+    },
+    {
+      "study": "audio-whisper-tiny",
+      "conditions": 17,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "not_persisted_or_reused_source_control"
+    },
+    {
+      "study": "video-smolvlm2",
+      "conditions": 6,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "not_persisted_or_reused_source_control"
+    },
+    {
+      "study": "reasoning-parent",
+      "conditions": 6,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "not_persisted_or_reused_source_control"
+    },
+    {
+      "study": "reasoning-distill",
+      "conditions": 6,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "not_persisted_or_reused_source_control"
+    },
+    {
+      "study": "math-parent-budget75-ablation",
+      "conditions": 7,
+      "arithmetic_and_controls_passed": true,
+      "factor_status": "not_persisted_or_reused_source_control"
+    }
+  ],
+  "evidence_hashes_checked": 173,
+  "human_scientific_verification": false
+}

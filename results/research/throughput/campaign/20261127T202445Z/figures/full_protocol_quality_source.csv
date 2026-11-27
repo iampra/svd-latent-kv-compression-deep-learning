@@ -1,0 +1,61 @@
+study,method,budget,seed,ppl_ratio
+OPT-125M CPU FP32 (local),energy,0.25,,1.6980814460879587
+OPT-125M CPU FP32 (local),energy,0.5,,1.123659797314365
+OPT-125M CPU FP32 (local),energy,0.75,,1.0163221677592387
+OPT-125M CPU FP32 (local),loss,0.25,0,2.0174843899114854
+OPT-125M CPU FP32 (local),loss,0.25,1,2.207894022604998
+OPT-125M CPU FP32 (local),loss,0.25,2,2.0537806356006247
+OPT-125M CPU FP32 (local),loss,0.5,0,1.0949009818061397
+OPT-125M CPU FP32 (local),loss,0.5,1,1.0992924667014863
+OPT-125M CPU FP32 (local),loss,0.5,2,1.0853336724568217
+OPT-125M CPU FP32 (local),loss,0.75,0,1.0035737803940281
+OPT-125M CPU FP32 (local),loss,0.75,1,1.0038973569808023
+OPT-125M CPU FP32 (local),loss,0.75,2,1.0029196768850785
+OPT-125M CPU FP32 (local),uniform,0.25,,1.791525205754629
+OPT-125M CPU FP32 (local),uniform,0.5,,1.1371201634346866
+OPT-125M CPU FP32 (local),uniform,0.75,,1.018690943334322
+"OPT-1.3B GPU FP16 (teammate, imported)",energy,0.25,,1.4096453092084176
+"OPT-1.3B GPU FP16 (teammate, imported)",energy,0.5,,1.051437779716663
+"OPT-1.3B GPU FP16 (teammate, imported)",energy,0.75,,1.0074207015448904
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.25,0,1.384278090263608
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.25,1,1.3598460809965676
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.25,2,1.384653880955996
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.5,0,1.0336446899848344
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.5,1,1.0349167012952203
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.5,2,1.0348589118076283
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.75,0,1.00129385562146
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.75,1,1.0030716391921597
+"OPT-1.3B GPU FP16 (teammate, imported)",loss,0.75,2,1.0000738532483522
+"OPT-1.3B GPU FP16 (teammate, imported)",uniform,0.25,,1.739854412735358
+"OPT-1.3B GPU FP16 (teammate, imported)",uniform,0.5,,1.0780087833050862
+"OPT-1.3B GPU FP16 (teammate, imported)",uniform,0.75,,1.0083772339639065
+"OPT-2.7B GPU FP16 (teammate, imported)",energy,0.25,,1.327247791979283
+"OPT-2.7B GPU FP16 (teammate, imported)",energy,0.5,,1.043820462996707
+"OPT-2.7B GPU FP16 (teammate, imported)",energy,0.75,,1.0018602464003232
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.25,0,1.7126114991865207
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.25,1,1.4803100078127454
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.25,2,1.6992476489949122
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.5,0,1.0271976885989567
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.5,1,1.0274684836459023
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.5,2,1.01720348249612
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.75,0,1.0002589896867216
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.75,1,1.0007972990996177
+"OPT-2.7B GPU FP16 (teammate, imported)",loss,0.75,2,1.00148446084135
+"OPT-2.7B GPU FP16 (teammate, imported)",uniform,0.25,,1.4314602251865076
+"OPT-2.7B GPU FP16 (teammate, imported)",uniform,0.5,,1.057633915708551
+"OPT-2.7B GPU FP16 (teammate, imported)",uniform,0.75,,1.0053915223984204
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),uniform,0.75,,45.96242665028873
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),energy,0.75,,2.6742694418515347
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),uniform,0.5,,1014.1956194947379
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),energy,0.5,,211.29718811913136
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),uniform,0.25,,311.19141709266046
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),energy,0.25,,289.60882302371135
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.75,0,1.2385609305807925
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.5,0,4.302402645929995
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.25,0,88.09892956937088
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.75,1,1.2313385257279592
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.5,1,4.132650268773372
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.25,1,93.1219801342375
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.75,2,1.247385404046248
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.5,2,4.371847381513195
+Qwen2.5-0.5B RTX 3080 Ti FP32 (audited),loss,0.25,2,81.67956323937271

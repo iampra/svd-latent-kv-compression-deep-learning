@@ -1,6 +1,6 @@
 # Experiment map and decision picture
 
-Status checked November 10, 2026. This is a human-readable snapshot, not a
+Status checked November 10, 2026; updated November 27 (benchmark, Llama access, guard stop). This is a human-readable snapshot, not a
 completion marker. Lower perplexity (PPL), NLL, word error rate (WER), and teacher
 KL are better; higher task accuracy is better. Compare rows only **within the
 same checkpoint and protocol**. A 50% KV budget means half the measured native
@@ -27,7 +27,9 @@ ranges are outcome ranges, not confidence intervals. Retain the full
 | SmolVLM2 video fixture | Done; 3 held-out clips, 2 frames each | At 50% decoder KV, energy teacher KL 6.124, text-calibrated loss 1.740, video-calibrated loss 1.320. | Video calibration better preserves the native teacher on this fixture; no labeled video-QA accuracy and length/content confounded. [Tables](../results/research/analysis/TABLES.md). |
 | Historical base Qwen0.5/1.5/3 pilots | Done as short in-domain pilots | Uniform/energy and dtype accounting inspected; no full held-out loss-aware claim. | Motivation and accounting warning only. [Audit](../results/research/analysis/historical_qwen_dtype_audit.csv). |
 | RTX 3080 Ti GPU pilots | Done for Qwen0.5, Math1.5, distill1.5, baseQwen1.5; Qwen3 failed to load | Numerical gates passed on fitting models; FP32 Qwen3 exceeded 12 GB. | Runtime/capacity evidence, not held-out quality. [GPU handoff](../GPU_AGENT_HANDOFF.md). |
-| Math-1.5B full GPU | **Partial on friend's host**; native/uniform/energy complete; seed0 sensitivity partial | No complete loss-aware GPU result yet. | Preserve checkpoints/source receipt; do not count partial rows as a quality conclusion. [GPU handoff](../GPU_AGENT_HANDOFF.md). |
+| Math-1.5B full GPU | **Partial on friend's host**; native/uniform/energy complete; seed0 sensitivity 412/1,176 trials | No complete loss-aware GPU result yet. | Preserve checkpoints/source receipt; do not count partial rows as a quality conclusion. [GPU handoff](../GPU_AGENT_HANDOFF.md). |
+| Calibration batching benchmark (Nov 27) | 1 of 4 cases before GPU guard stop | Resident batch 1/2 at 0.99x legacy speed; batch 2 leaves 0.70 GiB VRAM | Batching rejected; legacy scorer kept. Execution benchmark only. [Session summary](../results/research/throughput/campaign/20261127T202445Z/SUMMARY.md). |
+| Llama-3.2-1B/3B | Blocked | No HF token readable on host (401); FP32 3B expected to exceed 12 GB | No result; access and capacity dependencies recorded. |
 
 The aggregate verdict is **conditional support** for loss-aware rank allocation,
 with clear counterexamples at some budgets. It has **not** shown universal

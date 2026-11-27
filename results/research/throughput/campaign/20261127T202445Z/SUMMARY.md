@@ -117,3 +117,19 @@ is untested. `thermostat-test-20261127T205524Z` is an earlier failed launch
   ~45 s it takes to heat from idle to 85 C at full power. Logs: `results/research/gpu/session-llama/`.
 * `full_llama1` outputs (factors, gate, manifest; no metrics) remain partial and
   uncommitted in this worktree.
+
+### Option 1 run (ride firmware throttle) stopped for a probable fan fault
+
+Operator chose to run like the earlier OPT/Qwen jobs (guard amendment 2: backstop at
+94 C x5 samples / 95 C; commit `f9bc7c3`). Llama-3.2-1B resumed, completed the
+`uncompressed` evaluation (~5.5 min) and started `half_storage`, at 92-93 C with
+SW thermal slowdown active and clocks ~0.9-1.3 GHz (~195-230 W). The backstop never
+fired. **Telemetry (`session-llama/telemetry-20261127T215056Z.csv`) shows the fan ramping to
+87% and then reading 0% from 16:52:26 local, at 89 C under load, after which the
+card climbed to 92-94 C.** After the agent stopped the run (SIGINT to the guard;
+clean), the fan stayed at 0% from 89 to 79 C and returned to 85-91% at ~76 C. The
+same 0% at 93 C occurred on November 10. This indicates a fan that cuts out under
+sustained heat (or a fault in its reporting); software cannot tell which. The run
+was stopped because 16 unattended hours with the fan possibly stopped risks the
+host owner's hardware beyond what option 1 assumed. `full_llama1` remains partial
+(`uncompressed` metric only), uncommitted.

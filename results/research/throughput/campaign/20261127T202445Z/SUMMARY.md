@@ -85,3 +85,16 @@ Recorded per-trial `seconds` will include pauses; label them as thermostat timin
 
 If the guard trips again: do not retry. Inspect `state.json`, confirm no worker
 remains, and report.
+
+### Thermostat test (operator-launched, stopped by the operator)
+
+`thermostat-test-20261127T205551Z`: guard with `--pause-c 78 --resume-c 68`,
+2 s sampling, Math benchmark workload. Stopped by the operator via SIGINT to the
+guard after 279 s (`operator_interrupt`; the paused job was continued and stopped
+cleanly; nothing remained running). Working 32 s, paused 247 s: **12% duty cycle**
+(~8x slower than full speed). Max 79 C; the 85 C stop was never approached. After
+four short bursts the card stalled at 70-74 C while paused for ~4 minutes and did
+not reach the 68 C resume point, i.e. cooling slows once the heatsink is
+heat-soaked. Safe but too slow at these settings; a higher resume point (~72 C)
+is untested. `thermostat-test-20261127T205524Z` is an earlier failed launch
+(`research` module not found because of a shell `cd` mistake); no GPU work ran.

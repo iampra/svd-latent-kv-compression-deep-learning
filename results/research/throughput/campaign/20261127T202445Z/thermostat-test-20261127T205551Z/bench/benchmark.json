@@ -1,0 +1,183 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+    "device": "cuda",
+    "sequence_length": 1024,
+    "calibration_sequences": 128,
+    "evaluation_windows": null,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rank_fractions": [
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "budgets": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "chunk_size": 1024,
+    "threads": 6,
+    "initialization_seed": 0,
+    "numerical_gate_version": 2,
+    "full_protocol": true,
+    "max_calibration_hours": 48,
+    "half_storage_baseline": true,
+    "factor_directory": "factors/research/gpu/full_math15",
+    "output": "results/research/gpu/full_math15"
+  },
+  "config_sha256": "beef1bb62d81257fa68ad3b5404bca7610b456bafa4b99bb2d5fca139cc61b6e",
+  "factor_hash": "a9b38a82a1bb728d4b6d119e21793ab9b5b39e2f7ecd8e9ee9915943cd643c7c",
+  "factor_files": {
+    "L00_k.pt": "df697dc67d0add624ef4a67ad4b007e6bbfc4f9bb249d534e399b7c44fde0beb",
+    "L00_v.pt": "5e8a7c6f25c6856c7b079676c9940f688ebc7ea805f0e2f0e6a23ac9481f9d2e",
+    "L01_k.pt": "0638f7a9b9849dd1e6f9c273220229bfd7305b322cd14a412216f921e4b6c9b3",
+    "L01_v.pt": "7df3cf8b89d7f8db3b8bcff4443607b66194d6e8101c49b972520abee56ff5ef",
+    "L02_k.pt": "118586dd5ac15225d4d5073767be4c5c83dca12ee053ce18de54d3e65f40669f",
+    "L02_v.pt": "01f7c61ba3baf4e510c5f2e3b6ac8fafbb16d41b623d271d71e090e25931dc0c",
+    "L03_k.pt": "911ef0d92b68c2b2f47448cbc017cb9e91ba2d9c7c2d40ce2221d4507f2239aa",
+    "L03_v.pt": "368137112121a7a125748aec8f87e17697202ab9bed29832988b2579574e9080",
+    "L04_k.pt": "e12d702ce81117cb290e9d6585268b3e680c64ba091ae0c580f5a18dee737ce5",
+    "L04_v.pt": "f5cd6dbd274cecb21036752c25dc1e757cfbd69de0738b190424e17ebc64aa6e",
+    "L05_k.pt": "90c5807817c50264d88b213bf56c6a8b7169201fc30c895b37a4ad0a8ffb8cca",
+    "L05_v.pt": "fcbdb34532a5a96ca5e8344a6958d35a4651ed3a7d78f80f60b99f31ba1225f0",
+    "L06_k.pt": "dc98789fed32e67bbad4558dd7e9be017da8d093e79619f24d9fcaa79cfc31bc",
+    "L06_v.pt": "6c93864a088f902eef00cf4b6cb09b4088ff6bc3ff5ec2c71e65a42543ca73c6",
+    "L07_k.pt": "da8f4040d038490f2c1df6bf5ff4a34dd960b9e14a73f2d497cb4f947de9a4ec",
+    "L07_v.pt": "629f65704cd599819d73efcf20521849beefe2ee8d0471ef9d123053ba641131",
+    "L08_k.pt": "0adea664b5b7809e28190bfbb3899d56caa16d5afc508c763e4584d08acb4b56",
+    "L08_v.pt": "8b864a2d479f339e7273e74670d3103ebbfb9dbd2772b5b13e958dbf6564fa13",
+    "L09_k.pt": "cc298b0c0380ed11c2a24f29d20f212e57561d93ce25b68a76257fba271ab98b",
+    "L09_v.pt": "81933496e1f67982dce57fdee06b830b4fdc59d75c3170ea799126c236e02c86",
+    "L10_k.pt": "13fa0c5b09fea2a670d962443381c56271c97d559b2a5b12cfa01f4c4cc38ceb",
+    "L10_v.pt": "a7ef5ba7767c15d21bc5b3909365532074d1d8c605ed566c7ceaaac427b1989c",
+    "L11_k.pt": "63861d28b754828afbceb50617e409cd0b43fec69b5448fb4901ba47507766c5",
+    "L11_v.pt": "b8940f67b7ced04c526fd0c21b8884713cb400209bf323d91d0210f1146a764e",
+    "L12_k.pt": "1e02bed2edec0d4251905fe2f907557fd2e9bb5674d6d51bcd82b5402f877fa7",
+    "L12_v.pt": "d0cf22494190ee58943d5858832244bcb96bbe6f2d0c839715696989f65e2b16",
+    "L13_k.pt": "d262a98cb063ccebe831d7065095f3cfb47dc923273e9f30d184a59b865b64ef",
+    "L13_v.pt": "b7dd0bd12ca1161cc534a0dfa6277d5c401f0fc9b59099acac4baf96a50740d9",
+    "L14_k.pt": "36b002a4376270a10066c94e627aa795ff3fa14b6a44900db43dd700147e1ee6",
+    "L14_v.pt": "fb766ff76a7f60931a57698fc124364e5ea32ba4bc0fbbbd350fc2a591c9b39e",
+    "L15_k.pt": "6cda0800672fc2f961ab028ab879a722550cf9032401c519d3e5f06233a8bcc7",
+    "L15_v.pt": "3cfa2882191c1f29f36ad23b658dda6a7cdd59fbe3eb69c88a8f9e34e79c5f3f",
+    "L16_k.pt": "b9df86cc0bdca442b2f460987b1a4151f8d02084515cd2964fbdaaf65d4840f3",
+    "L16_v.pt": "f8846934edd279396832103aa9eb7389d601eab68c082b391702daa9f46a624b",
+    "L17_k.pt": "117774fe7dad73c43c558c10cad345174aacdd7e2a5be48d5611f674a7c70e33",
+    "L17_v.pt": "4fc572b6849c335bf6c20cbeff96b87e3d30726611fd442984c7a8f0d435fc82",
+    "L18_k.pt": "5d8559aadc0c7e14abc962cf316c068281833bdaf5975d8ed83da72f7ebaa10e",
+    "L18_v.pt": "5c30993948e3a59588ab1ff454d06bd49993620f7535aafb2eba415ddb0648ab",
+    "L19_k.pt": "846bfadc61bf05f4b076efcfe015b823270ff2d4e17a2f2680c503763c68cb51",
+    "L19_v.pt": "8b0740c3ea32315fc038a35f17369d85a53ce4bb4317f265078a31f78bd8835b",
+    "L20_k.pt": "e36778c876332a81c962961a9305ab1197b602dc9e93e170adc6566ca5556d4c",
+    "L20_v.pt": "c753914c7524d6eeda6558663172fc700dc4ac3fb21b4259adcea398848cc57f",
+    "L21_k.pt": "56260f04ff8a3c5df5c75d65edd1e9ba6298510ac1861a1a336eed858c9f15d3",
+    "L21_v.pt": "d5d3de9e8331725d21722310cb34ec6ec78d008590af5cc29ea9638b199eb03e",
+    "L22_k.pt": "94dd3fbf5788e7f3829fd8202f2c904671e751db1e1ef5435b6f8193114f0306",
+    "L22_v.pt": "b6b4d97a7125027c952d95ebfc6671705083cd433ed5639c9e741e7a6d412557",
+    "L23_k.pt": "46b12693610251e56802f5365b5be66d0bc7f3b6045935c31829cf8f614ca5e2",
+    "L23_v.pt": "081bb4df32bd607dd6d12c58bdd62f88d1fa88375bdff9ad7812da6ac359c1e3",
+    "L24_k.pt": "9cd0091aa67d5225a611e3e38aa20337717cbe79189d898d190775a4020f488d",
+    "L24_v.pt": "b1f80aca868e189c0d6b4fdd53009fbeecb5ebd687eba559ab2f3c3a297201d3",
+    "L25_k.pt": "fc8afea0ee461fc82f1051c7232192250e8cf80dcfaef994f96f2db49624404c",
+    "L25_v.pt": "72909818e6b25c18a045932dec96fc4908fea15c1e51f947da8a2011a0b1a4bc",
+    "L26_k.pt": "763f17bff9318d99b1e7ae550e7a50a08de59625263f083c7af29ffcd6dfc851",
+    "L26_v.pt": "35362abcf6ac95c0a70b15133a3a4e8a67a94119465142f22f45e343894edfa6",
+    "L27_k.pt": "bf2a95939b6494b74ded6cbb5f56d005d926b2deba56c2d614691e31457106a7",
+    "L27_v.pt": "169a77151762e8038fbf60ac59b1cdd24aa664f6754c987260f0b8ddabfd913e"
+  },
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.1.0",
+    "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.39",
+    "torch_threads": 6,
+    "cuda": true,
+    "git_commit": "565da9d641c853a13af3c1c98f639df83762c466",
+    "git_dirty": true,
+    "gpu": "NVIDIA GeForce RTX 3080 Ti",
+    "cuda_runtime": "12.8",
+    "total_vram_bytes": 12497518592,
+    "tf32": false
+  },
+  "documents": [
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L77",
+      "line": 77,
+      "url": "https://www.rohingyalanguage.com/2018/02/un-security-issues-presidential-statement-on-myanmar-10-years-later.html",
+      "sha256": "159c5ef0278a28e2dc68325bc94f90023b16e58723beabedd9865359c1eeb168",
+      "n_chars": 7166
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L1084",
+      "line": 1084,
+      "url": "https://www.epicgames.com/fortnite/en-US/news/state-of-development-v5?lang=en-US",
+      "sha256": "af3888dfe20704a15ed9b31201be7eb7c2668b2c2e63399d18d364ef9b074127",
+      "n_chars": 8983
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L1240",
+      "line": 1240,
+      "url": "https://blog.arizonacriminaldefenselawyer.com/category/arizona-felony-dui/",
+      "sha256": "f0fb8cdd63664158d01c2416e846c87d55cb6bdcd529361971ec6a015287b227",
+      "n_chars": 17747
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2224",
+      "line": 2224,
+      "url": "https://www.sonlie.com/our-products/",
+      "sha256": "d31cb2335e3ad0762ba70de466bb3b74b5154e134aa0f83eab1565a2487395f1",
+      "n_chars": 14262
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L2776",
+      "line": 2776,
+      "url": "http://ww.w.economywatch.com/features/French-President-Hollandes-Economic-Plan-in-Jeopardy.11-13-14.html",
+      "sha256": "0405341d2bd3450e866a13298bca77cdd61030d779106d485494f727c8e8dffd",
+      "n_chars": 8102
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L3267",
+      "line": 3267,
+      "url": "https://www.southharborrestaurant.com/cover-letter-examples-for-student-internships/",
+      "sha256": "05acc737195153507814977e28f77127a857ead1414aae5bfa34899b6dbfc07c",
+      "n_chars": 7023
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L3363",
+      "line": 3363,
+      "url": "https://www.idgconnect.com/idgconnect/news/1021890/mavericks-save-macbooks-battery",
+      "sha256": "ad58ee30ca986feb1b08678794de52b8387d6473822edc82d8bfc82c481f0e9f",
+      "n_chars": 7999
+    },
+    {
+      "id": "en/c4-train.00000-of-01024.json.gz#L3868",
+      "line": 3868,
+      "url": "https://www.elibrary.imf.org/view/IMF081/14007-9781451939149/14007-9781451939149/back.xml",
+      "sha256": "7aed41214c9b3f9b1149b4d8e53dfb917e63b253674ebf1923e4d36b949bebe5",
+      "n_chars": 20308
+    }
+  ],
+  "source_hashes": {
+    "evaluation/batched_nll.py": "4bf12a6b5688ec2de2daac0203a24521138c474fde6748b7c1341436f4f95491",
+    "evaluation/nll.py": "c4bf34c821ae98b6a87be6288b29d96d24507b2a2054e077c0755e2fde618a66",
+    "research/benchmark_calibration.py": "f83e13cbfbd8e8c618cf3b52a488f87b0dfde892e27e5d120f03d4fb973b37da",
+    "adapters/llama/adapter.py": "b4f8ca7a8cd1e0975377edd2c1cdb3ec943e65592b777875cc5993e0680970b8"
+  },
+  "documents_count": 8,
+  "repeats": 60,
+  "scope": "execution microbenchmark, not completed calibration or quality evidence",
+  "tolerance": "max absolute per-document mean NLL error <= 1e-5; provisional execution gate",
+  "cases": [],
+  "recommendation": null
+}

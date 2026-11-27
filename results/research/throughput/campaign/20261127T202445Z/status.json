@@ -116,13 +116,13 @@
       "id": "full_llama1",
       "status": "blocked",
       "evidence": "results/research/throughput/campaign/20261127T202445Z/llama_access.json",
-      "reason": "No Hugging Face token on this host: pinned config download returns 401 GatedRepoError; expected to fit (~1.24B params, ~5 GB FP32, model-card figure not verified on host)"
+      "reason": "Token present (user Yash2131, read role) but the account is not approved for meta-llama/Llama-3.2-1B (403); expected to fit (~1.24B params, ~5 GB FP32, model-card figure not verified on host)"
     },
     {
       "priority": "Optional (gated)",
       "id": "full_llama3",
       "status": "blocked",
-      "reason": "Same access blocker; FP32 Llama-3.2-3B (~3.21B params, ~12.8 GB weights by model-card figure) is expected to fail the 12 GB capacity check like Qwen2.5-3B"
+      "reason": "Account not approved (403); FP32 Llama-3.2-3B (~3.21B params, ~12.8 GB weights by model-card figure) is expected to fail the 12 GB capacity check"
     },
     {
       "priority": "Already satisfied",

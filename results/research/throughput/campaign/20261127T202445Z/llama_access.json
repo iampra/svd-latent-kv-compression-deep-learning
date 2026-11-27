@@ -2,9 +2,23 @@
   "checked_at_utc": "2026-11-27, before the 20:25:07Z benchmark launch (exact time not recorded)",
   "host": "Fumetsu",
   "hf_token_found": false,
-  "locations_checked": ["~/.cache/huggingface/token", "~/.huggingface/token", "HF_TOKEN environment variable", "repository .env files"],
+  "locations_checked": [
+    "~/.cache/huggingface/token",
+    "~/.huggingface/token",
+    "HF_TOKEN environment variable",
+    "repository .env files"
+  ],
   "meta-llama/Llama-3.2-1B@4e20de362430cd3b72f300e6b0f18e50e7166e08": "GatedRepoError 401 on config.json",
   "meta-llama/Llama-3.2-3B@13afe5124825b4f3751f836b40dafda64c1ed062": "GatedRepoError 401 on config.json",
   "weights_downloaded": false,
-  "note": "The operator reported running hf auth login, but no token was readable from this host's shell. Re-run hf auth login on this host, then hf auth whoami."
+  "note": "The operator reported running hf auth login, but no token was readable from this host's shell. Re-run hf auth login on this host, then hf auth whoami.",
+  "recheck_after_operator_login": {
+    "hf_token_found": true,
+    "hf_user": "Yash2131",
+    "token_role": "read",
+    "meta-llama/Llama-3.2-1B": "GatedRepoError 403 (account not approved for the gated repo)",
+    "meta-llama/Llama-3.2-3B": "GatedRepoError 403 (account not approved for the gated repo)",
+    "weights_downloaded": false,
+    "next_step": "Request/confirm access at huggingface.co/meta-llama/Llama-3.2-1B for this account, or log in with the approved account's token"
+  }
 }

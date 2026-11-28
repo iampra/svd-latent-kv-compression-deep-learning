@@ -1,0 +1,42 @@
+{
+  "state": "completed_selected_jobs",
+  "jobs": [
+    "full_llama1"
+  ],
+  "unexecuted_agent_tasks": [
+    {
+      "id": "external_palu_or_quantized_baseline",
+      "status": "implementation_required",
+      "reason": "A matched published external method has not been reproduced; activation comparator is an in-house variant"
+    },
+    {
+      "id": "native_deepseek_mla",
+      "status": "adapter_required",
+      "reason": "Qwen distill is not native MLA; select a pinned checkpoint, profile capacity and implement its joint latent cache separately"
+    },
+    {
+      "id": "labeled_video_qa",
+      "status": "dataset_and_scorer_required",
+      "reason": "Fixture teacher KL and repeated-text length control are not human-labeled video-QA accuracy"
+    },
+    {
+      "id": "independent_reproduction",
+      "status": "independent_person_required",
+      "reason": "Automated checks and this agent's report are not independent replication"
+    },
+    {
+      "id": "human_source_and_submission_review",
+      "status": "human_required",
+      "reason": "Accountable authors must verify sources, interpretation and submission claims"
+    }
+  ],
+  "hardware": {
+    "device": "cuda:0",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "total_vram_bytes": 85094825984,
+    "torch": "2.10.0+cu128",
+    "torch_cuda": "12.8",
+    "tf32": false,
+    "matmul_precision": "highest"
+  }
+}

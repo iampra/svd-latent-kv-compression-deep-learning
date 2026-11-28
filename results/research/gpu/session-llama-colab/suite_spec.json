@@ -1,0 +1,6 @@
+{
+  "suite_sha256": "94861fa306a0d276f21acfb7ac23c74844a6e31961cde505851cb28ab7470312",
+  "configs": {
+    "configs/research/gpu/full_llama1.json": "0b3cb68c97e9d91fd4ef7e81a44287cabd00cd55d838197c052dd76fd9d2c76c"
+  }
+}

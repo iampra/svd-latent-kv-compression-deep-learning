@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/drive/MyDrive/kv-llama-colab/svd-latent-kv-compression-deep-learning/research/gpu_queue.py", line 156, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/kv-llama-colab/svd-latent-kv-compression-deep-learning/research/gpu_queue.py", line 95, in run
+    with lock.open("x",encoding="utf-8") as stream:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'results/research/gpu/session-llama-colab/queue.lock'

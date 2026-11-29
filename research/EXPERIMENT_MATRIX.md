@@ -1,6 +1,6 @@
 # Experiment map and decision picture
 
-Status checked November 10, 2026; updated November 27 (benchmark, Llama access, guard stop). This is a human-readable snapshot, not a
+Status checked November 10, 2026; updated November 29 (Llama-3.2-1B complete on Colab L4; experimentation closed). This is a human-readable snapshot, not a
 completion marker. Lower perplexity (PPL), NLL, word error rate (WER), and teacher
 KL are better; higher task accuracy is better. Compare rows only **within the
 same checkpoint and protocol**. A 50% KV budget means half the measured native
@@ -29,9 +29,10 @@ ranges are outcome ranges, not confidence intervals. Retain the full
 | RTX 3080 Ti GPU pilots | Done for Qwen0.5, Math1.5, distill1.5, baseQwen1.5; Qwen3 failed to load | Numerical gates passed on fitting models; FP32 Qwen3 exceeded 12 GB. | Runtime/capacity evidence, not held-out quality. [GPU handoff](../GPU_AGENT_HANDOFF.md). |
 | Math-1.5B full GPU | **Partial on friend's host**; native/uniform/energy complete; seed0 sensitivity 412/1,176 trials | No complete loss-aware GPU result yet. | Preserve checkpoints/source receipt; do not count partial rows as a quality conclusion. [GPU handoff](../GPU_AGENT_HANDOFF.md). |
 | Calibration batching benchmark (Nov 27) | 1 of 4 cases before GPU guard stop | Resident batch 1/2 at 0.99x legacy speed; batch 2 leaves 0.70 GiB VRAM | Batching rejected; legacy scorer kept. Execution benchmark only. [Session summary](../results/research/throughput/campaign/20261127T202445Z/SUMMARY.md). |
-| Llama-3.2-1B/3B | Blocked | No HF token readable on host (401); FP32 3B expected to exceed 12 GB | No result; access and capacity dependencies recorded. |
+| Llama-3.2-1B Colab L4 | Done/audited; three seeds, full calibration, full WT2/PIQA/ARC, FP32 TF32 off | At 50% KV, native PPL 10.98, energy 54.60, loss 21.72-22.09; PIQA native 75.1%, energy 59.5%, loss 70.0-70.5%. At 75% loss keeps native PIQA (74.9-75.4%). At 25% all three seeds chose identical ranks. | Loss beats energy and uniform at every budget and seed on a third architecture family; native quality preserved only on tasks at 75%. [Results](../results/research/gpu/full_llama1/results.json), [figure](../results/research/throughput/campaign/20261127T202445Z/figures/llama1_quality.png). |
+| Llama-3.2-3B | Blocked | FP32 weights exceed 12 GB; on a 24 GB L4 the forecast gate is expected to fail (~44 h calibration) | No result. |
 
-The aggregate verdict is **conditional support** for loss-aware rank allocation,
+The aggregate verdict is **conditional support** for loss-aware rank allocation (strengthened by the uniformly positive Llama-3.2-1B study),
 with clear counterexamples at some budgets. It has **not** shown universal
 superiority, native-quality preservation, useful GPU speedups, or state-of-the-art
 deployment efficiency. Isolated-unit loss estimates can fail to predict joint
@@ -41,7 +42,7 @@ compression; the cause is not isolated by these experiments.
 
 | Priority | Pending run or task | Decision it informs | Current limit |
 |---|---|---|---|
-| First | Finish full Math-1.5B and distill-1.5B GPU calibration, WT2/PIQA/ARC | Does the pilot allocation advantage survive full protocol? | Math partial; distill not started |
+| First | Finish full Math-1.5B and distill-1.5B GPU calibration, WT2/PIQA/ARC | Does the pilot allocation advantage survive full protocol? | Math partial; distill not started; not run after the operator closed experimentation (Nov 29) |
 | First | GPU memory probes for Qwen0.5, Math, distill | Is compressed KV a practical GPU memory/latency win? | CPU process-memory evidence only |
 | Next | Three-draw, 100-question longer Math/distill reasoning | Does a better likelihood allocation preserve actual capped answers? | Four-question probe cannot answer |
 | Next | Activation-weighted Math/distill comparison | Does basis quality matter more than allocation rule? | Current bases are ordinary weight SVD |

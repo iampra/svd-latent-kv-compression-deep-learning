@@ -21,7 +21,7 @@
   "cutoff_note": "Not provided by the operator before this session; no long GPU run was started. Required before any long run.",
   "stop_reason": "gpu_guard_trip",
   "stop_detail": "Guard stopped the Math benchmark at 2026-11-27T20:26:07Z after consecutive readings 87 C and 89 C (threshold 85 C). 54->89 C in ~60 s at ~395 W with fans 51->86%. Per brief, control returns to the GPU owner before any further sustained run.",
-  "gpu_processes_remaining": "none (checked: no benchmark/guard/queue/worker processes; no CUDA compute apps)",
+  "gpu_processes_remaining": "none (Fumetsu idle; Colab runtime deleted by operator after push)",
   "chosen_backend": "legacy scorer (batching rejected)",
   "items": [
     {
@@ -29,20 +29,20 @@
       "id": "full_math15",
       "status": "partial",
       "evidence": "/home/iec/users/yash/personal/kv-research/results/research/gpu/full_math15 (untracked; 9 metrics, seed-0 sensitivity 412 rows/52 units; unchanged since 2026-11-10)",
-      "reason": "Not resumed: GPU guard trip and no approved cutoff"
+      "reason": "Not resumed: GPU guard trip and no approved cutoff Not run: operator closed experimentation on 2026-11-29. A fresh Colab L4 run (~22-30 h) was considered and not started."
     },
     {
       "priority": "Core",
       "id": "full_distill15",
       "status": "deferred",
-      "reason": "Depends on a cooling/power fix and an approved cutoff; pilot passed"
+      "reason": "Depends on a cooling/power fix and an approved cutoff; pilot passed; Not run: operator closed experimentation on 2026-11-29"
     },
     {
       "priority": "Core",
       "id": "memory_qwen05",
       "status": "deferred",
       "evidence": "results/research/gpu/full_qwen05 (dependency complete)",
-      "reason": "GPU guard trip ended GPU work this session"
+      "reason": "GPU guard trip ended GPU work this session; Not run: operator closed experimentation on 2026-11-29"
     },
     {
       "priority": "Core",
@@ -84,25 +84,25 @@
       "priority": "High",
       "id": "audio_manifest",
       "status": "deferred",
-      "reason": "GPU guard trip; no dependency blocker"
+      "reason": "GPU guard trip; no dependency blocker; Not run: operator closed experimentation on 2026-11-29"
     },
     {
       "priority": "High",
       "id": "audio_multispeaker",
       "status": "deferred",
-      "reason": "Depends on audio_manifest; GPU guard trip"
+      "reason": "Depends on audio_manifest; GPU guard trip; Not run: operator closed experimentation on 2026-11-29"
     },
     {
       "priority": "High",
       "id": "video_length_control",
       "status": "deferred",
-      "reason": "GPU guard trip; no dependency blocker"
+      "reason": "GPU guard trip; no dependency blocker; Not run: operator closed experimentation on 2026-11-29"
     },
     {
       "priority": "Conditional",
       "id": "full_qwen15",
       "status": "deferred",
-      "reason": "Pilot passed; GPU guard trip"
+      "reason": "Pilot passed; GPU guard trip; Not run: operator closed experimentation on 2026-11-29"
     },
     {
       "priority": "Conditional",
@@ -114,15 +114,15 @@
     {
       "priority": "Optional (gated)",
       "id": "full_llama1",
-      "status": "deferred",
-      "evidence": "results/research/throughput/campaign/20261127T202445Z/llama_access.json",
-      "reason": "Access verified (Yash2131). 1,235,814,400 params = 4.60 GiB FP32, fits 12 GB. Not run: sustained GPU work is blocked by the thermal limit (guard trip; thermostat 12% duty) and no approved cutoff"
+      "status": "complete",
+      "evidence": "results/research/gpu/full_llama1 (18 metrics, completion.json; research.gpu_audit passes locally); logs results/research/gpu/session-llama-colab",
+      "reason": "Ran on Colab NVIDIA L4 (24 GB), Torch 2.10.0+cu128, FP32, TF32 off, standard 85 C guard (peak 80 C); ~13.3 h GPU time in two launches. Pushed in commits 3019621/3d0ad99 (their \"Colab A100\" author label is a stale notebook string; hardware is L4 per execution.json). The partial Fumetsu attempt was moved outside the repo, superseded."
     },
     {
       "priority": "Optional (gated)",
       "id": "full_llama3",
       "status": "blocked",
-      "reason": "Access verified, but 3,212,749,824 params = 11.97 GiB FP32 weights exceed the 11.64 GiB usable VRAM; needs a >=24 GB GPU; do not quantize"
+      "reason": "Access verified, but 3,212,749,824 params = 11.97 GiB FP32 weights exceed the 11.64 GiB usable VRAM; needs a >=24 GB GPU; do not quantize. On a 24 GB L4: weights likely fit, but the job's measured-forecast gate (forecast x1.5 < max_calibration_hours 48) is expected to fail: 1,176 trials x ~135 s estimated ~44 h. Not attempted; experimentation closed."
     },
     {
       "priority": "Already satisfied",
@@ -191,8 +191,10 @@
       "priority": "Release",
       "id": "reports, audits, push",
       "status": "complete",
-      "evidence": "results/research/throughput/campaign/20261127T202445Z/*.md; results/research/project-report/WHOLE_PROJECT_REPORT.md",
+      "evidence": "results/research/throughput/campaign/20261127T202445Z/*.md; results/research/project-report/WHOLE_PROJECT_REPORT.md; final update 2026-11-29 adds full_llama1 (figures/llama1_quality.png)",
       "reason": "Covers completed evidence only; final submission package still needs the deferred studies and human review"
     }
-  ]
+  ],
+  "stop_reason_final": "operator_closed_experimentation_2026-11-29",
+  "stop_detail_final": "After full_llama1 completed on Colab L4 the operator ended experimentation; no further GPU runs. No queue or worker runs on any host. All remaining items are documented gaps."
 }

@@ -1,0 +1,6 @@
+{
+  "state": "failed_or_interrupted",
+  "job": "full_llama1",
+  "type": "KeyboardInterrupt",
+  "message": ""
+}

@@ -17,6 +17,29 @@ not the active execution plan.
 The active 3080 Ti path uses `scripts/gpu_guard.py` for every GPU command;
 read its stop behavior in `GPU_OPTIMIZATION_AGENT.md` before launching work.
 
+## Final state: November 29, 2026 (experimentation closed; read first)
+
+* **`full_llama1` complete and audited on a Colab NVIDIA L4** (FP32, TF32 off,
+  standard 85 C guard, peak 80 C; 134 CUDA tests passed). Loss-aware beats energy and
+  uniform at 75/50/25% in PPL and tasks for all seeds (PPL 11.8/21.9/374 vs energy
+  13.9/54.6/808; native 11.0). Evidence: `results/research/gpu/full_llama1/`,
+  logs in `results/research/gpu/session-llama-colab/`, notebook `colab/run_llama1_colab.ipynb`.
+  Commits `3019621`/`3d0ad99` say "Colab A100 run"; the hardware is L4 (see `execution.json`).
+* **The friend's RTX 3080 Ti (`Fumetsu`) should not run sustained jobs:** guard trip on
+  Nov 27 and a probable fan fault (fan reads 0% at ~89 C under load). Its partial
+  `full_llama1` attempt was moved to `../kv-llama1-fumetsu-partial/` (not evidence).
+* **The operator closed experimentation.** Not run: full Math-1.5B and Distill-1.5B,
+  and every study that depends on them, memory probes, multimodal follow-ups, Qwen1.5B.
+  Blocked: Qwen2.5-3B and Llama-3.2-3B (12 GB; on an L4 the forecast gate
+  `forecast x1.5 < 48 h` is expected to fail for 3B, ~44 h estimated).
+  External, MLA, video-QA and human tasks are unchanged.
+* To restart Math or Distill on Colab, copy the Llama notebook pattern
+  (one-job suite with the dependency removed, new state directory, same GPU type
+  for every resume); expect ~22-30 h and ~50-70 L4 compute units per study. The
+  partial `full_math15` in `kv-research` can only resume on the same 3080 Ti runtime.
+* Final reports: `results/research/project-report/WHOLE_PROJECT_REPORT.md` and
+  `results/research/throughput/campaign/20261127T202445Z/SUMMARY.md` + `status.json`.
+
 ## Latest session: November 27, 2026 (read before the November 10 ledger below)
 
 Branch `research/gpu-continuation-3080ti` (worktree
@@ -31,7 +54,7 @@ Branch `research/gpu-continuation-3080ti` (worktree
 * **GPU guard stop** at 2026-11-27T20:26:07Z (87, 89 C). Fans now ramp and clocks
   hold ~1.6-1.7 GHz, but at ~395 W the card reaches 85 C in ~45 s. Sustained work
   needs an owner cooling/power decision; do not raise the 85 C threshold.
-* **Llama blocked:** no Hugging Face token readable on this host (401 for 1B and 3B
+* **Llama blocked at the time (resolved Nov 27-28; see Final state):** no Hugging Face token readable on this host (401 for 1B and 3B
   pinned configs). FP32 Llama-3.2-3B (~12.8 GB weights) is expected to exceed 12 GB.
 * **No approved UTC cutoff** was provided; obtain one before any long run.
 * `full_math15` remains partial and untouched in `kv-research` (412/1,176 seed-0
@@ -166,7 +189,7 @@ rough). On the L40S, measure with the pilots first; do not assume these numbers.
 | `pilot_qwen3`, `full_qwen3` | - | **Needs the L40S (or another >=24 GB GPU).** Failed on 12 GB by design. |
 | `reasoning_math15`, `reasoning_distill15` | `full_math15`, `full_distill15` | Not started. 1,800 generations each, up to 2,048 tokens; very roughly 30-160 h total on the 3080 Ti. Checkpointed per sample: report a budget stop as partial, never as accuracy. |
 | `opt27` | none | Satisfied by imported evidence (see Done). |
-| `full_llama1`, `full_llama3` (gated, optional) | approved access | Not attempted. |
+| `full_llama1`, `full_llama3` (gated, optional) | approved access | `full_llama1` complete on Colab L4 (Nov 28); `full_llama3` blocked (capacity/forecast). |
 
 ### Pending: agent and human tasks (unchanged, none started)
 

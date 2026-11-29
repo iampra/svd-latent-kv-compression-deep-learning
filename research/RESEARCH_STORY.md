@@ -1,5 +1,11 @@
 # When does a better rank budget preserve a model?
 
+> **Status note, November 29, 2026:** this document is a historical snapshot. The current
+> results, including the complete Llama-3.2-1B study (Colab L4) and the closed status of
+> every unfinished study, are in
+> [WHOLE_PROJECT_REPORT.md](../results/research/project-report/WHOLE_PROJECT_REPORT.md) and
+> [EXPERIMENT_MATRIX.md](EXPERIMENT_MATRIX.md).
+
 Follow-up: the static deployment experiment removes retained full bases and
 original K/V weights. See [its separate report](../results/research/static-deployment/REPORT.md)
 and [frozen follow-up plan](STATIC_PLAN.md). The original memory findings below

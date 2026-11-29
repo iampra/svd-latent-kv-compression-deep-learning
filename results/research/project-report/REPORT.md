@@ -215,7 +215,7 @@ No GPU job is completed merely because it has a launcher or because its CPU coun
 | full_qwen15 | text_extended | pending_or_partial |
 | pilot_qwen3 | profiles | pending_or_partial |
 | full_qwen3 | text_extended | pending_or_partial |
-| full_llama1 | gated | pending_or_partial |
+| full_llama1 | gated | complete_audited |
 | full_llama3 | gated | pending_or_partial |
 | opt27 | text_extended | pending_or_partial |
 | audio_manifest | multimodal | pending_or_partial |
@@ -247,6 +247,31 @@ Source: results/research/gpu/full_qwen05/results.json. Consult the execution led
 | loss_b50_seed2 | 4.15970 | 64.05203 | 60.66% | 44.78% |
 | loss_b25_seed2 | 7.08731 | 1196.68901 | 54.35% | 27.95% |
 
+### GPU: full_llama1
+
+Source: results/research/gpu/full_llama1/results.json. Consult the execution ledger before interpreting these outputs as complete.
+
+| Condition | NLL | Perplexity | PIQA accuracy | ARC-Easy accuracy |
+|---|---:|---:|---:|---:|
+| uncompressed | 2.39645 | 10.98416 | 75.14% | 66.29% |
+| half_storage | 2.39645 | 10.98417 | 75.14% | 66.29% |
+| full_rank | 2.39645 | 10.98416 | 75.14% | 66.29% |
+| uniform_b75 | 2.78080 | 16.13195 | 68.61% | 56.94% |
+| energy_b75 | 2.63216 | 13.90377 | 70.08% | 59.81% |
+| uniform_b50 | 4.76055 | 116.81065 | 54.30% | 35.19% |
+| energy_b50 | 4.00011 | 54.60400 | 59.52% | 39.14% |
+| uniform_b25 | 6.69508 | 808.41587 | 54.19% | 29.63% |
+| energy_b25 | 6.69508 | 808.41587 | 54.19% | 29.63% |
+| loss_b75_seed0 | 2.46552 | 11.76959 | 75.35% | 65.82% |
+| loss_b50_seed0 | 3.08723 | 21.91634 | 70.08% | 54.59% |
+| loss_b25_seed0 | 5.92424 | 373.99579 | 55.11% | 30.13% |
+| loss_b75_seed1 | 2.47104 | 11.83470 | 74.97% | 65.74% |
+| loss_b50_seed1 | 3.09528 | 22.09342 | 70.46% | 54.59% |
+| loss_b25_seed1 | 5.92424 | 373.99579 | 55.11% | 30.13% |
+| loss_b75_seed2 | 2.47225 | 11.84910 | 74.86% | 66.04% |
+| loss_b50_seed2 | 3.07833 | 21.72217 | 70.02% | 54.55% |
+| loss_b25_seed2 | 5.92424 | 373.99579 | 55.11% | 30.13% |
+
 ## Interpreting the hypotheses
 
 The completed CPU evidence supports a conditional 50%-budget allocation benefit over energy on the tested text models, with reversals at other budgets. OPT-125M's full 128-document calibration still loses to energy in perplexity at 25%, so more calibration alone did not make the method universally superior. Likelihood improvements did not consistently imply speech recognition or reasoning preservation.
@@ -273,4 +298,4 @@ Follow GPU_AGENT_HANDOFF.md. Keep input revisions, source/config hashes, numeric
 
 The reporting agent must finish the narrative from these audited artifacts: hypothesis, methods, observations, conditional verdict, competing explanations, limitations and the next discriminating experiment. Check primary sources in research/RELATED_WORK.md and record accountable human review before submission.
 
-Generated at UTC: 2026-11-27T20:27:09.862378+00:00.
+Generated at UTC: 2026-11-29T20:03:36.585664+00:00.

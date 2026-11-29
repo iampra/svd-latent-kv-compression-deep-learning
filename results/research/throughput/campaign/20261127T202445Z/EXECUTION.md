@@ -20,3 +20,22 @@ The original `full_math15` receipt, checkpoints and source are untouched.
 | Partial | `full_math15` (original checkout only); the batching benchmark (1 of 4 cases) |
 | Blocked | `pilot_qwen3`/`full_qwen3` (12 GB capacity); `full_llama1`/`full_llama3` (access; 3B capacity); jobs needing a complete `full_math15`/`full_distill15` (memory_math15/distill15, reasoning, activation) |
 | Deferred | `full_distill15`, `memory_qwen05`, `audio_manifest`, `audio_multispeaker`, `video_length_control`, `full_qwen15` (no dependency blocker; stopped by the guard and missing cutoff) |
+
+## Production job after the session: `full_llama1` on Colab L4
+
+| Item | Value |
+|---|---|
+| Source | branch `research/gpu-continuation-3080ti`, receipt `source_commit` `ccb6d9a` |
+| Config | `configs/research/gpu/full_llama1.json` (sha `0b3cb68c...`), suite `suite_llama1.json` |
+| Runtime | NVIDIA L4, 23.66 GB, Torch 2.10.0+cu128, CUDA 12.8, TF32 off, matmul precision `highest` |
+| Forecast gate | 4 docs 1.59 s; 224 trials/seed; forecast 9.5 h < 32 h allowance (passed) |
+| Launches | 23:32Z-10:32Z (11 h cap, `budget_exhausted`); 12:21Z-14:41Z (completed) |
+| Calibration | 675 trials, ~52 s each |
+| Evaluations | 18 conditions, ~10-12 min each |
+| Audit | `completion.json` (18 metrics, full protocol); `research.gpu_audit` passes (Colab and this host) |
+| Evidence | `results/research/gpu/full_llama1/`, `results/research/gpu/session-llama-colab/`, `results/research/gpu/colab/` |
+
+Factor tensors stay on the operator's Google Drive (`factors/research/gpu/full_llama1`,
+ignored by Git); `factor_provenance.json` records their hashes. They were not
+archived with `research.gpu_archive`, so a factor-level re-verification needs that
+Drive folder.

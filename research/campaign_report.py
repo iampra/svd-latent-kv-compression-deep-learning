@@ -107,7 +107,8 @@ def full_protocol(figures):
     studies = [("OPT-125M\nCPU FP32 (local)", "results/opt/opt125-full-cpu/summary.csv", "opt"),
                ("OPT-1.3B\nGPU FP16 (teammate, imported)", "results/opt/opt-1p3b/summary.csv", "opt"),
                ("OPT-2.7B\nGPU FP16 (teammate, imported)", "results/opt/opt-2p7b/summary.csv", "opt"),
-               ("Qwen2.5-0.5B\nRTX 3080 Ti FP32 (audited)", "results/research/gpu/full_qwen05/results.json", "qwen")]
+               ("Qwen2.5-0.5B\nRTX 3080 Ti FP32 (audited)", "results/research/gpu/full_qwen05/results.json", "qwen"),
+               ("Llama-3.2-1B\nColab L4 FP32 (audited)", "results/research/gpu/full_llama1/results.json", "qwen")]
     out = []
     for label, path, kind in studies:
         if kind == "opt":
@@ -129,7 +130,7 @@ def full_protocol(figures):
                     out.append({"study": label.replace("\n", " "), "method": method, "budget": budget, "seed": seed,
                                 "ppl_ratio": r["ppl"] / native})
     write_csv(figures / "full_protocol_quality_source.csv", out)
-    fig, axes = plt.subplots(1, 4, figsize=(15, 4))
+    fig, axes = plt.subplots(1, len(studies), figsize=(3.8 * len(studies), 4))
     color = {"uniform": BLUE, "energy": ORANGE, "loss": AQUA}
     for ax, (label, _, _) in zip(axes, studies):
         rows = [r for r in out if r["study"] == label.replace("\n", " ")]
@@ -157,6 +158,50 @@ def full_protocol(figures):
     plt.close(fig)
 
 
+def llama1(figures):
+    """Per-condition quality of the audited Colab L4 Llama-3.2-1B study."""
+    data = json.loads(Path("results/research/gpu/full_llama1/results.json").read_text())
+    native = data["uncompressed"]
+    rows = []
+    for name, r in data.items():
+        method = name.split("_")[0]
+        if method in ("uniform", "energy", "loss"):
+            rows.append({"condition": name, "method": method, "budget": int(name.split("_b")[1].split("_")[0]) / 100,
+                         "seed": name.split("seed")[1] if "seed" in name else "", "ppl": r["ppl"],
+                         "piqa_acc": r["piqa"]["acc"], "arc_easy_acc": r["arc_easy"]["acc"], "cache_bytes": r["cache_bytes"]})
+    write_csv(figures / "llama1_quality_source.csv", rows)
+    color = {"uniform": BLUE, "energy": ORANGE, "loss": AQUA}
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.9))
+    panels = [("ppl", "WT2 perplexity (log; lower is better)", native["ppl"]),
+              ("piqa_acc", "PIQA accuracy (higher is better)", native["piqa"]["acc"]),
+              ("arc_easy_acc", "ARC-Easy accuracy (higher is better)", native["arc_easy"]["acc"])]
+    for ax, (key, title, ref) in zip(axes, panels):
+        for m, off in (("uniform", -.02), ("energy", 0), ("loss", .02)):
+            pts = [r for r in rows if r["method"] == m]
+            budgets = sorted({r["budget"] for r in pts})
+            mean = [sum(r[key] for r in pts if r["budget"] == b) / sum(1 for r in pts if r["budget"] == b) for b in budgets]
+            ax.plot([b + off for b in budgets], mean, color=color[m], marker="o", ms=4,
+                    label="loss-aware (3 seeds)" if m == "loss" else m)
+            if m == "loss":
+                ax.scatter([r["budget"] + off for r in pts], [r[key] for r in pts], color=color[m], s=10, alpha=.6)
+        ax.axhline(ref, color=MUTED, ls="--", lw=1)
+        ax.annotate("native", (.23, ref), xytext=(0, 3), textcoords="offset points", fontsize=8, color=INK2)
+        if key == "ppl":
+            ax.set_yscale("log")
+            ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+        else:
+            ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        ax.set_xticks([.25, .5, .75], ["25%", "50%", "75%"])
+        ax.set_xlabel("KV payload retained (equal bytes)")
+        ax.set_title(title)
+    axes[0].legend(loc="upper right")
+    fig.suptitle("Llama-3.2-1B full protocol on Colab L4 (FP32, TF32 off): loss-aware allocation beats energy and uniform at every budget",
+                 color=INK, fontsize=10)
+    fig.tight_layout()
+    fig.savefig(figures / "llama1_quality.png", dpi=150, bbox_inches="tight")
+    plt.close(fig)
+
+
 def run(root):
     root = Path(root)
     figures = root / "figures"
@@ -164,6 +209,7 @@ def run(root):
     thermal(root, figures)
     benchmark(root, figures)
     full_protocol(figures)
+    llama1(figures)
     print(figures, flush=True)
 
 

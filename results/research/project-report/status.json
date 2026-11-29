@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-27T20:27:09.863193+00:00",
+  "generated_at_utc": "2026-11-29T20:03:36.586498+00:00",
   "studies": [
     {
       "id": "math-parent-cpu",
@@ -141,7 +141,7 @@
     {
       "id": "full_llama1",
       "origin": "gpu",
-      "status": "pending_or_partial",
+      "status": "complete_audited",
       "output": "results/research/gpu/full_llama1"
     },
     {

@@ -1,27 +1,31 @@
-# Summary: session 20261127T202445Z
+# Summary: session 20261127T202445Z (closed 2026-11-29)
 
-**Outcome: no new scientific GPU result. The GPU guard stopped the first benchmark,
-and batching was rejected with the evidence already in hand.**
+**Final outcome: one new full scientific result, Llama-3.2-1B, completed and audited on
+a Colab NVIDIA L4; no throughput optimisation adopted; experimentation closed by the
+operator.**
 
+* **Llama-3.2-1B (`full_llama1`), complete.** 128 C4 docs x 3 seeds, full WT2/PIQA/ARC,
+  FP32, TF32 off. Loss-aware beats energy and uniform at every budget and seed:
+  PPL at 75/50/25% = 11.77-11.85 / 21.72-22.09 / 374.0 vs energy 13.90 / 54.60 / 808.4
+  (native 10.98). At 75% loss keeps native PIQA (74.9-75.4% vs 75.1%) and ARC within
+  0.5 pp. See [llama1_quality.png](figures/llama1_quality.png).
 * **Optimisation decision:** keep the legacy calibration scorer. Resident batch 1
   and batch 2 ran at 0.989x and 0.988x legacy speed (~5,160 tokens/s for all) in
   the full-rank Math case; batch 2 also left only 0.70 GiB VRAM free. The
   pre-registered gate (>=10% in every case) is already failed. No end-to-end change.
-* **Stop reason:** GPU guard trip at 2026-11-27T20:26:07Z (87 C, 89 C; threshold 85 C).
-  The fan now ramps (to 86%) and clocks hold ~1.6-1.7 GHz, but at ~395 W the GPU
-  heated 54 -> 89 C in ~60 s. Under the project's 85 C rule, sustained work cannot
-  run on this host as configured. **All GPU work is stopped; no process remains.**
-* **Cutoff:** no approved UTC cutoff was provided; no long run was started.
-* **Llama:** blocked. No Hugging Face token is readable on this host (401 on the
-  pinned config for 1B and 3B). FP32 Llama-3.2-3B is expected to exceed 12 GB.
+* **RTX 3080 Ti host:** GPU guard trip at 2026-11-27T20:26:07Z (87 C, 89 C), then a
+  probable fan fault (fan reads 0% at ~89 C under load) during the Llama attempts.
+  No sustained work can safely run there; no host GPU result was kept.
+* **Stop reason:** operator closed experimentation after `full_llama1`. Nothing is
+  running on any host. No approved UTC cutoff was ever given for the 3080 Ti.
 
 ## Job status (details: [status.json](status.json))
 
-| Complete (audited) | Partial | Blocked | Deferred |
+| Complete (audited) | Partial | Blocked | Not run (closed) |
 |---|---|---|---|
-| pilots qwen05/math15/distill15/qwen15; `full_qwen05`; OPT-2.7B (imported, satisfies `opt27`) | `full_math15` (original checkout: 9 baseline metrics, 412/1,176 seed-0 trials); batching benchmark (1/4 cases) | `full_qwen3` (12 GB); `full_llama1` (access); `full_llama3` (access + 12 GB); memory/reasoning/activation for Math and distill (need full studies); external baseline, native MLA, labeled video QA, independent reproduction, human review | `full_distill15`, `memory_qwen05`, `audio_manifest`, `audio_multispeaker`, `video_length_control`, `full_qwen15` |
+| pilots qwen05/math15/distill15/qwen15; `full_qwen05`; OPT-2.7B (imported, satisfies `opt27`); **`full_llama1` (Colab L4)** | `full_math15` (original checkout: 9 baseline metrics, 412/1,176 seed-0 trials); batching benchmark (1/4 cases) | `full_qwen3` (12 GB); `full_llama3` (12 GB; expected to fail the forecast gate on L4); memory/reasoning/activation for Math and distill (need full studies); external baseline, native MLA, labeled video QA, independent reproduction, human review | `full_distill15`, `memory_qwen05`, `audio_manifest`, `audio_multispeaker`, `video_length_control`, `full_qwen15` |
 
-Validators passed (saved-outcome scope on this host). Reports: [SESSION](SESSION.md),
+Validators passed (saved-outcome scope on this host; rerun 2026-11-29: [validate_artifacts-20261129.json](validate_artifacts-20261129.json)). Reports: [SESSION](SESSION.md),
 [PROFILE](PROFILE.md), [BENCHMARKS](BENCHMARKS.md), [DECISIONS](DECISIONS.md),
 [EXECUTION](EXECUTION.md), [CONTRIBUTIONS](CONTRIBUTIONS.md),
 [whole-project report](../../../project-report/WHOLE_PROJECT_REPORT.md).
@@ -133,3 +137,27 @@ sustained heat (or a fault in its reporting); software cannot tell which. The ru
 was stopped because 16 unattended hours with the fan possibly stopped risks the
 host owner's hardware beyond what option 1 assumed. `full_llama1` remains partial
 (`uncompressed` metric only), uncommitted.
+
+### Llama-3.2-1B on Colab L4 (complete, audited)
+
+The operator ran `colab/run_llama1_colab.ipynb` on a Colab L4 with the one-job suite
+`configs/research/gpu/suite_llama1.json` (unchanged `full_llama1` config) and the
+standard 85 C guard. Launch 1 (2026-11-27T23:32Z) ran 11 h to its `--max-hours` cap
+(`budget_exhausted`, clean); launch 2 (2026-11-28T12:21Z) resumed at seed 2 `L07_k`
+and completed at 14:41Z. Relaunches after browser disconnects found the live
+queue's lock and exited without effect (`launcher-*.log`). A later queue start on
+an A100 runtime (22:58Z) and on an L4 (2026-11-29T19:42Z) found the job already
+audited and ran nothing. Peak guard temperature 80 C. CUDA tests: 134 passed on
+the L4. `research.gpu_audit` passes on this host too.
+
+The pushed commits (`3019621`, `3d0ad99`) carry the author string "Colab A100 run"
+from an older notebook copy; the hardware is **NVIDIA L4** per `execution.json`.
+The partial Fumetsu `full_llama1` attempt (uncompressed metric only) was moved
+outside the repository to `../kv-llama1-fumetsu-partial/` and is not evidence.
+
+### Closing (2026-11-29)
+
+The operator ended experimentation. Not started: a fresh Math-1.5B/Distill-1.5B
+full run on a Colab L4 (estimated ~22-30 h and ~50-70 compute units each) and the
+Llama-3.2-3B forecast probe. To resume in future, follow the handoff; a Math run
+on a new GPU type must start fresh (resume receipts pin the GPU).

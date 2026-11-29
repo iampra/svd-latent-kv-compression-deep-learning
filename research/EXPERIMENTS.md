@@ -1,5 +1,11 @@
 # Experiment and task register
 
+> **Status note, November 29, 2026:** this document is a historical snapshot. The current
+> results, including the complete Llama-3.2-1B study (Colab L4) and the closed status of
+> every unfinished study, are in
+> [WHOLE_PROJECT_REPORT.md](../results/research/project-report/WHOLE_PROJECT_REPORT.md) and
+> [EXPERIMENT_MATRIX.md](EXPERIMENT_MATRIX.md).
+
 The hypothesis is that measured calibration loss assigns a fixed KV byte budget
 more effectively than weight energy. These questions were frozen in PLAN.md;
 the exact changes and failed controls are in AMENDMENTS.md. Generated run status
@@ -48,7 +54,7 @@ The generated status file and final arithmetic/hash audit support this snapshot.
 | Larger, length-matched multimodal controls | One visual calibration clip and a single speech speaker do not generalize | Add length-matched text control, more clips/speakers and actual video/audio-QA labels before broadening claims |
 | Activation-aware and external compression baselines | Ordinary weight SVD plus three allocation rules is not a state-of-the-art comparison | Reproduce matched Palu/activation-aware/low-bit baselines; see RELATED_WORK.md; separate basis, allocator and kernel effects |
 | Native MLA and larger audio models | Current Qwen adapter does not implement native MLA; FP32 weights alone exceed useful local memory | New cache-specific adapter, native baseline and profiled 40/48-GB-class GPU study; no cloud spend was assumed |
-| Pretrained Meta Llama | Current credential's repository request returns HTTP 403 | Obtain repository access, then run the existing pinned launcher/data preparation; no bypass or fabricated result |
+| Pretrained Meta Llama | Access later approved; Llama-3.2-1B full GPU study completed on a Colab L4 (Nov 28); 3B blocked by capacity/forecast | See `results/research/gpu/full_llama1/` and the whole-project report |
 | Independent reproduction and human source/claim review | Hash checks and AI self-review do not establish scientific validity | Another person reproduces from pinned inputs, verifies every cited source/interpretation and approves any submission |
 
 These are genuine remaining experiments/review dependencies. They are not

@@ -32,8 +32,8 @@
   ],
   "hardware": {
     "device": "cuda:0",
-    "gpu": "NVIDIA A100-SXM4-80GB",
-    "total_vram_bytes": 85094825984,
+    "gpu": "NVIDIA L4",
+    "total_vram_bytes": 23659151360,
     "torch": "2.10.0+cu128",
     "torch_cuda": "12.8",
     "tf32": false,
